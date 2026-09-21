@@ -1,0 +1,74 @@
+[
+  {
+    "id": "photo-1",
+    "title": "Community Gathering & Fellowship",
+    "category": "community",
+    "imageUrl": "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1200&q=80",
+    "description": "Community gathering of mothers, elders, and families in Addis Ababa coming together in unity and mutual support.",
+    "location": "Sub City, Addis Ababa, Ethiopia",
+    "date": "February 2025"
+  },
+  {
+    "id": "photo-2",
+    "title": "Emergency Food Aid Distribution",
+    "category": "food_aid",
+    "imageUrl": "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1200&q=80",
+    "description": "Delivering essential flour, grains, cooking oil, and nutritious food packages to vulnerable households.",
+    "location": "District 4 Center, Addis Ababa",
+    "date": "January 2025"
+  },
+  {
+    "id": "photo-3",
+    "title": "Maternal Craft & Sewing Workshop",
+    "category": "maternal",
+    "imageUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1200&q=80",
+    "description": "Empowering mothers with artisan tailoring and small enterprise business training to achieve economic independence.",
+    "location": "Women Empowerment Hub, Addis Ababa",
+    "date": "December 2024"
+  },
+  {
+    "id": "photo-4",
+    "title": "Children Learning with Hope",
+    "category": "education",
+    "imageUrl": "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80",
+    "description": "Providing children with school books, tutoring, and emotional support in a safe educational environment.",
+    "location": "Salem Canaan Learning Center, Addis Ababa",
+    "date": "January 2025"
+  },
+  {
+    "id": "photo-5",
+    "title": "Agricultural Community Sustenance",
+    "category": "community",
+    "imageUrl": "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1200&q=80",
+    "description": "Community members working together on urban farming and cooperative gardens to sustain families.",
+    "location": "Addis Ababa Outskirts",
+    "date": "November 2024"
+  },
+  {
+    "id": "photo-6",
+    "title": "Warm Meal Sharing for Children",
+    "category": "food_aid",
+    "imageUrl": "https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1200&q=80",
+    "description": "Serving hot, balanced meals to children after classes to nourish both body and mind.",
+    "location": "Community Kitchen, Addis Ababa",
+    "date": "February 2025"
+  },
+  {
+    "id": "photo-7",
+    "title": "Mothers Health & Guidance Circle",
+    "category": "maternal",
+    "imageUrl": "https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?auto=format&fit=crop&w=1200&q=80",
+    "description": "Community healthcare workers holding maternal nutrition and wellbeing support circles.",
+    "location": "Sub City Maternal Center, Addis Ababa",
+    "date": "January 2025"
+  },
+  {
+    "id": "photo-8",
+    "title": "Joy & Early Childhood Development",
+    "category": "education",
+    "imageUrl": "https://images.unsplash.com/photo-1489710437720-ebb67ec84dd2?auto=format&fit=crop&w=1200&q=80",
+    "description": "Fostering creativity, emotional health, and joy among the younger children.",
+    "location": "Safe Play Center, Addis Ababa",
+    "date": "December 2024"
+  }
+]

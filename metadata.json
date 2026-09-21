@@ -1,0 +1,8 @@
+{
+  "name": "Salem Canaan Charity Organization (SCCO)",
+  "description": "From Street To Strength! Salem Canaan Charity Organization (Reg. No. 7455) empowers mothers, protects children, and builds dignified futures in Bole Bulbula, Addis Ababa, Ethiopia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

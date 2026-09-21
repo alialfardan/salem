@@ -1,0 +1,35 @@
+[
+  {
+    "id": "cert-acso-7455",
+    "title": "Federal Civil Society Organizations Authority Registration",
+    "issuer": "Authority for Civil Society Organizations (ACSO), Ethiopia",
+    "issueDate": "2024",
+    "registrationNumber": "Reg. No. 7455",
+    "description": "Official legal registration certificate formally establishing Salem Canaan Charity Organization as an authorized indigenous non-governmental charity operating in Addis Ababa and across Ethiopia.",
+    "imageUrl": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1200&q=80",
+    "isUserUploaded": false,
+    "createdAt": "2024-01-15T10:00:00.000Z"
+  },
+  {
+    "id": "cert-addis-woreda12",
+    "title": "Addis Ababa City Administration Operational & Community Partnership License",
+    "issuer": "Bole Sub-City Woreda 12 Administration Office",
+    "issueDate": "2024",
+    "registrationNumber": "AA-BOLE-W12-7455",
+    "description": "Certified governmental agreement for community rehabilitation, childcare centers, and destitute mother support programs within Bole Bulbula.",
+    "imageUrl": "https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=1200&q=80",
+    "isUserUploaded": false,
+    "createdAt": "2024-02-20T11:30:00.000Z"
+  },
+  {
+    "id": "cert-child-maternal",
+    "title": "Maternal Nutrition & Early Childhood Daycare Accreditation",
+    "issuer": "Community Social Development & Health Bureau",
+    "issueDate": "2024",
+    "registrationNumber": "CSDHB-ETH-0842",
+    "description": "Verified quality accreditation validating safe sanitation, nutritional safety standards, and early developmental education in daycare facilities.",
+    "imageUrl": "https://images.unsplash.com/photo-1606326608606-aa0b62935f2b?auto=format&fit=crop&w=1200&q=80",
+    "isUserUploaded": false,
+    "createdAt": "2024-03-10T09:15:00.000Z"
+  }
+]

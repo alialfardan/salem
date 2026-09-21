@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+/* Visitor Image Copy & Save Protection */
+.protected-gallery-image,
+.no-visitor-save img {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  pointer-events: auto;
+}
