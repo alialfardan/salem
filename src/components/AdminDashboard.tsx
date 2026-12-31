@@ -43,9 +43,11 @@ import {
   Upload,
 } from 'lucide-react';
 import { Logo } from './Logo';
+import { adminFetch } from '../lib/adminApi';
 
 interface AdminDashboardProps {
   currentLang: Language;
+  adminUser: string;
   donations: DonationRecord[];
   photos: GalleryPhoto[];
   messages: ContactMessage[];
@@ -68,6 +70,7 @@ interface AdminDashboardProps {
 
 export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   currentLang,
+  adminUser,
   donations,
   photos,
   messages,
@@ -210,7 +213,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       if (onUpdateSiteContent) {
         onUpdateSiteContent(contentFormData);
       }
-      const res = await fetch('/api/site-content', {
+      const res = await adminFetch('/api/site-content', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(contentFormData),
@@ -262,7 +265,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     reader.onload = async () => {
       const dataUrl = reader.result as string;
       try {
-        const res = await fetch('/api/logo', {
+        const res = await adminFetch('/api/logo', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ logoDataUrl: dataUrl }),
@@ -416,7 +419,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             <div className="hidden sm:flex items-center gap-2 px-3 py-2 rounded-xl bg-[#1a0c36] border border-amber-500/40 text-amber-300 text-xs shadow-inner">
               <ShieldCheck className="w-4 h-4 text-amber-400" />
               <div className="flex flex-col text-left">
-                <span className="font-mono font-bold text-white leading-none">alialfardan</span>
+                <span className="font-mono font-bold text-white leading-none">{adminUser}</span>
                 <span className="text-[10px] text-amber-400/90 leading-tight">
                   {currentLang === 'ar' ? 'المسؤول المعتمد' : 'Authorized Admin'}
                 </span>

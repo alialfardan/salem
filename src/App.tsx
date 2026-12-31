@@ -30,6 +30,7 @@ import { AdminLogin } from './components/AdminLogin';
 import { DonationModal } from './components/DonationModal';
 import { ChangeProgramImageModal } from './components/ChangeProgramImageModal';
 import { Footer } from './components/Footer';
+import { ADMIN_REQUEST_FAILED, adminFetch } from './lib/adminApi';
 import { Heart, CheckCircle2, X } from 'lucide-react';
 
 export default function App() {
@@ -42,14 +43,10 @@ export default function App() {
   // Active Page Navigation
   const [activePage, setActivePage] = useState<PageId>('home');
 
-  // Administrator Authentication State with persistence
-  const [isAdmin, setIsAdmin] = useState<boolean>(() => {
-    try {
-      return localStorage.getItem('salem_canaan_admin_auth') === 'true';
-    } catch {
-      return false;
-    }
-  });
+  // Administrator Authentication State
+  // The server owns the session (HttpOnly cookie); this only mirrors it for the UI.
+  const [adminUser, setAdminUser] = useState<string | null>(null);
+  const isAdmin = adminUser !== null;
 
   // Program Background Images (5 Official Programs + Community Relatives)
   const [programImages, setProgramImages] = useState<ProgramImages>(() => {
@@ -139,8 +136,7 @@ export default function App() {
   // Toast Notification
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  // Fetch photos and program images from server on mount
-  useEffect(() => {
+  const loadServerData = () => {
     // 1. Fetch persistent photos from server
     fetch('/api/photos')
       .then((res) => {
@@ -198,7 +194,45 @@ export default function App() {
       .catch((err) => {
         console.warn('Could not reach /api/certificates endpoint:', err);
       });
+  };
+
+  // On mount: load server data, restore the admin session, drop the old login flags
+  useEffect(() => {
+    loadServerData();
+    fetch('/api/admin/session')
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.authenticated) setAdminUser(data.username);
+      })
+      .catch((err) => console.warn('Could not check admin session:', err));
+    for (const key of ['auth', 'user', 'name']) {
+      localStorage.removeItem(`salem_canaan_admin_${key}`);
+    }
   }, []);
+
+  // A refused admin change was already shown optimistically: say so and reload the truth
+  useEffect(() => {
+    const onFailure = (event: Event) => {
+      const expired = (event as CustomEvent<number>).detail === 401;
+      if (expired) setAdminUser(null);
+      loadServerData();
+      showToast(
+        currentLang === 'ar'
+          ? expired
+            ? 'انتهت جلسة المشرف ولم يُحفظ التغيير. يرجى تسجيل الدخول مرة أخرى.'
+            : 'لم يُحفظ التغيير على الخادم. يرجى المحاولة مرة أخرى.'
+          : currentLang === 'am'
+          ? expired
+            ? 'የአስተዳዳሪ ክፍለ ጊዜ አብቅቷል፤ ለውጡ አልተቀመጠም። እባክዎ እንደገና ይግቡ።'
+            : 'ለውጡ በአገልጋዩ ላይ አልተቀመጠም። እባክዎ እንደገና ይሞክሩ።'
+          : expired
+          ? 'Your admin session expired and the change was not saved. Please sign in again.'
+          : 'The change was not saved on the server. Please try again.'
+      );
+    };
+    window.addEventListener(ADMIN_REQUEST_FAILED, onFailure);
+    return () => window.removeEventListener(ADMIN_REQUEST_FAILED, onFailure);
+  }, [currentLang]);
 
   // Sync Language & RTL direction
   useEffect(() => {
@@ -248,13 +282,8 @@ export default function App() {
   };
 
   // Administrator Auth Handlers
-  const handleAdminLoginSuccess = (adminUser?: string) => {
-    setIsAdmin(true);
-    const user = adminUser || 'alialfardan';
-    try {
-      localStorage.setItem('salem_canaan_admin_auth', 'true');
-      localStorage.setItem('salem_canaan_admin_user', user);
-    } catch {}
+  const handleAdminLoginSuccess = (user: string) => {
+    setAdminUser(user);
     showToast(
       currentLang === 'am'
         ? `እንኳን ደህና መጡ! እንደ አስተዳዳሪ (${user}) በተሳካ ሁኔታ ገብተዋል`
@@ -264,13 +293,22 @@ export default function App() {
     );
   };
 
-  const handleAdminLogout = () => {
-    setIsAdmin(false);
+  const handleAdminLogout = async () => {
     try {
-      localStorage.removeItem('salem_canaan_admin_auth');
-      localStorage.removeItem('salem_canaan_admin_user');
-      localStorage.removeItem('salem_canaan_admin_name');
-    } catch {}
+      const res = await fetch('/api/admin/logout', { method: 'POST' });
+      if (!res.ok) throw new Error(`Logout failed: ${res.status}`);
+    } catch (err) {
+      console.error(err);
+      showToast(
+        currentLang === 'ar'
+          ? 'تعذر تسجيل الخروج. تحقق من الاتصال وحاول مرة أخرى.'
+          : currentLang === 'am'
+          ? 'መውጣት አልተቻለም። ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።'
+          : 'Could not log out. Check your connection and try again.'
+      );
+      return;
+    }
+    setAdminUser(null);
     setActivePage('home');
     showToast(
       currentLang === 'am'
@@ -312,7 +350,7 @@ export default function App() {
     });
 
     // Sync to server
-    fetch('/api/program-images', {
+    adminFetch('/api/program-images', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ programKey, imageUrl: defaultUrl }),
@@ -344,7 +382,7 @@ export default function App() {
     };
 
     // Save to server
-    fetch('/api/program-images', {
+    adminFetch('/api/program-images', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ programKey, imageUrl: newImageUrl }),
@@ -395,7 +433,7 @@ export default function App() {
     );
 
     // 2. Persist to server
-    fetch('/api/photos', {
+    adminFetch('/api/photos', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(newPhoto),
@@ -423,7 +461,7 @@ export default function App() {
     );
 
     // Delete from server
-    fetch(`/api/photos/${encodeURIComponent(photoId)}`, {
+    adminFetch(`/api/photos/${encodeURIComponent(photoId)}`, {
       method: 'DELETE',
     }).catch((err) => console.warn('Failed to delete photo on server:', err));
   };
@@ -441,7 +479,7 @@ export default function App() {
 
     // Call server bulk-clear endpoint
     try {
-      await fetch('/api/photos/clear-uploaded', { method: 'POST' });
+      await adminFetch('/api/photos/clear-uploaded', { method: 'POST' });
     } catch (err) {
       console.warn('Failed to clear uploaded photos on server:', err);
     }
@@ -471,7 +509,7 @@ export default function App() {
     );
 
     try {
-      const res = await fetch('/api/certificates', {
+      const res = await adminFetch('/api/certificates', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(newCert),
@@ -499,7 +537,7 @@ export default function App() {
         : 'Certificate removed successfully.'
     );
 
-    fetch(`/api/certificates/${encodeURIComponent(certId)}`, {
+    adminFetch(`/api/certificates/${encodeURIComponent(certId)}`, {
       method: 'DELETE',
     }).catch((err) => console.warn('Failed to delete certificate on server:', err));
   };
@@ -617,6 +655,7 @@ export default function App() {
           (isAdmin ? (
             <AdminDashboard
               currentLang={currentLang}
+              adminUser={adminUser}
               donations={donations}
               photos={photos}
               messages={messages}

@@ -1,9 +1,11 @@
+import 'dotenv/config';
 import express from 'express';
 import path from 'path';
 import fs from 'fs';
 import { createServer as createViteServer } from 'vite';
+import { createAuth } from './server/auth';
 
-const PORT = 3000;
+const PORT = Number(process.env.SERVER_PORT) || 3000;
 const DATA_DIR = path.join(process.cwd(), 'data');
 const UPLOADS_DIR = path.join(process.cwd(), 'public', 'uploads');
 const PHOTOS_FILE = path.join(DATA_DIR, 'gallery-photos.json');
@@ -17,6 +19,24 @@ if (!fs.existsSync(DATA_DIR)) {
 }
 if (!fs.existsSync(UPLOADS_DIR)) {
   fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+}
+
+// SVG is excluded on purpose: it can carry scripts.
+const IMAGE_DATA_URL = /^data:image\/(png|jpe?g|webp|gif|avif|bmp);base64,/;
+const PROGRAM_KEYS = [
+  'childcare',
+  'education',
+  'economicEmpowerment',
+  'womenProtection',
+  'youthCommunity',
+  'foodAid',
+  'maternal',
+  'childWelfare',
+];
+
+function isAcceptableImage(value: unknown): boolean {
+  if (value === undefined || value === null) return true; // presence is checked per route
+  return typeof value === 'string' && (!/^data:/i.test(value) || IMAGE_DATA_URL.test(value));
 }
 
 // Helper: Save Base64 Data URL to Disk in public/uploads
@@ -65,9 +85,27 @@ function writeJsonFile<T>(filePath: string, data: T): boolean {
 async function startServer() {
   const app = express();
 
+  // On Cloud Run the client address is the last X-Forwarded-For entry.
+  if (process.env.K_SERVICE) app.set('trust proxy', 1);
+
+  // Authentication runs before the large body parser, so anonymous callers
+  // cannot make the server buffer big uploads.
+  const auth = createAuth();
+  app.use('/api/admin', auth.router);
+  app.use('/api', auth.requireAdminForWrites);
+
   // Increase payload limit for image uploads
   app.use(express.json({ limit: '50mb' }));
-  app.use(express.urlencoded({ extended: true, limit: '50mb' }));
+
+  app.use('/api', (req, res, next) => {
+    const body = req.body || {};
+    const images = [body.imageUrl, body.logoDataUrl];
+    if (Array.isArray(body.photos)) images.push(...body.photos.map((p: any) => p?.imageUrl));
+    if (!images.every(isAcceptableImage)) {
+      return res.status(400).json({ success: false, message: 'Unsupported image type' });
+    }
+    next();
+  });
 
   // Serve static uploaded files
   app.use('/uploads', express.static(UPLOADS_DIR));
@@ -78,37 +116,6 @@ async function startServer() {
 
   app.get('/api/health', (req, res) => {
     res.json({ status: 'ok', timestamp: new Date().toISOString() });
-  });
-
-  // POST /api/admin/login: Strict verification of administrator credentials
-  app.post('/api/admin/login', (req, res) => {
-    try {
-      const { username, password } = req.body || {};
-      const cleanUser = typeof username === 'string' ? username.trim() : '';
-
-      // Strictly verify username and password:
-      // Username must be 'alialfardan' (case-insensitive)
-      // Password must match 'Ali34112119' exactly
-      if (cleanUser.toLowerCase() === 'alialfardan' && password === 'Ali34112119') {
-        return res.json({
-          success: true,
-          admin: {
-            username: 'alialfardan',
-            displayName: 'Ali Al Fardan',
-            role: 'Administrator',
-          },
-          message: 'Admin authorization granted successfully',
-        });
-      }
-
-      return res.status(401).json({
-        success: false,
-        message: 'Invalid administrator credentials. Access denied.',
-      });
-    } catch (err) {
-      console.error('Error during admin login:', err);
-      res.status(500).json({ success: false, message: 'Server authentication error' });
-    }
   });
 
   // GET /api/photos: Fetch all gallery photos
@@ -208,8 +215,8 @@ async function startServer() {
     }
   });
 
-  // POST or DELETE /api/photos/clear-uploaded: Delete all user-uploaded photos
-  app.all(['/api/photos/clear-uploaded', '/api/photos/uploaded/all'], (req, res) => {
+  // POST /api/photos/clear-uploaded: Delete all user-uploaded photos
+  app.post('/api/photos/clear-uploaded', (req, res) => {
     try {
       const photos = readJsonFile<any[]>(PHOTOS_FILE, []);
       const cleanPhotos = photos.filter(
@@ -296,7 +303,7 @@ async function startServer() {
   app.post('/api/program-images', (req, res) => {
     try {
       const { programKey, imageUrl } = req.body;
-      if (!programKey || !imageUrl) {
+      if (!PROGRAM_KEYS.includes(programKey) || !imageUrl) {
         return res.status(400).json({ success: false, message: 'Invalid data' });
       }
 
