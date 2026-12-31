@@ -1,0 +1,48 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { content, LANGUAGES } from '../src/content.ts';
+import { mailLink, pickLanguage, whatsappLink } from '../src/links.ts';
+
+test('a language in the address wins over saved and browser languages', () => {
+  assert.equal(pickLanguage('?lang=am', 'ar', ['en-US']), 'am');
+});
+
+test('the saved language wins over the browser language', () => {
+  assert.equal(pickLanguage('', 'ar', ['en-US']), 'ar');
+});
+
+test('the first supported browser language is used, then English', () => {
+  assert.equal(pickLanguage('?lang=xx', 'es', ['fr-FR', 'ar-AE', 'en']), 'ar');
+  assert.equal(pickLanguage('', null, ['fr-FR']), 'en');
+});
+
+test('message links keep line breaks, symbols and Arabic text', () => {
+  const text = 'مرحبا & أهلاً\n#1';
+  const wa = new URL(whatsappLink(text));
+  assert.equal(wa.origin + wa.pathname, 'https://wa.me/251932200964');
+  assert.equal(wa.searchParams.get('text'), text);
+  assert.ok(mailLink('A & B', text).endsWith(`?subject=A%20%26%20B&body=${encodeURIComponent(text)}`));
+});
+
+// Collects "path: value" for every string so gaps are named in the failure.
+const strings = (value: unknown, path = ''): [string, string][] =>
+  typeof value === 'string'
+    ? [[path, value]]
+    : Object.entries(value as object).flatMap(([k, v]) => strings(v, `${path}.${k}`));
+
+test('every language fills in the same text', () => {
+  const keys = strings(content.en).map(([k]) => k);
+  for (const lang of LANGUAGES) {
+    const entries = strings(content[lang]);
+    assert.deepEqual(entries.map(([k]) => k), keys, lang);
+    for (const [key, value] of entries) assert.ok(value.trim(), `${lang}${key} is empty`);
+  }
+});
+
+test('Arabic and Amharic contain no leftover English sentences', () => {
+  for (const lang of ['ar', 'am'] as const) {
+    for (const [key, value] of strings(content[lang])) {
+      assert.doesNotMatch(value, /[A-Za-z]{3,}\s+[A-Za-z]{3,}/, `${lang}${key}`);
+    }
+  }
+});
