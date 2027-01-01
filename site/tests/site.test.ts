@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { LANGUAGES } from '../src/config.ts';
+import { existsSync } from 'node:fs';
+import { LANGUAGES, PHOTOS } from '../src/config.ts';
 import { translations as content } from '../src/translations.ts';
 import { mailLink, pageFromHash, pickLanguage, whatsappLink } from '../src/links.ts';
 
@@ -57,6 +58,16 @@ test('Arabic, Amharic and Hindi contain no leftover English sentences', () => {
   for (const lang of ['ar', 'am', 'hi'] as const) {
     for (const [key, value] of strings(content[lang])) {
       assert.doesNotMatch(value, /[A-Za-z]{3,}\s+[A-Za-z]{3,}/, `${lang}${key}`);
+    }
+  }
+});
+
+test('the gallery is open and every photo in it has its file', () => {
+  assert.equal(pageFromHash('#gallery'), 'gallery');
+  assert.equal(new Set(PHOTOS).size, PHOTOS.length);
+  for (const id of PHOTOS) {
+    for (const file of [`${id}.webp`, `small/${id}.webp`]) {
+      assert.ok(existsSync(new URL(`../public/photos/${file}`, import.meta.url)), file);
     }
   }
 });

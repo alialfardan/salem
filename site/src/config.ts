@@ -42,7 +42,15 @@ export type Program =
 export const PROGRAM_PHOTOS: Partial<Record<Program, string>> = {};
 
 /**
- * Gallery photos, e.g. { src: 'photos/class.jpg', alt: 'Sewing class' }.
- * The gallery page and its links stay hidden while this list is empty.
+ * Gallery photos by number, in display order: public/photos/<number>.webp
+ * and a smaller copy in public/photos/small/. This repository is public, so
+ * confirm guardians' consent before adding photos of children.
+ * An empty list hides the gallery page and its links.
  */
-export const PHOTOS: { src: string; alt: string }[] = [];
+export const PHOTOS: number[] = [
+  35, 42, 48, 41, 39, 47, 45, 14, 43, 40, 17, 12, 44, 38, 15, 28,
+  46, 16, 13, 21, 31, 6, 36, 49, 11, 22, 3, 20, 8, 33, 4, 2,
+  23, 19, 10, 37, 9, 30, 7, 5, 25, 27, 24, 26, 34, 32, 18, 29,
+];
+
+export const PHOTO_FILTERS = ['all', 'food_aid', 'maternal', 'education', 'community'] as const;

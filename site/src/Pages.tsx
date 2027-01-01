@@ -1,9 +1,9 @@
 import { type ReactNode, useState } from 'react';
 import {
-  Baby, Building, Camera, Clock, Compass, Eye, GraduationCap, HandCoins, HandHeart, Heart, Mail, MapPin,
+  Baby, Building, Clock, Compass, Eye, GraduationCap, HandCoins, HandHeart, Heart, Mail, MapPin,
   MessageSquare, Phone, Send, Share2, Shield, Sparkles, Target, TrendingUp, Users, type LucideIcon,
 } from 'lucide-react';
-import { BANK, CONTACT, PHOTOS, STATS } from './config.ts';
+import { BANK, CONTACT, STATS } from './config.ts';
 import { Values } from './Home.tsx';
 import { mailLink, whatsappLink } from './links.ts';
 import { Arrow, CopyRow, DonateLink, PageHeader, type PageProps, PageShell, ProgramCover, PROGRAMS, SoftLink } from './ui.tsx';
@@ -177,22 +177,6 @@ export function Donations({ t }: PageProps) {
       </div>
       <div className="text-center mt-10">
         <SoftLink page="contact" className="px-7 py-4">{t.nav.contactUs}<Arrow /></SoftLink>
-      </div>
-    </PageShell>
-  );
-}
-
-export function Gallery({ t }: PageProps) {
-  return (
-    <PageShell>
-      <PageHeader icon={Camera} badge={t.motto} title={t.gallery.title} intro={t.gallery.subtitle} />
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {PHOTOS.map(({ src, alt }) => (
-          <figure key={src} className="rounded-2xl overflow-hidden bg-[#150929] border border-purple-800/40">
-            <img src={src} alt={alt} loading="lazy" className="w-full h-72 object-cover" />
-            <figcaption className="p-4 font-semibold text-white">{alt}</figcaption>
-          </figure>
-        ))}
       </div>
     </PageShell>
   );
