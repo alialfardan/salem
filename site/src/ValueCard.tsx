@@ -8,16 +8,12 @@ interface ValueCardProps {
   tag: string;
   desc: string;
   hint: string;
-  photo: number;
-  position: string;
-  /** Enlarges the photo around its lower part, for photos with an empty top. */
-  zoom: string;
   icon: ReactNode;
   color: string;
 }
 
-/** A guiding value as one of the organization's own photos; flipping it shows what the value means. */
-export function ValueCard({ id, title, tag, desc, hint, photo, position, zoom, icon, color }: ValueCardProps) {
+/** A guiding value as an illustration; flipping it shows what the value means. */
+export function ValueCard({ id, title, tag, desc, hint, icon, color }: ValueCardProps) {
   const [flipped, setFlipped] = useState(false);
   const badge = (
     <span className="text-xs font-semibold border px-2.5 py-1 rounded-full bg-[#170a2c]/80" style={{ color, borderColor: color }}>
@@ -33,29 +29,25 @@ export function ValueCard({ id, title, tag, desc, hint, photo, position, zoom, i
         ariaLabel={flipped ? `${title}. ${desc}` : `${title}. ${hint}`}
         onFlipChange={setFlipped}
         width={480}
-        height={400}
+        height={500}
         radius={16}
         tiltMax={6}
         hoverScale={1.02}
-        background="linear-gradient(to bottom, #2a0f4d, #170a2c)"
+        background="#170f30"
         className="w-full!"
         front={
-          <div className="relative h-full overflow-hidden">
+          <div className="h-full flex flex-col items-center">
             <img
-              src={`photos/${photo}.webp`}
+              src={`values/${id}.webp`}
               alt=""
               loading="lazy"
               draggable={false}
-              className="absolute inset-0 w-full h-full object-cover"
-              style={{ objectPosition: position, scale: zoom, transformOrigin: '50% 95%' }}
+              className="flex-1 min-h-0 w-full object-contain"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#12051f] via-[#12051f]/35 via-45% to-transparent" />
-            <div data-face className="absolute inset-x-0 bottom-0 p-6 text-start">
-              <p className="font-heading text-2xl font-bold text-white flex flex-wrap items-center gap-x-3 gap-y-2">
-                {title}
-                {badge}
-              </p>
-              <p className="mt-3 text-sm font-semibold text-pink-200 flex items-center gap-2">
+            <div data-face className="px-5 pb-6 flex flex-col items-center gap-3 text-center">
+              <p className="font-heading text-2xl font-bold" style={{ color }}>{title}</p>
+              {badge}
+              <p className="text-sm font-semibold text-slate-200 flex items-center gap-2">
                 <RotateCw className="w-4 h-4" />
                 {hint}
               </p>
@@ -63,16 +55,14 @@ export function ValueCard({ id, title, tag, desc, hint, photo, position, zoom, i
           </div>
         }
         back={
-          <div data-face className="h-full p-6 flex flex-col text-start border rounded-2xl" style={{ borderColor: color }}>
-            <span className="w-14 h-14 rounded-2xl border flex items-center justify-center" style={{ color, borderColor: color }}>
+          <div data-face className="relative h-full p-7 flex flex-col items-center justify-center gap-5 text-center border rounded-2xl" style={{ borderColor: color }}>
+            <span className="w-16 h-16 rounded-2xl border flex items-center justify-center" style={{ color, borderColor: color }}>
               {icon}
             </span>
-            <p className="mt-5 font-heading text-2xl font-bold text-white flex flex-wrap items-center gap-x-3 gap-y-2">
-              {title}
-              {badge}
-            </p>
-            <p className="mt-4 text-base text-slate-100 leading-relaxed">{desc}</p>
-            <RotateCw className="mt-auto w-4 h-4 text-pink-200" />
+            <p className="font-heading text-2xl font-bold" style={{ color }}>{title}</p>
+            {badge}
+            <p className="text-lg text-slate-100 leading-relaxed">{desc}</p>
+            <RotateCw className="absolute bottom-6 w-4 h-4 text-slate-200" />
           </div>
         }
       />

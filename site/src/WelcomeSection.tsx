@@ -5,9 +5,9 @@ import { translations } from './translations.ts';
 import { Shield, Sparkles, HeartHandshake, MapPin } from 'lucide-react';
 
 const VALUES = [
-  { key: 'trust', tag: 'Transparency', photo: 42, zoom: '1', position: '70% 30%', color: '#fbbf24', icon: <Shield className="w-7 h-7" aria-hidden /> },
-  { key: 'faith', tag: 'Hope & Vision', photo: 18, position: '45% 50%', zoom: '1.55', color: '#c084fc', icon: <Sparkles className="w-7 h-7" aria-hidden /> },
-  { key: 'love', tag: 'Compassion', photo: 9, zoom: '1', position: '50% 30%', color: '#fb7185', icon: <HeartHandshake className="w-7 h-7" aria-hidden /> },
+  { key: 'trust', tag: 'Transparency', color: '#fbbf24', icon: <Shield className="w-7 h-7" aria-hidden /> },
+  { key: 'faith', tag: 'Hope & Vision', color: '#c084fc', icon: <Sparkles className="w-7 h-7" aria-hidden /> },
+  { key: 'love', tag: 'Compassion', color: '#fb7185', icon: <HeartHandshake className="w-7 h-7" aria-hidden /> },
 ] as const;
 
 interface WelcomeSectionProps {
