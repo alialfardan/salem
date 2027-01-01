@@ -182,7 +182,9 @@ const en = {
     sendWhatsapp: "Send on WhatsApp",
     sendEmail: "Send by email",
     hint: "Your message opens in WhatsApp or your email app, ready to send.",
-    skip: "Skip to content"
+    skip: "Skip to content",
+    pause: "Pause",
+    play: "Play"
   }
 };
 
@@ -372,7 +374,9 @@ export const translations: Record<Language, Text> = {
       sendWhatsapp: "በዋትስአፕ ላክ",
       sendEmail: "በኢሜይል ላክ",
       hint: "መልእክትዎ ለመላክ ተዘጋጅቶ በዋትስአፕ ወይም በኢሜይል መተግበሪያዎ ይከፈታል።",
-      skip: "ወደ ይዘቱ ይሂዱ"
+      skip: "ወደ ይዘቱ ይሂዱ",
+      pause: "አቁም",
+      play: "አጫውት"
     }
   },
   ar: {
@@ -557,7 +561,9 @@ export const translations: Record<Language, Text> = {
       sendWhatsapp: "أرسل عبر واتساب",
       sendEmail: "أرسل بالبريد",
       hint: "تُفتح رسالتك في واتساب أو تطبيق البريد جاهزة للإرسال.",
-      skip: "انتقل إلى المحتوى"
+      skip: "انتقل إلى المحتوى",
+      pause: "إيقاف",
+      play: "تشغيل"
     }
   },
   es: {
@@ -742,7 +748,9 @@ export const translations: Record<Language, Text> = {
       sendWhatsapp: "Enviar por WhatsApp",
       sendEmail: "Enviar por correo",
       hint: "Tu mensaje se abre en WhatsApp o en tu correo, listo para enviar.",
-      skip: "Ir al contenido"
+      skip: "Ir al contenido",
+      pause: "Pausar",
+      play: "Reproducir"
     }
   },
   de: {
@@ -927,7 +935,9 @@ export const translations: Record<Language, Text> = {
       sendWhatsapp: "Per WhatsApp senden",
       sendEmail: "Per E-Mail senden",
       hint: "Ihre Nachricht öffnet sich versandbereit in WhatsApp oder Ihrem E-Mail-Programm.",
-      skip: "Zum Inhalt springen"
+      skip: "Zum Inhalt springen",
+      pause: "Anhalten",
+      play: "Abspielen"
     }
   },
   hi: {
@@ -1112,7 +1122,9 @@ export const translations: Record<Language, Text> = {
       sendWhatsapp: "WhatsApp से भेजें",
       sendEmail: "ईमेल से भेजें",
       hint: "आपका संदेश WhatsApp या ईमेल ऐप में भेजने के लिए तैयार खुलेगा।",
-      skip: "मुख्य सामग्री पर जाएँ"
+      skip: "मुख्य सामग्री पर जाएँ",
+      pause: "रोकें",
+      play: "चलाएँ"
     }
   },
 };

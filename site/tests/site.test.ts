@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { CERTIFICATES, LANGUAGES, PHOTOS } from '../src/config.ts';
+import { CERTIFICATES, HERO_PHOTOS, LANGUAGES, PHOTOS } from '../src/config.ts';
 import { translations as content } from '../src/translations.ts';
 import { mailLink, pageFromHash, pickLanguage, whatsappLink } from '../src/links.ts';
 
@@ -65,6 +65,7 @@ test('Arabic, Amharic and Hindi contain no leftover English sentences', () => {
 test('the gallery is open and every photo in it has its file', () => {
   assert.equal(pageFromHash('#gallery'), 'gallery');
   assert.equal(new Set(PHOTOS).size, PHOTOS.length);
+  assert.ok(HERO_PHOTOS.every((id) => PHOTOS.includes(id)));
   for (const id of PHOTOS) {
     for (const file of [`${id}.webp`, `small/${id}.webp`]) {
       assert.ok(existsSync(new URL(`../public/photos/${file}`, import.meta.url)), file);

@@ -1,7 +1,7 @@
-import type { FC } from 'react';
-import type { Language, Page } from './config.ts';
+import { type FC, useState } from 'react';
+import { HERO_PHOTOS, type Language, type Page } from './config.ts';
 import { translations } from './translations.ts';
-import { stockPhoto } from './originalContent.ts';
+import { PhotoSlider } from './PhotoSlider.tsx';
 import { Logo } from './Logo.tsx';
 import {
   Heart,
@@ -25,6 +25,7 @@ export const Hero: FC<HeroProps> = ({
   onOpenDonateModal,
 }) => {
   const t = translations[currentLang];
+  const [slide, setSlide] = useState(0);
   const isRtl = currentLang === 'ar';
 
   return (
@@ -35,10 +36,10 @@ export const Hero: FC<HeroProps> = ({
       {/* Background Photography & Atmospheric Overlays */}
       <div className="absolute inset-0 z-0">
         <img
-          src={stockPhoto('1542601906990-b4d3fb778b09', 2000)}
+          key={HERO_PHOTOS[slide]}
+          src={`photos/small/${HERO_PHOTOS[slide]}.webp`}
           alt=""
-          referrerPolicy="no-referrer"
-          className="w-full h-full object-cover object-center opacity-25 scale-105 filter brightness-75 contrast-125 transition-transform duration-1000"
+          className="w-full h-full object-cover object-center opacity-40 scale-105 filter brightness-75 contrast-125"
         />
         {/* Gradient overlays matching the luxury plum palette */}
         <div className="absolute inset-0 bg-gradient-to-b from-[#0e0717]/90 via-[#150927]/85 to-[#0e0717]" />
@@ -129,6 +130,8 @@ export const Hero: FC<HeroProps> = ({
             <span>{t.hero.photoGallery}</span>
           </button>
         </div>
+
+        <PhotoSlider t={t} index={slide} onChange={setSlide} />
 
         {/* Live Verified Field Impact Badges */}
         <div className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto">
