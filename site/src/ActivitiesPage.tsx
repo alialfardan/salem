@@ -1,5 +1,6 @@
 import type { FC, ReactNode } from 'react';
 import type { Language, Page, Program } from './config.ts';
+import { Mesob } from './Mesob.tsx';
 import { translations } from './translations.ts';
 import { ILLUSTRATION_NOTE, PROGRAM_IMAGE_POSITION, PROGRAM_IMAGES } from './originalContent.ts';
 import {
@@ -96,7 +97,8 @@ export const ActivitiesPage: FC<ActivitiesPageProps> = ({
   ];
 
   return (
-    <div id="activities-and-programs-page" className="py-12 sm:py-20 bg-[#0e0717]">
+    <div id="activities-and-programs-page" className="relative isolate overflow-clip py-12 sm:py-20 bg-[#0e0717]">
+      <Mesob />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-4xl mx-auto mb-16">
