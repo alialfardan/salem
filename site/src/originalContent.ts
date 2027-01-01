@@ -15,6 +15,9 @@ export const PROGRAM_IMAGES: Record<Program, string> = {
   youthCommunity: stockPhoto('1542601906990-b4d3fb778b09'),
 };
 
+/** Keeps the face in view: it is near the top edge of this photo. */
+export const PROGRAM_IMAGE_POSITION: Partial<Record<Program, string>> = { economicEmpowerment: '50% 10%' };
+
 export const GALLERY_ILLUSTRATIONS = [
   { id: 'photo-1', photo: '1542601906990-b4d3fb778b09', category: 'community', title: 'Community Gathering & Fellowship', description: 'Mothers, elders, and families coming together in unity and mutual support.' },
   { id: 'photo-2', photo: '1488521787991-ed7bbaae773c', category: 'food_aid', title: 'Emergency Food Aid Distribution', description: 'Essential flour, grains, cooking oil, and nutritious food packages for vulnerable households.' },

@@ -1,7 +1,7 @@
 import type { FC, ReactNode } from 'react';
 import type { Language, Page, Program } from './config.ts';
 import { translations } from './translations.ts';
-import { ILLUSTRATION_NOTE, PROGRAM_IMAGES } from './originalContent.ts';
+import { ILLUSTRATION_NOTE, PROGRAM_IMAGE_POSITION, PROGRAM_IMAGES } from './originalContent.ts';
 import {
   Baby,
   GraduationCap,
@@ -159,6 +159,7 @@ export const ActivitiesPage: FC<ActivitiesPageProps> = ({
                   <img
                     src={prog.image}
                     alt={prog.title}
+                    style={{ objectPosition: PROGRAM_IMAGE_POSITION[prog.key] }}
                     referrerPolicy="no-referrer"
                     className="w-full h-80 object-cover group-hover:scale-105 transition-transform duration-500"
                   />

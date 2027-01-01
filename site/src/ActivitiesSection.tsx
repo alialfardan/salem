@@ -1,7 +1,7 @@
-import type { FC, ReactNode } from 'react';
-import type { Language, Page, Program } from './config.ts';
+import type { FC } from 'react';
+import type { Language, Page } from './config.ts';
 import { translations } from './translations.ts';
-import { ProgramCard } from './ProgramCard.tsx';
+import { type ProgramItem, ProgramAccordion } from './ProgramAccordion.tsx';
 import { ILLUSTRATION_NOTE, PROGRAM_IMAGES } from './originalContent.ts';
 import {
   Baby,
@@ -28,16 +28,7 @@ export const ActivitiesSection: FC<ActivitiesSectionProps> = ({
   const t = translations[currentLang];
   const isRtl = currentLang === 'ar';
 
-  const programs: Array<{
-    id: string;
-    key: Program;
-    title: string;
-    desc: string;
-    icon: ReactNode;
-    tag: string;
-    number: string;
-    image: string;
-  }> = [
+  const programs: ProgramItem[] = [
     {
       id: 'childcare',
       key: 'childcare',
@@ -143,18 +134,12 @@ export const ActivitiesSection: FC<ActivitiesSectionProps> = ({
           </div>
         </div>
 
-        {/* Programs Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {programs.map(({ key, ...act }) => (
-            <ProgramCard
-              key={act.id}
-              {...act}
-              program={key}
-              t={t}
-              onDonate={() => onOpenDonateModal(translations.en.activities.items[`${key}Title`])}
-            />
-          ))}
-        </div>
+        <ProgramAccordion
+          t={t}
+          isRtl={isRtl}
+          programs={programs}
+          onDonate={(key) => onOpenDonateModal(translations.en.activities.items[`${key}Title`])}
+        />
         <p className="mt-8 text-center text-xs text-slate-400">{ILLUSTRATION_NOTE}</p>
       </div>
     </section>
