@@ -12,9 +12,12 @@ test('the saved language wins over the browser language', () => {
   assert.equal(pickLanguage('', 'ar', ['en-US']), 'ar');
 });
 
-test('the first supported browser language is used, then English', () => {
-  assert.equal(pickLanguage('?lang=xx', 'zz', ['fr-FR', 'ar-AE', 'en']), 'ar');
-  assert.equal(pickLanguage('', null, ['fr-FR']), 'en');
+test('the site opens in English, or in Amharic for browsers that prefer it', () => {
+  assert.equal(pickLanguage('', null, ['am-ET', 'en']), 'am');
+  assert.equal(pickLanguage('', null, ['en-US', 'am']), 'en');
+  assert.equal(pickLanguage('', null, ['ar-AE', 'en']), 'en');
+  assert.equal(pickLanguage('?lang=xx', 'zz', ['fr-FR', 'am']), 'en');
+  assert.equal(pickLanguage('', null, []), 'en');
 });
 
 test('the address picks the page, and unknown or empty pages open the home page', () => {
