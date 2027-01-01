@@ -1,14 +1,26 @@
+import contact from '../content/contact.json' with { type: 'json' };
+import gallery from '../content/gallery.json' with { type: 'json' };
+import homePhotos from '../content/home-photos.json' with { type: 'json' };
+import numbers from '../content/numbers.json' with { type: 'json' };
+
 export const LANGUAGES = ['en', 'am', 'ar', 'es', 'de', 'hi'] as const;
 export type Language = (typeof LANGUAGES)[number];
 
 export const PAGES = ['home', 'about', 'activities', 'donations', 'gallery', 'contact'] as const;
 export type Page = (typeof PAGES)[number];
 
+/**
+ * The files in content/ are edited by the team in Pages CMS (.pages.yml).
+ * WhatsApp and the bank details stay here on purpose: donors send money and
+ * confirmations there, so nobody may change them from the editing panel.
+ */
+export const NUMBERS = numbers;
+
 export const CONTACT = {
-  phones: ['+251932200964', '+251953157324'],
+  phones: [contact.phone1, contact.phone2],
   whatsapp: '+251932200964',
-  telegram: 'canaan09',
-  email: 'salemcanaan1003@gmail.com',
+  telegram: contact.telegram.replace('@', ''),
+  email: contact.email,
 };
 
 export const BANK = {
@@ -25,17 +37,34 @@ export type Program =
   | 'womenProtection'
   | 'youthCommunity';
 
-/**
- * Gallery photos by number, in display order: public/photos/<number>.webp
- * and a smaller copy in public/photos/small/. This repository is public, so
- * confirm guardians' consent before adding photos of children.
- * An empty list hides the gallery page and its links.
- */
-export const PHOTOS: number[] = [
-  35, 42, 48, 41, 39, 47, 45, 14, 43, 40, 17, 12, 44, 38, 15, 28,
-  46, 16, 13, 21, 31, 6, 36, 49, 11, 22, 3, 20, 8, 33, 4, 2,
-  23, 19, 10, 37, 9, 30, 7, 5, 25, 27, 24, 26, 34, 32, 18, 29,
-];
+export interface TeamPhoto {
+  image: string;
+  title?: string;
+  titleAm?: string;
+  category?: 'community' | 'food_aid' | 'maternal' | 'education';
+}
+
+/** The photos in public/photos, listed by vite.config.ts. Undefined in the tests. */
+declare const __PHOTO_FILES__: string[] | undefined;
+
+const fileOf = (image: string) => image.replace(/^\/?photos\//, '');
+
+/** False for a photo that was removed from the folder but is still listed, so that it is left out. */
+export const photoExists = (image?: string) =>
+  Boolean(image) && (typeof __PHOTO_FILES__ === 'undefined' || __PHOTO_FILES__.includes(fileOf(image!)));
+
+/** The address of a photo on the site. The build makes these files: see scripts/photos.mjs. */
+export function photoUrl(image: string, small = false): string {
+  if (import.meta.env?.DEV) return `photos/${fileOf(image)}`;
+  const file = fileOf(image).replace(/(?<!\.webp)$/i, '.webp');
+  return `photos/${small ? 'small/' : ''}${file}`;
+}
+
+/** Gallery photos in display order. An empty list hides the gallery page and its links. */
+export const PHOTOS = ((gallery.photos ?? []) as TeamPhoto[]).filter((photo) => photoExists(photo.image));
+
+/** Photos in the slider at the top of the home page, in order. */
+export const HERO_PHOTOS = homePhotos.photos.map((photo) => photo.image).filter(photoExists);
 
 export const PHOTO_FILTERS = ['all', 'food_aid', 'maternal', 'education', 'community'] as const;
 
@@ -57,6 +86,3 @@ export const CERTIFICATES: { id: number; title: string; issuer: string; date: st
   { id: 2, title: 'Taxpayer Registration Certificate', issuer: 'Ministry of Revenues', date: '2024-11-06', official: true },
   { id: 1, title: 'Signed Project Agreement', issuer: 'Addis Ababa City Administration Bureau of Finance', date: '2025-06-02', official: true },
 ];
-
-/** Gallery photos shown in the slider at the top of the home page, in order. */
-export const HERO_PHOTOS = [48, 7, 49, 12, 38, 31];

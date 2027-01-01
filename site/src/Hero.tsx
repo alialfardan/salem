@@ -1,5 +1,5 @@
 import { type FC, useState } from 'react';
-import { HERO_PHOTOS, type Language, type Page } from './config.ts';
+import { HERO_PHOTOS, type Language, NUMBERS, type Page, photoUrl } from './config.ts';
 import { useSay } from './phrases.ts';
 import { translations } from './translations.ts';
 import ShinyText from './reactbits/ShinyText.tsx';
@@ -43,7 +43,7 @@ export const Hero: FC<HeroProps> = ({
       <div className="absolute inset-0 z-0">
         <img
           key={HERO_PHOTOS[slide]}
-          src={`photos/small/${HERO_PHOTOS[slide]}.webp`}
+          src={photoUrl(HERO_PHOTOS[slide], true)}
           alt=""
           className="w-full h-full object-cover object-center opacity-40 scale-105 filter brightness-75 contrast-125"
         />
@@ -161,25 +161,25 @@ export const Hero: FC<HeroProps> = ({
           <div className="p-4 rounded-2xl bg-purple-950/40 border border-purple-800/30 backdrop-blur-sm flex flex-col items-center justify-center">
             <Users className="w-5 h-5 text-amber-400 mb-1" />
             <span className="text-xl sm:text-2xl font-bold text-white font-heading">
-              150
+              {NUMBERS.mothers}
             </span>
-            <span className="text-xs text-slate-300 mt-0.5">{t.hero.statMothers}</span>
+            <span className="text-xs text-slate-300 mt-0.5">{NUMBERS.mothers} {t.hero.statMothers}</span>
           </div>
 
           <div className="p-4 rounded-2xl bg-purple-950/40 border border-purple-800/30 backdrop-blur-sm flex flex-col items-center justify-center">
             <Heart className="w-5 h-5 text-pink-400 mb-1" />
             <span className="text-xl sm:text-2xl font-bold text-white font-heading">
-              318
+              {NUMBERS.children}
             </span>
-            <span className="text-xs text-slate-300 mt-0.5">{t.hero.statChildren}</span>
+            <span className="text-xs text-slate-300 mt-0.5">{NUMBERS.children} {t.hero.statChildren}</span>
           </div>
 
           <div className="p-4 rounded-2xl bg-purple-950/40 border border-purple-800/30 backdrop-blur-sm flex flex-col items-center justify-center">
             <GraduationCap className="w-5 h-5 text-emerald-400 mb-1" />
             <span className="text-xl sm:text-2xl font-bold text-white font-heading">
-              38
+              {NUMBERS.childrenInSchool}
             </span>
-            <span className="text-xs text-slate-300 mt-0.5">{t.hero.statEducation}</span>
+            <span className="text-xs text-slate-300 mt-0.5">{NUMBERS.childrenInSchool} {t.hero.statEducation}</span>
           </div>
 
           <div className="p-4 rounded-2xl bg-purple-950/40 border border-purple-800/30 backdrop-blur-sm flex flex-col items-center justify-center">

@@ -1,5 +1,6 @@
 import type { FC } from 'react';
 import type { Language, Page } from './config.ts';
+import { News } from './News.tsx';
 import { useSay } from './phrases.ts';
 import { translations } from './translations.ts';
 import { type ProgramItem, ProgramAccordion } from './ProgramAccordion.tsx';
@@ -143,6 +144,7 @@ export const ActivitiesSection: FC<ActivitiesSectionProps> = ({
           onDonate={(key) => onOpenDonateModal(translations.en.activities.items[`${key}Title`])}
         />
         <p className="mt-8 text-center text-xs text-slate-400">{say(ILLUSTRATION_NOTE)}</p>
+        <div className="mt-16 -mb-16"><News limit={3} /></div>
       </div>
     </section>
   );

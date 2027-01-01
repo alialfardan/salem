@@ -35,6 +35,8 @@ export const PHRASES: Record<string, [string, string, string, string, string]> =
   'Dignity & Prevention': ['ክብር እና መከላከል', 'الكرامة والوقاية', 'Dignidad y prevención', 'Würde und Prävention', 'गरिमा और रोकथाम'],
   'Independence & Inclusion': ['ራስን መቻል እና አካታችነት', 'الاستقلال والشمول', 'Independencia e inclusión', 'Selbstständigkeit und Teilhabe', 'आत्मनिर्भरता और समावेश'],
 
+  'Latest Activities': ['የቅርብ ጊዜ ስራዎቻችን', 'آخر الأنشطة', 'Actividades recientes', 'Neueste Aktivitäten', 'हाल की गतिविधियाँ'],
+
   // About
   'Official Government Registration': ['ይፋዊ የመንግስት ምዝገባ', 'تسجيل حكومي رسمي', 'Registro oficial del Gobierno', 'Offizielle staatliche Registrierung', 'आधिकारिक सरकारी पंजीकरण'],
   'Targeted Community Support in Bole Bulbula': ['በቦሌ ቡልቡላ ትኩረት ያደረገ የማህበረሰብ ድጋፍ', 'دعم موجّه للمجتمع في بولي بلبلا', 'Apoyo comunitario específico en Bole Bulbula', 'Gezielte Hilfe für die Gemeinschaft in Bole Bulbula', 'बोले बुलबुला में लक्षित सामुदायिक सहायता'],

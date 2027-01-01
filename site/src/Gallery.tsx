@@ -1,14 +1,15 @@
-import { useEffect, useRef, useState } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
 import { Calendar, Camera, ChevronLeft, ChevronRight, Filter, MapPin, Maximize2, X } from 'lucide-react';
-import { PHOTO_FILTERS, PHOTOS } from './config.ts';
+import { PHOTO_FILTERS, PHOTOS, photoUrl } from './config.ts';
 import { GALLERY_ILLUSTRATIONS, stockPhoto } from './originalContent.ts';
-import { useSay } from './phrases.ts';
+import { LanguageContext, useSay } from './phrases.ts';
 import type { Text } from './translations.ts';
 import { type PageProps, PageShell } from './ui.tsx';
 
 interface Photo {
   id: string;
   title: string;
+  titleAm?: string;
   src: string;
   small: string;
   category: 'community' | 'food_aid' | 'maternal' | 'education';
@@ -17,8 +18,13 @@ interface Photo {
 
 // The organization's own photos first, then the original site's stock pictures.
 const ALL: Photo[] = [
-  ...PHOTOS.map((n): Photo => ({
-    id: String(n), title: String(n), src: `photos/${n}.webp`, small: `photos/small/${n}.webp`, category: 'community',
+  ...PHOTOS.map(({ image, title, titleAm, category }): Photo => ({
+    id: image,
+    title: title || image.match(/^photos\/(\d+)\.webp$/)?.[1] || '',
+    titleAm,
+    src: photoUrl(image),
+    small: photoUrl(image, true),
+    category: category || 'community',
   })),
   ...GALLERY_ILLUSTRATIONS.map(({ photo, ...rest }): Photo => ({ ...rest, src: stockPhoto(photo), small: stockPhoto(photo, 720) })),
 ];
@@ -26,8 +32,16 @@ const ALL: Photo[] = [
 const categoryLabel = (t: Text, { category }: Photo) =>
   category === 'community' ? t.gallery.community : t.gallery.filters[category];
 
+/** The team's title, or the kind of photo when it has none. */
+function useTitle(t: Text) {
+  const say = useSay();
+  const lang = useContext(LanguageContext);
+  return (photo: Photo) => (lang === 'am' && photo.titleAm) || say(photo.title) || categoryLabel(t, photo);
+}
+
 function Lightbox({ t, photo, photos, onChange }: { t: Text; photo: Photo; photos: Photo[]; onChange: (photo: Photo | null) => void }) {
   const say = useSay();
+  const titleOf = useTitle(t);
   const ref = useRef<HTMLDialogElement>(null);
   const g = t.gallery;
   const step = (by: number) => onChange(photos[(photos.indexOf(photo) + by + photos.length) % photos.length]);
@@ -45,7 +59,7 @@ function Lightbox({ t, photo, photos, onChange }: { t: Text; photo: Photo; photo
   return (
     <dialog
       ref={ref}
-      aria-label={`${g.title}: ${say(photo.title)}`}
+      aria-label={`${g.title}: ${titleOf(photo)}`}
       onClose={() => onChange(null)}
       onClick={(e) => e.target === e.currentTarget && ref.current?.close()}
       onKeyDown={(e) => {
@@ -57,7 +71,7 @@ function Lightbox({ t, photo, photos, onChange }: { t: Text; photo: Photo; photo
       <div className="relative bg-black">
         <img
           src={photo.src}
-          alt={photo.description ? say(photo.description) : `${g.description} (${say(photo.title)})`}
+          alt={photo.description ? say(photo.description) : `${g.description} (${titleOf(photo)})`}
           onContextMenu={(e) => e.preventDefault()}
           className="h-[60vh] w-full object-contain select-none"
         />
@@ -81,7 +95,7 @@ function Lightbox({ t, photo, photos, onChange }: { t: Text; photo: Photo; photo
             <span className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5 text-amber-400" aria-hidden />{g.date}</span>
           </span>}
         </div>
-        <h2 className="text-xl sm:text-2xl font-bold text-white mb-2">{say(photo.title)}</h2>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mb-2">{titleOf(photo)}</h2>
         <p className="text-slate-200 text-sm leading-relaxed">{photo.description ? say(photo.description) : g.description}</p>
       </div>
     </dialog>
@@ -90,6 +104,7 @@ function Lightbox({ t, photo, photos, onChange }: { t: Text; photo: Photo; photo
 
 export function Gallery({ t }: PageProps) {
   const say = useSay();
+  const titleOf = useTitle(t);
   const g = t.gallery;
   const [filter, setFilter] = useState<(typeof PHOTO_FILTERS)[number]>('all');
   const [open, setOpen] = useState<Photo | null>(null);
@@ -154,7 +169,7 @@ export function Gallery({ t }: PageProps) {
               </span>
             </span>
             <span className="block p-4 space-y-1.5">
-              <span className="block text-base font-bold text-white group-hover:text-amber-300 transition-colors">{say(photo.title)}</span>
+              <span className="block text-base font-bold text-white group-hover:text-amber-300 transition-colors">{titleOf(photo)}</span>
               <span className="text-xs text-slate-300 line-clamp-2">{photo.description ? say(photo.description) : g.description}</span>
               {!photo.description && (
               <span className="pt-2 flex items-center justify-between gap-2 text-[11px] text-slate-400">

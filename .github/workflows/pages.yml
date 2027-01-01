@@ -35,9 +35,10 @@ jobs:
         with:
           path: site/dist
 
-  # Publishing is manual: run this workflow on main from the Actions tab.
+  # Everything that reaches main and passes the checks is published, so that the
+  # team's changes from the editing panel (.pages.yml) appear by themselves.
   deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     permissions:

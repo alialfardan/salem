@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
-import { HERO_PHOTOS } from './config.ts';
+import { HERO_PHOTOS, photoUrl } from './config.ts';
 import type { Text } from './translations.ts';
 
 const SECONDS = 5;
@@ -43,7 +43,7 @@ export function PhotoSlider({ t, index, onChange }: PhotoSliderProps) {
           return (
             <img
               key={photo}
-              src={near ? `photos/${photo}.webp` : undefined}
+              src={near ? photoUrl(photo) : undefined}
               alt={i === index ? `${t.gallery.description} (${i + 1}/${count})` : ''}
               aria-hidden={i !== index}
               className={`absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-700 ${i === index ? 'opacity-100' : 'opacity-0'}`}
