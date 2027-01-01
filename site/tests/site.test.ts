@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { LANGUAGES, PHOTOS } from '../src/config.ts';
+import { CERTIFICATES, LANGUAGES, PHOTOS } from '../src/config.ts';
 import { translations as content } from '../src/translations.ts';
 import { mailLink, pageFromHash, pickLanguage, whatsappLink } from '../src/links.ts';
 
@@ -70,4 +70,14 @@ test('the gallery is open and every photo in it has its file', () => {
       assert.ok(existsSync(new URL(`../public/photos/${file}`, import.meta.url)), file);
     }
   }
+});
+
+test('every certificate has its files, and only the registration carries the number 7455', () => {
+  assert.equal(CERTIFICATES.length, 10);
+  for (const { id } of CERTIFICATES) {
+    for (const file of [`${id}.webp`, `small/${id}.webp`]) {
+      assert.ok(existsSync(new URL(`../public/certificates/${file}`, import.meta.url)), file);
+    }
+  }
+  assert.deepEqual(CERTIFICATES.filter((c) => c.number).map((c) => [c.title, c.number]), [['Certificate of Registration', '7455']]);
 });
