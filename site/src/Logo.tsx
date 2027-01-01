@@ -67,7 +67,7 @@ export const Logo: FC<LogoProps> = ({
             SCCO
           </span>
         </div>
-        <span className="text-[10px] sm:text-xs tracking-[0.2em] font-bold text-amber-300 uppercase mt-0.5">
+        <span dir="ltr" className="text-[10px] sm:text-xs tracking-[0.2em] font-bold text-amber-300 uppercase mt-0.5">
           “From Street To Strength!”
         </span>
         <span className="text-[9px] sm:text-[10px] tracking-[0.16em] font-semibold text-slate-300 uppercase">
