@@ -16,25 +16,30 @@ const en = {
     donateNow: "Donate Now"
   },
   hero: {
+    heading: "SALEM CANAAN CHARITY ORGANIZATION (SCCO)",
     subheading: "Salem Canaan Charity Organization (SCCO) is an indigenous, board-led Ethiopian charitable organization dedicated to protecting vulnerable children, empowering women, and supporting individuals and families affected by poverty and social vulnerability.",
+    mottoBanner: "“From Street To Strength!”",
+    taglineBanner: "Empowering Mothers. Protecting Children. Building Dignified Futures.",
+    donateButton: "Donate Now",
     discoverPrograms: "Discover Our 5 Programs",
     photoGallery: "View Impact Photos",
-    mothers: "Mothers Identified",
-    children: "Children Protected",
-    education: "Children in Education"
+    statMothers: "150 Mothers Identified",
+    statChildren: "318 Children Protected",
+    statEducation: "38 Children in Education",
+    statTransparency: "Reg. No. 7455 • Direct Field Impact"
   },
   welcome: {
     title: "Welcome to Salem Canaan Charity Organization (SCCO)",
     intro: "SCCO is legally registered in Ethiopia under Registration No. 7455. Our current work focuses on vulnerable mothers and children in Bole Bulbula, Woreda 12, Addis Ababa, in collaboration with the local Women and Children Affairs Office.",
-    coreValuesHeading: "Our Core Pillars Guide Everything We Do"
-  },
-  values: {
-    trustTitle: "Trust",
-    trustDesc: "Building transparent, reliable, and lasting relationships with our community, local government authorities, and generous partners.",
-    faithTitle: "Faith",
-    faithDesc: "Believing in a brighter tomorrow and working tirelessly to turn hope into sustainable self-reliance and strength.",
-    loveTitle: "Love",
-    loveDesc: "Approaching every mother, child, and family with profound empathy, compassion, and unwavering human dignity."
+    coreValuesHeading: "Our Core Pillars Guide Everything We Do",
+    values: {
+      trustTitle: "Trust",
+      trustDesc: "Building transparent, reliable, and lasting relationships with our community, local government authorities, and generous partners.",
+      faithTitle: "Faith",
+      faithDesc: "Believing in a brighter tomorrow and working tirelessly to turn hope into sustainable self-reliance and strength.",
+      loveTitle: "Love",
+      loveDesc: "Approaching every mother, child, and family with profound empathy, compassion, and unwavering human dignity."
+    }
   },
   activities: {
     heading: "Our Programs",
@@ -47,32 +52,38 @@ const en = {
     philosophyTitle: "From Assistance to Empowerment",
     philosophyDesc: "We believe sustainable change comes from creating opportunities—not only providing temporary assistance.",
     items: {
-      childcare: {
-        title: "Childcare & Protection",
-        desc: "Providing safe and nurturing care for vulnerable young children while their mothers pursue work and livelihood opportunities."
-      },
-      education: {
-        title: "Education Support",
-        desc: "Supporting vulnerable school-age children to access, return to, and remain in education."
-      },
-      economicEmpowerment: {
-        title: "Women’s Economic Empowerment",
-        desc: "Providing vocational and life-skills training and connecting women with employment and income-generating opportunities."
-      },
-      womenProtection: {
-        title: "Women’s Protection",
-        desc: "Supporting vulnerable women and contributing to the prevention of violence against women."
-      },
-      youthCommunity: {
-        title: "Youth & Community Support",
-        desc: "Supporting vulnerable youth, older people, and persons with disabilities through pathways toward greater independence and dignity."
-      }
+      childcareTitle: "Childcare & Protection",
+      childcareDesc: "Providing safe and nurturing care for vulnerable young children while their mothers pursue work and livelihood opportunities.",
+      educationTitle: "Education Support",
+      educationDesc: "Supporting vulnerable school-age children to access, return to, and remain in education.",
+      economicEmpowermentTitle: "Women’s Economic Empowerment",
+      economicEmpowermentDesc: "Providing vocational and life-skills training and connecting women with employment and income-generating opportunities.",
+      womenProtectionTitle: "Women’s Protection",
+      womenProtectionDesc: "Supporting vulnerable women and contributing to the prevention of violence against women.",
+      youthCommunityTitle: "Youth & Community Support",
+      youthCommunityDesc: "Supporting vulnerable youth, older people, and persons with disabilities through pathways toward greater independence and dignity."
     }
   },
   about: {
     headerTitle: "About Salem Canaan Charity Organization (SCCO)",
     intro: "Salem Canaan Charity Organization (SCCO) is an indigenous, board-led Ethiopian charitable organization dedicated to protecting vulnerable children, empowering women, and supporting individuals and families affected by poverty and social vulnerability.",
     regNotice: "SCCO is legally registered in Ethiopia under Registration No. 7455. Our current work focuses on vulnerable mothers and children in Bole Bulbula, Woreda 12, Addis Ababa, in collaboration with the local Women and Children Affairs Office.",
+    visionTitle: "Our Vision",
+    visionDesc: "A society where every child is protected, every mother has the opportunity to become self-reliant, and no family is forced to depend on begging for survival.",
+    missionTitle: "Our Mission",
+    missionDesc: "To protect vulnerable children, empower women, strengthen families, and create sustainable pathways from poverty and street begging toward self-reliance and dignity.",
+    impactTitle: "Our Impact",
+    impactDesc: "Through collaboration with local authorities, SCCO has identified an initial group of:",
+    impactMothers: "150 Mothers",
+    impactChildren: "318 Children",
+    impactEducation: "38 Children Supported to Access Education",
+    impactNote: "Our impact will continue to grow as we expand our programs and partnerships.",
+    futureTitle: "Our Future",
+    futureDesc: "SCCO aims to expand its programs across Addis Ababa and, over time, throughout Ethiopia and Africa. Our long-term goal is to help vulnerable mothers build sustainable livelihoods, protect children from the hardships of street life, and contribute to reducing and ultimately ending the cycle of poverty and street begging.",
+    workWithUsTitle: "Work With Us",
+    workWithUsDesc: "Sustainable change requires partnership. We welcome collaboration with government institutions, NGOs, international organizations, foundations, businesses, development partners, donors, volunteers, and individuals who share our commitment to protecting children and empowering vulnerable families.",
+    workWithUsCall: "Protect a Child. Empower a Mother. Transform a Family.",
+    coreValuesTitle: "Our Guiding Values: Trust • Faith • Love",
     certificates: {
       badge: "Official Certificates & Accreditations",
       title: "Official Certificates & Legal Accreditations",
@@ -82,20 +93,7 @@ const en = {
       training: "Team training",
       number: "Reg.",
       close: "Close"
-    },
-    visionTitle: "Our Vision",
-    visionDesc: "A society where every child is protected, every mother has the opportunity to become self-reliant, and no family is forced to depend on begging for survival.",
-    missionTitle: "Our Mission",
-    missionDesc: "To protect vulnerable children, empower women, strengthen families, and create sustainable pathways from poverty and street begging toward self-reliance and dignity.",
-    impactTitle: "Our Impact",
-    impactDesc: "Through collaboration with local authorities, SCCO has identified an initial group of:",
-    impactNote: "Our impact will continue to grow as we expand our programs and partnerships.",
-    futureTitle: "Our Future",
-    futureDesc: "SCCO aims to expand its programs across Addis Ababa and, over time, throughout Ethiopia and Africa. Our long-term goal is to help vulnerable mothers build sustainable livelihoods, protect children from the hardships of street life, and contribute to reducing and ultimately ending the cycle of poverty and street begging.",
-    workWithUsTitle: "Work With Us",
-    workWithUsDesc: "Sustainable change requires partnership. We welcome collaboration with government institutions, NGOs, international organizations, foundations, businesses, development partners, donors, volunteers, and individuals who share our commitment to protecting children and empowering vulnerable families.",
-    workWithUsCall: "Protect a Child. Empower a Mother. Transform a Family.",
-    coreValuesTitle: "Our Guiding Values: Trust • Faith • Love"
+    }
   },
   donations: {
     headerTitle: "Support Our Cause & Make a Difference",
@@ -106,7 +104,14 @@ const en = {
     sponsorTitle: "Sponsor a Mother & Child",
     sponsorDesc: "Continuous sponsorship provides a child with education and allows their mother to undergo vocational training until financial independence.",
     volunteerTitle: "Spread the Word & Volunteer",
-    volunteerDesc: "Partner with us as an educator, mentor, community advocate, or development partner to broaden our reach."
+    volunteerDesc: "Partner with us as an educator, mentor, community advocate, or development partner to broaden our reach.",
+    frequency: {
+      oneTime: "One-Time Donation",
+      monthly: "Monthly Support"
+    },
+    customAmount: "Custom Amount",
+    dedicationOptional: "Dedicate donation in honor or memory of someone (optional)",
+    close: "Close"
   },
   gallery: {
     title: "Our Photo Gallery",
@@ -121,6 +126,7 @@ const en = {
     empty: "No photos in this category yet.",
     community: "Community",
     attached: "Attached",
+    illustration: "Illustrative",
     description: "Field photo documenting Salem Canaan community activities in Addis Ababa, Ethiopia.",
     location: "Sub City, Addis Ababa, Ethiopia",
     date: "September 2026",
@@ -134,14 +140,25 @@ const en = {
     addressTitle: "Location & Office",
     addressVal: "Addis Ababa, Ethiopia – Bole Bulbula, Woreda 12",
     phoneTitle: "Phone Numbers",
+    phoneVal: "+251932200964",
+    phoneVal2: "+251953157324",
     whatsappTitle: "WhatsApp Direct",
+    whatsappVal: "+251932200964",
     telegramTitle: "Telegram Channel",
+    telegramVal: "@canaan09",
     hoursTitle: "Working Hours",
     hoursVal: "Mon – Sat: 8:30 AM – 5:30 PM (East Africa Time)",
     emailTitle: "Official Email",
+    emailVal: "salemcanaan1003@gmail.com",
+    websiteTitle: "Official Website",
+    websiteVal: "https://salemcanaan.org/",
+    followUsTitle: "Follow Our Work",
     closingNote: "“From Street To Strength!” Protect a Child. Empower a Mother. Transform a Family.",
     form: {
       name: "Full Name",
+      email: "Email Address",
+      phone: "Phone Number",
+      subject: "Subject",
       purpose: "Purpose of Inquiry",
       purposeGeneral: "General Inquiry",
       purposeVolunteer: "Volunteer & Field Collaboration",
@@ -157,23 +174,14 @@ const en = {
   ui: {
     accountName: "Account name",
     accountNumber: "Account number",
-    swift: "SWIFT code (from outside Ethiopia)",
-    telebirr: "Telebirr phone number",
     bankTitle: "Bank transfer and Telebirr",
-    bankName: "Commercial Bank of Ethiopia (CBE)",
     copy: "Copy",
     copied: "Copied",
     after: "After your transfer, send us a message so we can confirm it and thank you.",
-    tell: "Message us on WhatsApp",
-    tellMessage: "Hello, I have sent a donation to Salem Canaan Charity Organization.",
     safety: "We never ask for your card number or passwords.",
     sendWhatsapp: "Send on WhatsApp",
     sendEmail: "Send by email",
     hint: "Your message opens in WhatsApp or your email app, ready to send.",
-    missing: "Write your message first.",
-    registration: "Registration number",
-    menu: "Menu",
-    language: "Language",
     skip: "Skip to content"
   }
 };
@@ -182,183 +190,6 @@ export type Text = typeof en;
 
 export const translations: Record<Language, Text> = {
   en,
-  ar: {
-    orgName: "منظمة سالم كنعان الخيرية (SCCO)",
-    motto: "«من الشارع إلى القوة والتمكين!»",
-    tagline: "تمكين الأمهات. حماية الأطفال. بناء مستقبل كريم.",
-    charitySub: "منظمة خيرية إثيوبية أهلية بقيادة مجلس إدارة • رقم التسجيل 7455",
-    regNumber: "مسجلة رسمياً وقانونياً في إثيوبيا تحت رقم التسجيل: 7455",
-    nav: {
-      home: "الرئيسية",
-      aboutUs: "من نحن",
-      activities: "برامجنا الخمسة",
-      donations: "التبرعات",
-      gallery: "معرض الصور",
-      contactUs: "اتصل بنا",
-      donateNow: "تبرع الآن"
-    },
-    hero: {
-      subheading: "منظمة خيرية إثيوبية أهلية بقيادة مجلس إدارة، مكرسة لحماية الأطفال المعرضين للخطر، وتمكين المرأة، ودعم الأفراد والأسر المتأثرة بالفقر والهشاشة الاجتماعية في أديس أبابا.",
-      discoverPrograms: "استكشف برامجنا الـ 5",
-      photoGallery: "شاهد صور الأثر الميداني",
-      mothers: "أماً تم تحديدهن",
-      children: "طفلاً تحت الرعاية",
-      education: "طفلاً مدعوماً للتعليم"
-    },
-    welcome: {
-      title: "مرحباً بكم في منظمة سالم كنعان الخيرية (SCCO)",
-      intro: "مسجلة قانونياً في إثيوبيا تحت رقم التسجيل 7455. يركز عملنا الميداني الحالي على الأمهات والأطفال الأكثر هشاشة في بولي بلبلا، ووريدا 12، أديس أبابا، بالتعاون الوثيق مع مكتب شؤون المرأة والطفل المحلي.",
-      coreValuesHeading: "ركائزنا الأساسية: الثقة • الإيمان • المحبة"
-    },
-    values: {
-      trustTitle: "الثقة",
-      trustDesc: "بناء علاقات شفافة وموثوقة ودائمة مع مجتمعنا والسلطات والشركاء المانحين.",
-      faithTitle: "الإيمان",
-      faithDesc: "الإيمان الراسخ بغد أفضل والعمل الدؤوب لتحويل الأمل إلى اكتفاء ذاتي وقوة حقيقية.",
-      loveTitle: "المحبة",
-      loveDesc: "التعامل مع كل أم وطفل وأسرة برحمة عميقة وإنسانية تصون الكرامة."
-    },
-    activities: {
-      heading: "برامجنا ومشاريعنا",
-      subheading: "خلق مسارات مستدامة تنقل الأسر من الفقر والتسول إلى الاعتماد على الذات والكرامة الإنسانية.",
-      viewAll: "عرض كافة البرامج الخمسة",
-      learnMore: "معرفة المزيد",
-      supportThis: "ادعم هذا البرنامج",
-      currentFocusTitle: "تركيزنا الحالي",
-      currentFocusDesc: "تعطي المنظمة الأولوية حالياً للأمهات اللاتي يربين أطفالهن بمفردهن والأمهات اللاتي يعتمدن على التسول مع أطفالهن. نعمل على معالجة التحديات التي تبقي الأسر محاصرة في الفقر من خلال الدمج بين رعاية الأطفال، والتعليم، وتنمية المهارات، وفرص العمل، ودعم سبل العيش.",
-      philosophyTitle: "من المساعدة إلى التمكين",
-      philosophyDesc: "نؤمن بأن التغيير المستدام ينبع من خلق الفرص الحقيقية—وليس فقط بتقديم المساعدات المؤقتة.",
-      items: {
-        childcare: {
-          title: "رعاية الأطفال وحمايتهم",
-          desc: "توفير رعاية آمنة ومغذية للأطفال الصغار أثناء سعي أمهاتهم للعمل وتأمين سبل العيش الكريمة."
-        },
-        education: {
-          title: "دعم التعليم",
-          desc: "دعم الأطفال في سن الدراسة للوصول إلى مقاعد التعليم والعودة إليها والاستمرار فيها."
-        },
-        economicEmpowerment: {
-          title: "التمكين الاقتصادي للمرأة",
-          desc: "تقديم التدريب المهني والمهارات الحياتية وربط النساء بفرص العمل والأنشطة المدرة للدخل المستدام."
-        },
-        womenProtection: {
-          title: "حماية المرأة",
-          desc: "دعم النساء الأكثر ضعفاً والمساهمة الفاعلة في الوقاية من العنف الموجه ضد المرأة."
-        },
-        youthCommunity: {
-          title: "دعم الشباب والمجتمع",
-          desc: "دعم الشباب والمسنين وذوي الإعاقة من خلال مسارات تؤدي إلى استقلالية وكرامة أكبر."
-        }
-      }
-    },
-    about: {
-      headerTitle: "عن منظمة سالم كنعان الخيرية (SCCO)",
-      intro: "منظمة سالم كنعان الخيرية (SCCO) هي منظمة خيرية إثيوبية أهلية، يقودها مجلس إدارة، مكرسة لحماية الأطفال المعرضين للخطر، وتمكين المرأة، ودعم الأفراد والأسر المتأثرة بالفقر والهشاشة الاجتماعية.",
-      regNotice: "مسجلة قانونياً في إثيوبيا تحت رقم التسجيل 7455. يركز عملنا الحالي على الأمهات والأطفال الأكثر ضعفاً في بولي بلبلا، ووريدا 12، أديس أبابا، بالتعاون الوثيق مع مكتب شؤون المرأة والطفل المحلي.",
-      certificates: {
-        badge: "الشهادات والاعتمادات الرسمية",
-        title: "الشهادات والتراخيص القانونية",
-        subtitle: "وثائق التسجيل والاعتماد الحكومي لمنظمة سالم كنعان الخيرية بموجب ترخيص رقم 7455 الصادر عن هيئة منظمات المجتمع المدني الإثيوبية.",
-        view: "معاينة الشهادة بدقة كاملة",
-        official: "وثيقة رسمية",
-        training: "تدريب الفريق",
-        number: "رقم",
-        close: "إغلاق"
-      },
-      visionTitle: "رؤيتنا",
-      visionDesc: "مجتمع يتمتع فيه كل طفل بالحماية، وتتاح فيه لكل أم فرصة الاعتماد على الذات، ولا تضطر فيه أي أسرة للاعتماد على التسول من أجل البقاء.",
-      missionTitle: "رسالتنا",
-      missionDesc: "حماية الأطفال المعرضين للخطر، وتمكين المرأة، وتقوية الروابط الأسرية، وخلق مسارات مستدامة تنقل من الفقر وتسول الشوارع نحو الاعتماد على الذات والكرامة.",
-      impactTitle: "أثرنا على أرض الواقع",
-      impactDesc: "من خلال التعاون مع السلطات المحلية، قامت المنظمة بتحديد مجموعة أولية مكونة من:",
-      impactNote: "سيستمر أثرنا الإنساني في النمو مع توسع برامجنا وشراكاتنا.",
-      futureTitle: "مستقبلنا وتطلعاتنا",
-      futureDesc: "تهدف المنظمة إلى توسيع برامجها في جميع أنحاء أديس أبابا، ومع مرور الوقت، في كافة أرجاء إثيوبيا وقارة إفريقيا. هدفنا طويل الأمد هو مساعدة الأمهات على بناء سبل عيش مستدامة، وحماية الأطفال من قسوة حياة الشوارع، والمساهمة الفاعلة في الحد من حلقة الفقر والتسول وإنهائها تماماً.",
-      workWithUsTitle: "اعمل معنا وكن شريكاً في التغيير",
-      workWithUsDesc: "يتطلب التغيير المستدام شراكة حقيقية. نرحب بالتعاون مع المؤسسات الحكومية، والمنظمات غير الحكومية، والمنظمات الدولية، والشركات، وشركاء التنمية، والمانحين، والمتطوعين، والأفراد الذين يشاركوننا الالتزام بحماية الأطفال وتمكين الأسر الهشة.",
-      workWithUsCall: "احمِ طفلاً. مكّن أماً. غيّر مصير أسرة.",
-      coreValuesTitle: "قيمنا الجوهرية: الثقة • الإيمان • المحبة"
-    },
-    donations: {
-      headerTitle: "ادعم قضيتنا واصنع فارقاً حقيقياً",
-      intro: "تبرعك يفتح مساراً مستداماً من التسول إلى القوة والاكتفاء الذاتي. ساعدنا على حماية الأطفال وتمكين الأمهات وتأهيل الأسر في بولي بلبلا، أديس أبابا.",
-      waysToHelpTitle: "طرق المساهمة والمساعدة",
-      monetaryTitle: "التبرعات المالية المباشرة",
-      monetaryDesc: "تُخصص المساهمات لتمويل مراكز رعاية الأطفال، وحقائب التعليم، ومعدات التدريب المهني، والمواد الغذائية للأسر.",
-      sponsorTitle: "كفالة أم وطفلها",
-      sponsorDesc: "الكفالة المستمرة تضمن للطفل استمرار تعليمه وتتيح لأمه التدريب المهني حتى تصل إلى الاستقلال المالي والكرامة.",
-      volunteerTitle: "نشر الرسالة والتطوع",
-      volunteerDesc: "تطوع بخبراتك أو انشر رسالتنا لتوسيع مظلة الدعم والوصول إلى المزيد من الأسر المحتاجة."
-    },
-    gallery: {
-      title: "معرض الصور والأثر الميداني",
-      subtitle: "لمحات حية من التدريب المهني، ورعاية الأطفال، وتوزيع الدعم في بولي بلبلا، أديس أبابا.",
-      filters: {
-        all: "كافة الصور",
-        food_aid: "رعاية الأطفال والغذاء",
-        maternal: "تمكين المرأة",
-        education: "دعم التعليم",
-        community: "الأثر الميداني"
-      },
-      empty: "لا توجد صور في هذا التصنيف حالياً.",
-      community: "المجتمع",
-      attached: "مرفقة",
-      description: "صورة ميدانية توثّق أنشطة سالم كنعان المجتمعية في أديس أبابا، إثيوبيا.",
-      location: "أديس أبابا، إثيوبيا",
-      date: "سبتمبر 2026",
-      previous: "الصورة السابقة",
-      next: "الصورة التالية",
-      close: "إغلاق"
-    },
-    contact: {
-      headerTitle: "اتصل بمنظمة سالم كنعان الخيرية (SCCO)",
-      intro: "نرحب بالشراكات مع المؤسسات والمنظمات والأفراد في كل أنحاء العالم. تواصل معنا للتعاون أو لزيارة مركزنا الميداني في أديس أبابا.",
-      addressTitle: "العنوان والمقر الميداني",
-      addressVal: "أديس أبابا، إثيوبيا – بولي بلبلا، ووريدا 12",
-      phoneTitle: "أرقام الهاتف المباشرة",
-      whatsappTitle: "واتساب المباشر",
-      telegramTitle: "قناة تيليجرام",
-      hoursTitle: "ساعات العمل",
-      hoursVal: "الإثنين – السبت: 8:30 صباحاً – 5:30 مساءً (توقيت شرق إفريقيا)",
-      emailTitle: "البريد الإلكتروني الرسمي",
-      closingNote: "«من الشارع إلى القوة والتمكين!» احمِ طفلاً. مكّن أماً. غيّر مصير أسرة.",
-      form: {
-        name: "الاسم الكامل",
-        purpose: "الغرض من التواصل",
-        purposeGeneral: "استفسار عام",
-        purposeVolunteer: "التطوع والتعاون الميداني",
-        purposePartnership: "شراكة مؤسسية أو غير ربحية",
-        purposeDonation: "استفسار عن التبرع وكفالة البرامج",
-        message: "رسالتك"
-      }
-    },
-    footer: {
-      rights: "منظمة سالم كنعان الخيرية (SCCO). جميع الحقوق محفوظة.",
-      quickLinks: "روابط سريعة"
-    },
-    ui: {
-      accountName: "اسم الحساب",
-      accountNumber: "رقم الحساب",
-      swift: "رمز سويفت (من خارج إثيوبيا)",
-      telebirr: "رقم هاتف تيليبير (Telebirr)",
-      bankTitle: "التحويل البنكي وتيليبير",
-      bankName: "البنك التجاري الإثيوبي (CBE)",
-      copy: "نسخ",
-      copied: "تم النسخ",
-      after: "بعد التحويل، أرسل لنا رسالة لنؤكد وصوله ونشكرك.",
-      tell: "راسلنا على واتساب",
-      tellMessage: "مرحبًا، أرسلت تبرعًا إلى منظمة سالم كنعان الخيرية.",
-      safety: "لا نطلب منك أبدًا رقم بطاقتك أو كلمات المرور.",
-      sendWhatsapp: "أرسل عبر واتساب",
-      sendEmail: "أرسل بالبريد",
-      hint: "تُفتح رسالتك في واتساب أو تطبيق البريد جاهزة للإرسال.",
-      missing: "اكتب رسالتك أولًا.",
-      registration: "رقم التسجيل",
-      menu: "القائمة",
-      language: "اللغة",
-      skip: "انتقل إلى المحتوى"
-    }
-  },
   am: {
     orgName: "የሳሌም ከነዓን የበጎ አድራጎት ድርጅት (SCCO)",
     motto: "“ከጎዳና ወደ ጥንካሬ!”",
@@ -375,25 +206,30 @@ export const translations: Record<Language, Text> = {
       donateNow: "አሁኑኑ ይለግሱ"
     },
     hero: {
+      heading: "የሳሌም ከነዓን የበጎ አድራጎት ድርጅት (SCCO)",
       subheading: "የሳሌም ከነዓን የበጎ አድራጎት ድርጅት (SCCO) ተጋላጭ የሆኑ ህፃናትን ለመጠበቅ፣ ሴቶችን ለማብቃት እና በድህነት የተጎዱ ግለሰቦችንና ቤተሰቦችን ለመደገፍ ቆርጦ የተነሳ በቦርድ የሚመራ የኢትዮጵያ የበጎ አድራጎት ድርጅት ነው።",
+      mottoBanner: "“ከጎዳና ወደ ጥንካሬ!”",
+      taglineBanner: "እናቶችን ማብቃት። ህፃናትን መጠበቅ። ክብር ያለው የወደፊት ህይወት መገንባት።",
+      donateButton: "አሁኑኑ ይለግሱ",
       discoverPrograms: "5ቱን ፕሮግራሞቻችንን ይመልከቱ",
       photoGallery: "የስራዎቻችንን ፎቶዎች ይመልከቱ",
-      mothers: "እናቶች ተለይተዋል",
-      children: "ህፃናት በጥበቃ ስር",
-      education: "ህፃናት ወደ ትምህርት ገብተዋል"
+      statMothers: "150 እናቶች ተለይተዋል",
+      statChildren: "318 ህፃናት በጥበቃ ስር",
+      statEducation: "38 ህፃናት ወደ ትምህርት ገብተዋል",
+      statTransparency: "ምዝገባ ቁጥር 7455 • 100% ቀጥተኛ ተፅዕኖ"
     },
     welcome: {
       title: "እንኳን ወደ ሳሌም ከነዓን የበጎ አድራጎት ድርጅት በደህና መጡ",
       intro: "SCCO በኢትዮጵያ በህጋዊ መንገድ በምዝገባ ቁጥር 7455 የተመዘገበ ሲሆን፣ አሁን ላይ በአዲስ አበባ ቦሌ ቡልቡላ ወረዳ 12 ከአካባቢው ሴቶችና ህፃናት ጉዳይ ጽህፈት ቤት ጋር በመተባበር ተጋላጭ በሆኑ እናቶችና ህፃናት ላይ በትኩረት እየሰራ ይገኛል።",
-      coreValuesHeading: "መሰረታዊ እሴቶቻችን፡ እምነት • ተስፋ • ፍቅር"
-    },
-    values: {
-      trustTitle: "እምነት እና ታማኝነት",
-      trustDesc: "ከማህበረሰቡ፣ ከመንግስት አካላት እና ከለጋሾቻችን ጋር ግልጽ እና አስተማማኝ ግንኙነት መፍጠር።",
-      faithTitle: "ተስፋ እና ፅናት",
-      faithDesc: "የተሻለ ብሩህ ቀን እንደሚመጣ በማመን ተስፋን ወደ ዘላቂ ራስን መቻልና ጥንካሬ መለወጥ።",
-      loveTitle: "እውነተኛ ፍቅር",
-      loveDesc: "እያንዳንዱን እናት፣ ህፃን እና ቤተሰብ በሙሉ ሰብዓዊ አክብሮት፣ ርህራሄና ቅንነት ማገልገል።"
+      coreValuesHeading: "መሰረታዊ እሴቶቻችን፡ እምነት • ተስፋ • ፍቅር",
+      values: {
+        trustTitle: "እምነት እና ታማኝነት",
+        trustDesc: "ከማህበረሰቡ፣ ከመንግስት አካላት እና ከለጋሾቻችን ጋር ግልጽ እና አስተማማኝ ግንኙነት መፍጠር።",
+        faithTitle: "ተስፋ እና ፅናት",
+        faithDesc: "የተሻለ ብሩህ ቀን እንደሚመጣ በማመን ተስፋን ወደ ዘላቂ ራስን መቻልና ጥንካሬ መለወጥ።",
+        loveTitle: "እውነተኛ ፍቅር",
+        loveDesc: "እያንዳንዱን እናት፣ ህፃን እና ቤተሰብ በሙሉ ሰብዓዊ አክብሮት፣ ርህራሄና ቅንነት ማገልገል።"
+      }
     },
     activities: {
       heading: "ዋና ዋና ፕሮግራሞቻችን",
@@ -406,32 +242,38 @@ export const translations: Record<Language, Text> = {
       philosophyTitle: "ከጊዜያዊ እርዳታ ወደ ዘላቂ ማብቃት",
       philosophyDesc: "ዘላቂ ለውጥ የሚመጣው ጊዜያዊ እርዳታ በመስጠት ብቻ ሳይሆን እውነተኛ እድሎችን በመፍጠር እንደሆነ እናምናለን።",
       items: {
-        childcare: {
-          title: "የህፃናት እንክብካቤ እና ጥበቃ",
-          desc: "እናቶች የስራ እና የገቢ ማስገኛ እድሎችን በሚከታተሉበት ወቅት ለህፃናት ልጆቻቸው ደህንነቱ የተጠበቀ እንክብካቤ መስጠት።"
-        },
-        education: {
-          title: "የትምህርት ድጋፍ",
-          desc: "የትምህርት እድሜ ላይ የደረሱ ተጋላጭ ህፃናት ትምህርታቸውን እንዲጀምሩ፣ እንዲቀጥሉ እና እንዳያቋርጡ መደገፍ።"
-        },
-        economicEmpowerment: {
-          title: "የሴቶች ኢኮኖሚያዊ ማብቃት",
-          desc: "የሙያ እና የህይወት ክህሎት ስልጠናዎችን በመስጠት ሴቶችን ከስራ እና ገቢ ማስገኛ እድሎች ጋር ማገናኘት።"
-        },
-        womenProtection: {
-          title: "የሴቶች ጥበቃ",
-          desc: "ተጋላጭ የሆኑ ሴቶችን መደገፍ እና በሴቶች ላይ የሚደርሱ ጥቃቶችን ለመከላከል የበኩሉን ድርሻ መወጣት።"
-        },
-        youthCommunity: {
-          title: "የወጣቶች እና የማህበረሰብ ድጋፍ",
-          desc: "ተጋላጭ ወጣቶችን፣ አረጋውያንን እና አካል ጉዳተኞችን ራሳቸውን ችለው በክብር እንዲኖሩ መደገፍ።"
-        }
+        childcareTitle: "የህፃናት እንክብካቤ እና ጥበቃ",
+        childcareDesc: "እናቶች የስራ እና የገቢ ማስገኛ እድሎችን በሚከታተሉበት ወቅት ለህፃናት ልጆቻቸው ደህንነቱ የተጠበቀ እንክብካቤ መስጠት።",
+        educationTitle: "የትምህርት ድጋፍ",
+        educationDesc: "የትምህርት እድሜ ላይ የደረሱ ተጋላጭ ህፃናት ትምህርታቸውን እንዲጀምሩ፣ እንዲቀጥሉ እና እንዳያቋርጡ መደገፍ።",
+        economicEmpowermentTitle: "የሴቶች ኢኮኖሚያዊ ማብቃት",
+        economicEmpowermentDesc: "የሙያ እና የህይወት ክህሎት ስልጠናዎችን በመስጠት ሴቶችን ከስራ እና ገቢ ማስገኛ እድሎች ጋር ማገናኘት።",
+        womenProtectionTitle: "የሴቶች ጥበቃ",
+        womenProtectionDesc: "ተጋላጭ የሆኑ ሴቶችን መደገፍ እና በሴቶች ላይ የሚደርሱ ጥቃቶችን ለመከላከል የበኩሉን ድርሻ መወጣት።",
+        youthCommunityTitle: "የወጣቶች እና የማህበረሰብ ድጋፍ",
+        youthCommunityDesc: "ተጋላጭ ወጣቶችን፣ አረጋውያንን እና አካል ጉዳተኞችን ራሳቸውን ችለው በክብር እንዲኖሩ መደገፍ።"
       }
     },
     about: {
       headerTitle: "ስለ ሳሌም ከነዓን የበጎ አድራጎት ድርጅት (SCCO)",
       intro: "የሳሌም ከነዓን የበጎ አድራጎት ድርጅት (SCCO) ተጋላጭ የሆኑ ህፃናትን ለመጠበቅ፣ ሴቶችን ለማብቃት እና በድህነት የተጎዱ ግለሰቦችንና ቤተሰቦችን ለመደገፍ የተቋቋመ በቦርድ የሚመራ የኢትዮጵያ የበጎ አድራጎት ድርጅት ነው።",
       regNotice: "SCCO በኢትዮጵያ በህጋዊ መንገድ በምዝገባ ቁጥር 7455 የተመዘገበ ነው። ስራችን በአሁኑ ወቅት በአዲስ አበባ ቦሌ ቡልቡላ ወረዳ 12 ከአካባቢው ሴቶችና ህፃናት መምሪያ ጋር በመተባበር ይከናወናል።",
+      visionTitle: "ራዕያችን",
+      visionDesc: "እያንዳንዱ ህፃን የተጠበቀበት፣ እያንዳንዷ እናት ራሷን የምትችልበት እና ማንም ቤተሰብ በልመና ላይ እንዳይመሰረት የተደረገበት ማህበረሰብ ማየት።",
+      missionTitle: "ተልዕኳችን",
+      missionDesc: "ተጋላጭ ህፃናትን መጠበቅ፣ ሴቶችን ማብቃት፣ ቤተሰቦችን ማጠናከር እና ከድህነትና ከጎዳና ልመና ወደ ራስን መቻልና ክብር የሚያሸጋግሩ ዘላቂ መንገዶችን መፍጠር።",
+      impactTitle: "የእስካሁኑ ተጨባጭ ተፅዕኖ",
+      impactDesc: "ከአካባቢው አስተዳደር ጋር በመተባበር ድርጅቱ የመጀመሪያዎቹን ተረጂዎች ለይቷል፡",
+      impactMothers: "150 እናቶች",
+      impactChildren: "318 ህፃናት",
+      impactEducation: "38 ህፃናት የትምህርት እድል አግኝተዋል",
+      impactNote: "ስራችን እና አጋርነታችን እየሰፋ በሄደ ቁጥር የተደጋፊዎች ቁጥር እያደገ ይቀጥላል።",
+      futureTitle: "የወደፊት እቅዳችን",
+      futureDesc: "ድርጅቱ ፕሮግራሞቹን በመላው አዲስ አበባ፣ በሂደትም በመላው ኢትዮጵያ እና አፍሪካ ለማስፋፋት ያለመ ነው። ዋናው አላማችን እናቶች ዘላቂ ኑሮ እንዲገነቡ መርዳት፣ ህፃናትን ከመከራ መጠበቅ እና የልመናን አዙሪት ለአንዴና ለመጨረሻ ጊዜ ማስቆም ነው።",
+      workWithUsTitle: "አብረውን ይስሩ",
+      workWithUsDesc: "ዘላቂ ለውጥ አጋርነትን ይጠይቃል። ከመንግስት፣ ከአለም አቀፍ ድርጅቶች፣ ከለጋሾች፣ ከበጎ ፈቃደኞች እና ህፃናትንና እናቶችን ለመርዳት ቁርጠኛ ከሆኑ ግለሰቦች ጋር በጋራ ለመስራት ዝግጁ ነን።",
+      workWithUsCall: "ህፃንን ይጠብቁ። እናትን ያብቁ። ቤተሰብን ይለውጡ።",
+      coreValuesTitle: "መርሆዎቻችን፡ እምነት • ተስፋ • ፍቅር",
       certificates: {
         badge: "ኦፊሴላዊ ምስክር ወረቀቶች እና ፍቃዶች",
         title: "ህጋዊ የምስክር ወረቀቶች እና የብቃት ማረጋገጫዎች",
@@ -441,20 +283,7 @@ export const translations: Record<Language, Text> = {
         training: "የቡድን ስልጠና",
         number: "ቁጥር",
         close: "ዝጋ"
-      },
-      visionTitle: "ራዕያችን",
-      visionDesc: "እያንዳንዱ ህፃን የተጠበቀበት፣ እያንዳንዷ እናት ራሷን የምትችልበት እና ማንም ቤተሰብ በልመና ላይ እንዳይመሰረት የተደረገበት ማህበረሰብ ማየት።",
-      missionTitle: "ተልዕኳችን",
-      missionDesc: "ተጋላጭ ህፃናትን መጠበቅ፣ ሴቶችን ማብቃት፣ ቤተሰቦችን ማጠናከር እና ከድህነትና ከጎዳና ልመና ወደ ራስን መቻልና ክብር የሚያሸጋግሩ ዘላቂ መንገዶችን መፍጠር።",
-      impactTitle: "የእስካሁኑ ተጨባጭ ተፅዕኖ",
-      impactDesc: "ከአካባቢው አስተዳደር ጋር በመተባበር ድርጅቱ የመጀመሪያዎቹን ተረጂዎች ለይቷል፡",
-      impactNote: "ስራችን እና አጋርነታችን እየሰፋ በሄደ ቁጥር የተደጋፊዎች ቁጥር እያደገ ይቀጥላል።",
-      futureTitle: "የወደፊት እቅዳችን",
-      futureDesc: "ድርጅቱ ፕሮግራሞቹን በመላው አዲስ አበባ፣ በሂደትም በመላው ኢትዮጵያ እና አፍሪካ ለማስፋፋት ያለመ ነው። ዋናው አላማችን እናቶች ዘላቂ ኑሮ እንዲገነቡ መርዳት፣ ህፃናትን ከመከራ መጠበቅ እና የልመናን አዙሪት ለአንዴና ለመጨረሻ ጊዜ ማስቆም ነው።",
-      workWithUsTitle: "አብረውን ይስሩ",
-      workWithUsDesc: "ዘላቂ ለውጥ አጋርነትን ይጠይቃል። ከመንግስት፣ ከአለም አቀፍ ድርጅቶች፣ ከለጋሾች፣ ከበጎ ፈቃደኞች እና ህፃናትንና እናቶችን ለመርዳት ቁርጠኛ ከሆኑ ግለሰቦች ጋር በጋራ ለመስራት ዝግጁ ነን።",
-      workWithUsCall: "ህፃንን ይጠብቁ። እናትን ያብቁ። ቤተሰብን ይለውጡ።",
-      coreValuesTitle: "መርሆዎቻችን፡ እምነት • ተስፋ • ፍቅር"
+      }
     },
     donations: {
       headerTitle: "ስራችንን ይደግፉ እና ህይወትን ይለውጡ",
@@ -465,7 +294,14 @@ export const translations: Record<Language, Text> = {
       sponsorTitle: "እናትን ወይም ህፃንን መደገፍ",
       sponsorDesc: "ቋሚ ወርሃዊ ድጋፍ በማድረግ የአንድን ህፃን ትምህርት እና የእናቱን ስልጠና ይደግፉ።",
       volunteerTitle: "በበጎ ፈቃደኝነት መሳተፍ",
-      volunteerDesc: "ሙያዎትን እና ጊዜዎትን በማካፈል በስልጠና እና በእርዳታ ስራዎቻችን አብረውን ያገልግሉ።"
+      volunteerDesc: "ሙያዎትን እና ጊዜዎትን በማካፈል በስልጠና እና በእርዳታ ስራዎቻችን አብረውን ያገልግሉ።",
+      frequency: {
+        oneTime: "የአንድ ጊዜ ልገሳ",
+        monthly: "ወርሃዊ ቋሚ ድጋፍ"
+      },
+      customAmount: "የሚፈልጉትን የገንዘብ መጠን ያስገቡ",
+      dedicationOptional: "ልገሳውን በሌላ ሰው ስም ለማድረግ (አማራጭ)",
+      close: "ዝጋ"
     },
     gallery: {
       title: "የሜዳ ላይ ስራዎች የፎቶ ማህደር",
@@ -480,6 +316,7 @@ export const translations: Record<Language, Text> = {
       empty: "በዚህ ምድብ የተመዘገበ ፎቶ የለም።",
       community: "ማህበረሰብ",
       attached: "የተያያዘ",
+      illustration: "ማሳያ",
       description: "በአዲስ አበባ፣ ኢትዮጵያ የሳሌም ከነዓን የማህበረሰብ እንቅስቃሴዎችን የሚያሳይ ፎቶ።",
       location: "ክፍለ ከተማ፣ አዲስ አበባ፣ ኢትዮጵያ",
       date: "ሴፕቴምበር 2026",
@@ -493,14 +330,25 @@ export const translations: Record<Language, Text> = {
       addressTitle: "አድራሻ እና ቢሮ",
       addressVal: "አዲስ አበባ፣ ኢትዮጵያ – ቦሌ ቡልቡላ፣ ወረዳ 12",
       phoneTitle: "ስልክ ቁጥሮች",
+      phoneVal: "+251932200964",
+      phoneVal2: "+251953157324",
       whatsappTitle: "ቀጥታ ዋትስአፕ",
+      whatsappVal: "+251932200964",
       telegramTitle: "ቴሌግራም ቻናል",
+      telegramVal: "@canaan09",
       hoursTitle: "የስራ ሰዓት",
       hoursVal: "ከሰኞ – ቅዳሜ: ከጠዋቱ 2:30 – ከሰዓት 11:30",
       emailTitle: "ኢሜይል",
+      emailVal: "salemcanaan1003@gmail.com",
+      websiteTitle: "ድረ-ገጽ",
+      websiteVal: "https://salemcanaan.org/",
+      followUsTitle: "በማህበራዊ ሚዲያ ይከታተሉን",
       closingNote: "“ከጎዳና ወደ ጥንካሬ!” ህፃንን ይጠብቁ። እናትን ያብቁ። ቤተሰብን ይለውጡ።",
       form: {
         name: "ሙሉ ስም",
+        email: "ኢሜይል",
+        phone: "ስልክ ቁጥር",
+        subject: "ርዕስ",
         purpose: "የመልእክቱ ዓላማ",
         purposeGeneral: "አጠቃላይ ጥያቄ",
         purposeVolunteer: "የበጎ ፈቃደኝነት",
@@ -516,24 +364,200 @@ export const translations: Record<Language, Text> = {
     ui: {
       accountName: "የሂሳብ ስም",
       accountNumber: "የሂሳብ ቁጥር",
-      swift: "የስዊፍት ኮድ (ከኢትዮጵያ ውጭ ለሚላክ)",
-      telebirr: "ቴሌብር ስልክ ቁጥር",
       bankTitle: "የባንክ ዝውውር / ቴሌብር",
-      bankName: "የኢትዮጵያ ንግድ ባንክ (CBE)",
       copy: "ቅዳ",
       copied: "ተቀድቷል",
       after: "ገንዘቡን ከላኩ በኋላ መድረሱን እንድናረጋግጥ እና እንድናመሰግንዎ መልእክት ይላኩልን።",
-      tell: "በዋትስአፕ ይጻፉልን",
-      tellMessage: "ሰላም፣ ለሳሌም ከነዓን የበጎ አድራጎት ድርጅት ልገሳ ልኬያለሁ።",
       safety: "የካርድ ቁጥርዎን ወይም የይለፍ ቃልዎን በፍጹም አንጠይቅም።",
       sendWhatsapp: "በዋትስአፕ ላክ",
       sendEmail: "በኢሜይል ላክ",
       hint: "መልእክትዎ ለመላክ ተዘጋጅቶ በዋትስአፕ ወይም በኢሜይል መተግበሪያዎ ይከፈታል።",
-      missing: "መጀመሪያ መልእክትዎን ይጻፉ።",
-      registration: "የምዝገባ ቁጥር",
-      menu: "ማውጫ",
-      language: "ቋንቋ",
       skip: "ወደ ይዘቱ ይሂዱ"
+    }
+  },
+  ar: {
+    orgName: "منظمة سالم كنعان الخيرية (SCCO)",
+    motto: "«من الشارع إلى القوة والتمكين!»",
+    tagline: "تمكين الأمهات. حماية الأطفال. بناء مستقبل كريم.",
+    charitySub: "منظمة خيرية إثيوبية أهلية بقيادة مجلس إدارة • رقم التسجيل 7455",
+    regNumber: "مسجلة رسمياً وقانونياً في إثيوبيا تحت رقم التسجيل: 7455",
+    nav: {
+      home: "الرئيسية",
+      aboutUs: "من نحن",
+      activities: "برامجنا الخمسة",
+      donations: "التبرعات",
+      gallery: "معرض الصور",
+      contactUs: "اتصل بنا",
+      donateNow: "تبرع الآن"
+    },
+    hero: {
+      heading: "منظمة سالم كنعان الخيرية (SCCO)",
+      subheading: "منظمة خيرية إثيوبية أهلية بقيادة مجلس إدارة، مكرسة لحماية الأطفال المعرضين للخطر، وتمكين المرأة، ودعم الأفراد والأسر المتأثرة بالفقر والهشاشة الاجتماعية في أديس أبابا.",
+      mottoBanner: "«من الشارع إلى القوة والتمكين!»",
+      taglineBanner: "تمكين الأمهات. حماية الأطفال. بناء مستقبل كريم.",
+      donateButton: "تبرع الآن بأمان",
+      discoverPrograms: "استكشف برامجنا الـ 5",
+      photoGallery: "شاهد صور الأثر الميداني",
+      statMothers: "150 أماً تم تحديدهن",
+      statChildren: "318 طفلاً تحت الرعاية",
+      statEducation: "38 طفلاً مدعوماً للتعليم",
+      statTransparency: "ترخيص رسمي 7455 • أثر مباشر 100%"
+    },
+    welcome: {
+      title: "مرحباً بكم في منظمة سالم كنعان الخيرية (SCCO)",
+      intro: "مسجلة قانونياً في إثيوبيا تحت رقم التسجيل 7455. يركز عملنا الميداني الحالي على الأمهات والأطفال الأكثر هشاشة في بولي بلبلا، ووريدا 12، أديس أبابا، بالتعاون الوثيق مع مكتب شؤون المرأة والطفل المحلي.",
+      coreValuesHeading: "ركائزنا الأساسية: الثقة • الإيمان • المحبة",
+      values: {
+        trustTitle: "الثقة (Trust)",
+        trustDesc: "بناء علاقات شفافة وموثوقة ودائمة مع مجتمعنا والسلطات والشركاء المانحين.",
+        faithTitle: "الإيمان (Faith)",
+        faithDesc: "الإيمان الراسخ بغد أفضل والعمل الدؤوب لتحويل الأمل إلى اكتفاء ذاتي وقوة حقيقية.",
+        loveTitle: "المحبة (Love)",
+        loveDesc: "التعامل مع كل أم وطفل وأسرة برحمة عميقة وإنسانية تصون الكرامة."
+      }
+    },
+    activities: {
+      heading: "برامجنا ومشاريعنا",
+      subheading: "خلق مسارات مستدامة تنقل الأسر من الفقر والتسول إلى الاعتماد على الذات والكرامة الإنسانية.",
+      viewAll: "عرض كافة البرامج الخمسة",
+      learnMore: "معرفة المزيد",
+      supportThis: "ادعم هذا البرنامج",
+      currentFocusTitle: "تركيزنا الحالي",
+      currentFocusDesc: "تعطي المنظمة الأولوية حالياً للأمهات اللاتي يربين أطفالهن بمفردهن والأمهات اللاتي يعتمدن على التسول مع أطفالهن. نعمل على معالجة التحديات التي تبقي الأسر محاصرة في الفقر من خلال الدمج بين رعاية الأطفال، والتعليم، وتنمية المهارات، وفرص العمل، ودعم سبل العيش.",
+      philosophyTitle: "من المساعدة إلى التمكين",
+      philosophyDesc: "نؤمن بأن التغيير المستدام ينبع من خلق الفرص الحقيقية—وليس فقط بتقديم المساعدات المؤقتة.",
+      items: {
+        childcareTitle: "رعاية الأطفال وحمايتهم",
+        childcareDesc: "توفير رعاية آمنة ومغذية للأطفال الصغار أثناء سعي أمهاتهم للعمل وتأمين سبل العيش الكريمة.",
+        educationTitle: "دعم التعليم",
+        educationDesc: "دعم الأطفال في سن الدراسة للوصول إلى مقاعد التعليم والعودة إليها والاستمرار فيها.",
+        economicEmpowermentTitle: "التمكين الاقتصادي للمرأة",
+        economicEmpowermentDesc: "تقديم التدريب المهني والمهارات الحياتية وربط النساء بفرص العمل والأنشطة المدرة للدخل المستدام.",
+        womenProtectionTitle: "حماية المرأة",
+        womenProtectionDesc: "دعم النساء الأكثر ضعفاً والمساهمة الفاعلة في الوقاية من العنف الموجه ضد المرأة.",
+        youthCommunityTitle: "دعم الشباب والمجتمع",
+        youthCommunityDesc: "دعم الشباب والمسنين وذوي الإعاقة من خلال مسارات تؤدي إلى استقلالية وكرامة أكبر."
+      }
+    },
+    about: {
+      headerTitle: "عن منظمة سالم كنعان الخيرية (SCCO)",
+      intro: "منظمة سالم كنعان الخيرية (SCCO) هي منظمة خيرية إثيوبية أهلية، يقودها مجلس إدارة، مكرسة لحماية الأطفال المعرضين للخطر، وتمكين المرأة، ودعم الأفراد والأسر المتأثرة بالفقر والهشاشة الاجتماعية.",
+      regNotice: "مسجلة قانونياً في إثيوبيا تحت رقم التسجيل 7455. يركز عملنا الحالي على الأمهات والأطفال الأكثر ضعفاً في بولي بلبلا، ووريدا 12، أديس أبابا، بالتعاون الوثيق مع مكتب شؤون المرأة والطفل المحلي.",
+      visionTitle: "رؤيتنا",
+      visionDesc: "مجتمع يتمتع فيه كل طفل بالحماية، وتتاح فيه لكل أم فرصة الاعتماد على الذات، ولا تضطر فيه أي أسرة للاعتماد على التسول من أجل البقاء.",
+      missionTitle: "رسالتنا",
+      missionDesc: "حماية الأطفال المعرضين للخطر، وتمكين المرأة، وتقوية الروابط الأسرية، وخلق مسارات مستدامة تنقل من الفقر وتسول الشوارع نحو الاعتماد على الذات والكرامة.",
+      impactTitle: "أثرنا على أرض الواقع",
+      impactDesc: "من خلال التعاون مع السلطات المحلية، قامت المنظمة بتحديد مجموعة أولية مكونة من:",
+      impactMothers: "150 أماً",
+      impactChildren: "318 طفلاً",
+      impactEducation: "38 طفلاً تم دعمهم للوصول إلى التعليم",
+      impactNote: "سيستمر أثرنا الإنساني في النمو مع توسع برامجنا وشراكاتنا.",
+      futureTitle: "مستقبلنا وتطلعاتنا",
+      futureDesc: "تهدف المنظمة إلى توسيع برامجها في جميع أنحاء أديس أبابا، ومع مرور الوقت، في كافة أرجاء إثيوبيا وقارة إفريقيا. هدفنا طويل الأمد هو مساعدة الأمهات على بناء سبل عيش مستدامة، وحماية الأطفال من قسوة حياة الشوارع، والمساهمة الفاعلة في الحد من حلقة الفقر والتسول وإنهائها تماماً.",
+      workWithUsTitle: "اعمل معنا وكن شريكاً في التغيير",
+      workWithUsDesc: "يتطلب التغيير المستدام شراكة حقيقية. نرحب بالتعاون مع المؤسسات الحكومية، والمنظمات غير الحكومية، والمنظمات الدولية، والشركات، وشركاء التنمية، والمانحين، والمتطوعين، والأفراد الذين يشاركوننا الالتزام بحماية الأطفال وتمكين الأسر الهشة.",
+      workWithUsCall: "احمِ طفلاً. مكّن أماً. غيّر مصير أسرة.",
+      coreValuesTitle: "قيمنا الجوهرية: الثقة • الإيمان • المحبة",
+      certificates: {
+        badge: "الشهادات والاعتمادات الرسمية",
+        title: "الشهادات والتراخيص القانونية",
+        subtitle: "وثائق التسجيل والاعتماد الحكومي لمنظمة سالم كنعان الخيرية بموجب ترخيص رقم 7455 الصادر عن هيئة منظمات المجتمع المدني الإثيوبية.",
+        view: "معاينة الشهادة بدقة كاملة",
+        official: "وثيقة رسمية",
+        training: "تدريب الفريق",
+        number: "رقم",
+        close: "إغلاق"
+      }
+    },
+    donations: {
+      headerTitle: "ادعم قضيتنا واصنع فارقاً حقيقياً",
+      intro: "تبرعك يفتح مساراً مستداماً من التسول إلى القوة والاكتفاء الذاتي. ساعدنا على حماية الأطفال وتمكين الأمهات وتأهيل الأسر في بولي بلبلا، أديس أبابا.",
+      waysToHelpTitle: "طرق المساهمة والمساعدة",
+      monetaryTitle: "التبرعات المالية المباشرة",
+      monetaryDesc: "تُخصص المساهمات لتمويل مراكز رعاية الأطفال، وحقائب التعليم، ومعدات التدريب المهني، والمواد الغذائية للأسر.",
+      sponsorTitle: "كفالة أم وطفلها",
+      sponsorDesc: "الكفالة المستمرة تضمن للطفل استمرار تعليمه وتتيح لأمه التدريب المهني حتى تصل إلى الاستقلال المالي والكرامة.",
+      volunteerTitle: "نشر الرسالة والتطوع",
+      volunteerDesc: "تطوع بخبراتك أو انشر رسالتنا لتوسيع مظلة الدعم والوصول إلى المزيد من الأسر المحتاجة.",
+      frequency: {
+        oneTime: "تبرع لمرة واحدة",
+        monthly: "دعم شهري مستمر"
+      },
+      customAmount: "مبلغ مخصص",
+      dedicationOptional: "إهداء التبرع أو صدقة جارية عن شخص عزيز (اختياري)",
+      close: "إغلاق"
+    },
+    gallery: {
+      title: "معرض الصور والأثر الميداني",
+      subtitle: "لمحات حية من التدريب المهني، ورعاية الأطفال، وتوزيع الدعم في بولي بلبلا، أديس أبابا.",
+      filters: {
+        all: "كافة الصور",
+        food_aid: "رعاية الأطفال والغذاء",
+        maternal: "تمكين المرأة",
+        education: "دعم التعليم",
+        community: "الأثر الميداني"
+      },
+      empty: "لا توجد صور في هذا التصنيف حالياً.",
+      community: "المجتمع",
+      attached: "مرفقة",
+      illustration: "توضيحية",
+      description: "صورة ميدانية توثّق أنشطة سالم كنعان المجتمعية في أديس أبابا، إثيوبيا.",
+      location: "أديس أبابا، إثيوبيا",
+      date: "سبتمبر 2026",
+      previous: "الصورة السابقة",
+      next: "الصورة التالية",
+      close: "إغلاق"
+    },
+    contact: {
+      headerTitle: "اتصل بمنظمة سالم كنعان الخيرية (SCCO)",
+      intro: "نرحب بالشراكات مع المؤسسات والمنظمات والأفراد في كل أنحاء العالم. تواصل معنا للتعاون أو لزيارة مركزنا الميداني في أديس أبابا.",
+      addressTitle: "العنوان والمقر الميداني",
+      addressVal: "أديس أبابا، إثيوبيا – بولي بلبلا، ووريدا 12",
+      phoneTitle: "أرقام الهاتف المباشرة",
+      phoneVal: "+251932200964",
+      phoneVal2: "+251953157324",
+      whatsappTitle: "واتساب المباشر",
+      whatsappVal: "+251932200964",
+      telegramTitle: "قناة تيليجرام",
+      telegramVal: "@canaan09",
+      hoursTitle: "ساعات العمل",
+      hoursVal: "الإثنين – السبت: 8:30 صباحاً – 5:30 مساءً (توقيت شرق إفريقيا)",
+      emailTitle: "البريد الإلكتروني الرسمي",
+      emailVal: "salemcanaan1003@gmail.com",
+      websiteTitle: "الموقع الإلكتروني الرسمي",
+      websiteVal: "https://salemcanaan.org/",
+      followUsTitle: "تابعونا على شبكات التواصل",
+      closingNote: "«من الشارع إلى القوة والتمكين!» احمِ طفلاً. مكّن أماً. غيّر مصير أسرة.",
+      form: {
+        name: "الاسم الكامل",
+        email: "البريد الإلكتروني",
+        phone: "رقم الهاتف",
+        subject: "الموضوع",
+        purpose: "الغرض من التواصل",
+        purposeGeneral: "استفسار عام",
+        purposeVolunteer: "التطوع والتعاون الميداني",
+        purposePartnership: "شراكة مؤسسية أو غير ربحية",
+        purposeDonation: "استفسار عن التبرع وكفالة البرامج",
+        message: "رسالتك"
+      }
+    },
+    footer: {
+      rights: "منظمة سالم كنعان الخيرية (SCCO). جميع الحقوق محفوظة.",
+      quickLinks: "روابط سريعة"
+    },
+    ui: {
+      accountName: "اسم الحساب",
+      accountNumber: "رقم الحساب",
+      bankTitle: "التحويل البنكي وتيليبير",
+      copy: "نسخ",
+      copied: "تم النسخ",
+      after: "بعد التحويل، أرسل لنا رسالة لنؤكد وصوله ونشكرك.",
+      safety: "لا نطلب منك أبدًا رقم بطاقتك أو كلمات المرور.",
+      sendWhatsapp: "أرسل عبر واتساب",
+      sendEmail: "أرسل بالبريد",
+      hint: "تُفتح رسالتك في واتساب أو تطبيق البريد جاهزة للإرسال.",
+      skip: "انتقل إلى المحتوى"
     }
   },
   es: {
@@ -552,25 +576,30 @@ export const translations: Record<Language, Text> = {
       donateNow: "Donar Ahora"
     },
     hero: {
+      heading: "ORGANIZACIÓN BENÉFICA SALEM CANAAN (SCCO)",
       subheading: "SCCO es una organización benéfica etíope autóctona dedicada a proteger a los niños vulnerables, empoderar a las mujeres y apoyar a las familias afectadas por la pobreza y la exclusión social.",
+      mottoBanner: "“¡De la Calle a la Fortaleza!”",
+      taglineBanner: "Empoderando Madres. Protegiendo Niños. Construyendo Futuros Dignos.",
+      donateButton: "Donar Ahora",
       discoverPrograms: "Descubrir Nuestros 5 Programas",
       photoGallery: "Ver Fotos de Impacto",
-      mothers: "Madres Identificadas",
-      children: "Niños Protegidos",
-      education: "Niños en la Escuela"
+      statMothers: "150 Madres Identificadas",
+      statChildren: "318 Niños Protegidos",
+      statEducation: "38 Niños en la Escuela",
+      statTransparency: "Reg. 7455 • 100% Impacto Directo"
     },
     welcome: {
       title: "Bienvenidos a Salem Canaan Charity Organization (SCCO)",
       intro: "SCCO está legalmente registrada en Etiopía bajo el N.º 7455. Nuestro trabajo actual se centra en madres y niños en Bole Bulbula, Woreda 12, Adís Abeba.",
-      coreValuesHeading: "Nuestros Pilares: Confianza • Fe • Amor"
-    },
-    values: {
-      trustTitle: "Confianza",
-      trustDesc: "Relaciones transparentes con nuestra comunidad y donantes.",
-      faithTitle: "Fe",
-      faithDesc: "Transformando la esperanza en autosuficiencia tangible.",
-      loveTitle: "Amor",
-      loveDesc: "Tratando a cada persona con profunda empatía y dignidad humana."
+      coreValuesHeading: "Nuestros Pilares: Confianza • Fe • Amor",
+      values: {
+        trustTitle: "Confianza",
+        trustDesc: "Relaciones transparentes con nuestra comunidad y donantes.",
+        faithTitle: "Fe",
+        faithDesc: "Transformando la esperanza en autosuficiencia tangible.",
+        loveTitle: "Amor",
+        loveDesc: "Tratando a cada persona con profunda empatía y dignidad humana."
+      }
     },
     activities: {
       heading: "Nuestros Programas",
@@ -583,32 +612,38 @@ export const translations: Record<Language, Text> = {
       philosophyTitle: "De la Asistencia al Empoderamiento",
       philosophyDesc: "Creemos que el cambio sostenible surge de generar oportunidades reales, no solo de ayuda temporal.",
       items: {
-        childcare: {
-          title: "Cuidado y Protección Infantil",
-          desc: "Cuidado seguro para niños pequeños mientras sus madres trabajan y buscan sustento."
-        },
-        education: {
-          title: "Apoyo Educativo",
-          desc: "Apoyo para que niños en edad escolar accedan y permanezcan en la educación."
-        },
-        economicEmpowerment: {
-          title: "Empoderamiento Económico de la Mujer",
-          desc: "Capacitación vocacional y conexión con empleo y actividades generadoras de ingresos."
-        },
-        womenProtection: {
-          title: "Protección de la Mujer",
-          desc: "Apoyo a mujeres vulnerables y prevención activa de la violencia de género."
-        },
-        youthCommunity: {
-          title: "Apoyo a Jóvenes y Comunidad",
-          desc: "Caminos de independencia para jóvenes, adultos mayores y personas con discapacidad."
-        }
+        childcareTitle: "Cuidado y Protección Infantil",
+        childcareDesc: "Cuidado seguro para niños pequeños mientras sus madres trabajan y buscan sustento.",
+        educationTitle: "Apoyo Educativo",
+        educationDesc: "Apoyo para que niños en edad escolar accedan y permanezcan en la educación.",
+        economicEmpowermentTitle: "Empoderamiento Económico de la Mujer",
+        economicEmpowermentDesc: "Capacitación vocacional y conexión con empleo y actividades generadoras de ingresos.",
+        womenProtectionTitle: "Protección de la Mujer",
+        womenProtectionDesc: "Apoyo a mujeres vulnerables y prevención activa de la violencia de género.",
+        youthCommunityTitle: "Apoyo a Jóvenes y Comunidad",
+        youthCommunityDesc: "Caminos de independencia para jóvenes, adultos mayores y personas con discapacidad."
       }
     },
     about: {
       headerTitle: "Sobre Salem Canaan Charity Organization (SCCO)",
       intro: "Salem Canaan Charity Organization (SCCO) es una organización benéfica etíope autóctona que protege a niños y empodera a mujeres vulnerables en Adís Abeba.",
       regNotice: "Registrada en Etiopía bajo el Registro N.º 7455. Trabajamos en Bole Bulbula, Woreda 12, Adís Abeba.",
+      visionTitle: "Nuestra Visión",
+      visionDesc: "Una sociedad donde cada niño esté protegido, cada madre sea autosuficiente y ninguna familia dependa de la mendicidad.",
+      missionTitle: "Nuestra Misión",
+      missionDesc: "Proteger niños vulnerables, empoderar mujeres, fortalecer familias y abrir caminos sostenibles hacia la dignidad.",
+      impactTitle: "Nuestro Impacto",
+      impactDesc: "En colaboración con las autoridades locales, SCCO ha identificado un grupo inicial de:",
+      impactMothers: "150 Madres",
+      impactChildren: "318 Niños",
+      impactEducation: "38 Niños Escolarizados",
+      impactNote: "Nuestro impacto seguirá creciendo con nuevas alianzas y programas.",
+      futureTitle: "Nuestro Futuro",
+      futureDesc: "Aspiramos a expandir programas en Adís Abeba, Etiopía y África para romper el ciclo de la pobreza y la mendicidad.",
+      workWithUsTitle: "Trabaja con Nosotros",
+      workWithUsDesc: "El cambio sostenible requiere alianzas con ONGs, gobiernos, donantes y voluntarios.",
+      workWithUsCall: "Protege a un Niño. Empodera a una Madre. Transforma a una Familia.",
+      coreValuesTitle: "Valores: Confianza • Fe • Amor",
       certificates: {
         badge: "Certificados y acreditaciones oficiales",
         title: "Certificados oficiales y acreditaciones legales",
@@ -618,20 +653,7 @@ export const translations: Record<Language, Text> = {
         training: "Formación del equipo",
         number: "N.º",
         close: "Cerrar"
-      },
-      visionTitle: "Nuestra Visión",
-      visionDesc: "Una sociedad donde cada niño esté protegido, cada madre sea autosuficiente y ninguna familia dependa de la mendicidad.",
-      missionTitle: "Nuestra Misión",
-      missionDesc: "Proteger niños vulnerables, empoderar mujeres, fortalecer familias y abrir caminos sostenibles hacia la dignidad.",
-      impactTitle: "Nuestro Impacto",
-      impactDesc: "En colaboración con las autoridades locales, SCCO ha identificado un grupo inicial de:",
-      impactNote: "Nuestro impacto seguirá creciendo con nuevas alianzas y programas.",
-      futureTitle: "Nuestro Futuro",
-      futureDesc: "Aspiramos a expandir programas en Adís Abeba, Etiopía y África para romper el ciclo de la pobreza y la mendicidad.",
-      workWithUsTitle: "Trabaja con Nosotros",
-      workWithUsDesc: "El cambio sostenible requiere alianzas con ONGs, gobiernos, donantes y voluntarios.",
-      workWithUsCall: "Protege a un Niño. Empodera a una Madre. Transforma a una Familia.",
-      coreValuesTitle: "Valores: Confianza • Fe • Amor"
+      }
     },
     donations: {
       headerTitle: "Apoya Nuestra Causa y Marca la Diferencia",
@@ -642,7 +664,14 @@ export const translations: Record<Language, Text> = {
       sponsorTitle: "Apadrinar Madre e Hijo",
       sponsorDesc: "Asegura educación continua para el niño y capacitación laboral para la madre.",
       volunteerTitle: "Voluntariado y Difusión",
-      volunteerDesc: "Aporta tu talento o comparte nuestra labor con tu comunidad."
+      volunteerDesc: "Aporta tu talento o comparte nuestra labor con tu comunidad.",
+      frequency: {
+        oneTime: "Donación Única",
+        monthly: "Aporte Mensual"
+      },
+      customAmount: "Monto Personalizado",
+      dedicationOptional: "Dedicar donación en honor o memoria (opcional)",
+      close: "Cerrar"
     },
     gallery: {
       title: "Nuestra Galería de Fotos",
@@ -657,6 +686,7 @@ export const translations: Record<Language, Text> = {
       empty: "Aún no hay fotos en esta categoría.",
       community: "Comunidad",
       attached: "Adjunta",
+      illustration: "Ilustrativa",
       description: "Foto de campo de las actividades comunitarias de Salem Canaan en Adís Abeba, Etiopía.",
       location: "Adís Abeba, Etiopía",
       date: "Septiembre de 2026",
@@ -670,14 +700,25 @@ export const translations: Record<Language, Text> = {
       addressTitle: "Ubicación y Oficina",
       addressVal: "Adís Abeba, Etiopía – Bole Bulbula, Woreda 12",
       phoneTitle: "Teléfonos de Contacto",
+      phoneVal: "+251932200964",
+      phoneVal2: "+251953157324",
       whatsappTitle: "WhatsApp Directo",
+      whatsappVal: "+251932200964",
       telegramTitle: "Canal de Telegram",
+      telegramVal: "@canaan09",
       hoursTitle: "Horario de Atención",
       hoursVal: "Lunes a Sábado: 8:30 AM – 5:30 PM (Hora África Oriental)",
       emailTitle: "Correo Oficial",
+      emailVal: "salemcanaan1003@gmail.com",
+      websiteTitle: "Sitio Web Oficial",
+      websiteVal: "https://salemcanaan.org/",
+      followUsTitle: "Síguenos en Redes",
       closingNote: "“¡De la Calle a la Fortaleza!” Protege a un Niño. Empodera a una Madre. Transforma a una Familia.",
       form: {
         name: "Nombre Completo",
+        email: "Correo Electrónico",
+        phone: "Teléfono",
+        subject: "Asunto",
         purpose: "Propósito de la Consulta",
         purposeGeneral: "Consulta General",
         purposeVolunteer: "Voluntariado",
@@ -693,23 +734,14 @@ export const translations: Record<Language, Text> = {
     ui: {
       accountName: "Nombre de la cuenta",
       accountNumber: "Número de cuenta",
-      swift: "Código SWIFT (desde fuera de Etiopía)",
-      telebirr: "Teléfono de Telebirr",
       bankTitle: "Transferencia bancaria y Telebirr",
-      bankName: "Commercial Bank of Ethiopia (CBE)",
       copy: "Copiar",
       copied: "Copiado",
       after: "Después de la transferencia, envíanos un mensaje para confirmarla y darte las gracias.",
-      tell: "Escríbenos por WhatsApp",
-      tellMessage: "Hola, he enviado una donación a Salem Canaan Charity Organization.",
       safety: "Nunca pedimos tu número de tarjeta ni tus contraseñas.",
       sendWhatsapp: "Enviar por WhatsApp",
       sendEmail: "Enviar por correo",
       hint: "Tu mensaje se abre en WhatsApp o en tu correo, listo para enviar.",
-      missing: "Escribe primero tu mensaje.",
-      registration: "Número de registro",
-      menu: "Menú",
-      language: "Idioma",
       skip: "Ir al contenido"
     }
   },
@@ -729,25 +761,30 @@ export const translations: Record<Language, Text> = {
       donateNow: "Jetzt Spenden"
     },
     hero: {
+      heading: "SALEM CANAAN CHARITY ORGANIZATION (SCCO)",
       subheading: "SCCO ist eine äthiopische gemeinnützige Hilfsorganisation, die schutzbedürftige Kinder schützt, Frauen stärkt und Familien in Armut in Addis Abeba hilft.",
+      mottoBanner: "„Von der Straße zur Stärke!“",
+      taglineBanner: "Mütter stärken. Kinder schützen. Würdevolle Zukunft gestalten.",
+      donateButton: "Jetzt Spenden",
       discoverPrograms: "Unsere 5 Programme",
       photoGallery: "Fotogalerie ansehen",
-      mothers: "Mütter erfasst",
-      children: "Kinder betreut",
-      education: "Kinder gefördert"
+      statMothers: "150 Mütter erfasst",
+      statChildren: "318 Kinder betreut",
+      statEducation: "38 Kinder gefördert",
+      statTransparency: "Reg. 7455 • 100% Direkte Hilfe"
     },
     welcome: {
       title: "Willkommen bei Salem Canaan Charity Organization (SCCO)",
       intro: "SCCO ist unter der Reg.-Nr. 7455 registriert und hilft vor allem in Bole Bulbula, Woreda 12, Addis Abeba.",
-      coreValuesHeading: "Grundwerte: Vertrauen • Glaube • Liebe"
-    },
-    values: {
-      trustTitle: "Vertrauen",
-      trustDesc: "Transparenz und Verlässlichkeit für alle Partner und Spender.",
-      faithTitle: "Glaube",
-      faithDesc: "Hoffnung in messbare Eigenständigkeit und Stärke verwandeln.",
-      loveTitle: "Liebe",
-      loveDesc: "Mitgefühl, Herzlichkeit und unantastbare Menschenwürde."
+      coreValuesHeading: "Grundwerte: Vertrauen • Glaube • Liebe",
+      values: {
+        trustTitle: "Vertrauen",
+        trustDesc: "Transparenz und Verlässlichkeit für alle Partner und Spender.",
+        faithTitle: "Glaube",
+        faithDesc: "Hoffnung in messbare Eigenständigkeit und Stärke verwandeln.",
+        loveTitle: "Liebe",
+        loveDesc: "Mitgefühl, Herzlichkeit und unantastbare Menschenwürde."
+      }
     },
     activities: {
       heading: "Unsere Programme",
@@ -760,32 +797,38 @@ export const translations: Record<Language, Text> = {
       philosophyTitle: "Von der Nothilfe zur Ermächtigung",
       philosophyDesc: "Nachhaltiger Wandel entsteht durch echte Chancen, nicht nur durch kurzfristige Hilfen.",
       items: {
-        childcare: {
-          title: "Kinderbetreuung & Kinderschutz",
-          desc: "Sichere Betreuung für Kleinkinder, während Mütter arbeiten können."
-        },
-        education: {
-          title: "Bildungsförderung",
-          desc: "Unterstützung schulpflichtiger Kinder beim Zugang zu Bildung."
-        },
-        economicEmpowerment: {
-          title: "Wirtschaftliche Stärkung von Frauen",
-          desc: "Berufsausbildung und Vermittlung in Einkommensmöglichkeiten."
-        },
-        womenProtection: {
-          title: "Schutz von Frauen",
-          desc: "Beistand für vulnerable Frauen und Prävention von Gewalt."
-        },
-        youthCommunity: {
-          title: "Jugend- & Gemeinschaftshilfe",
-          desc: "Unterstützung für Jugendliche, Senioren und Menschen mit Behinderung."
-        }
+        childcareTitle: "Kinderbetreuung & Kinderschutz",
+        childcareDesc: "Sichere Betreuung für Kleinkinder, während Mütter arbeiten können.",
+        educationTitle: "Bildungsförderung",
+        educationDesc: "Unterstützung schulpflichtiger Kinder beim Zugang zu Bildung.",
+        economicEmpowermentTitle: "Wirtschaftliche Stärkung von Frauen",
+        economicEmpowermentDesc: "Berufsausbildung und Vermittlung in Einkommensmöglichkeiten.",
+        womenProtectionTitle: "Schutz von Frauen",
+        womenProtectionDesc: "Beistand für vulnerable Frauen und Prävention von Gewalt.",
+        youthCommunityTitle: "Jugend- & Gemeinschaftshilfe",
+        youthCommunityDesc: "Unterstützung für Jugendliche, Senioren und Menschen mit Behinderung."
       }
     },
     about: {
       headerTitle: "Über Salem Canaan Charity Organization (SCCO)",
       intro: "Salem Canaan Charity Organization (SCCO) ist eine äthiopische gemeinnützige Hilfsorganisation, die schutzbedürftige Kinder schützt und Frauen stärkt.",
       regNotice: "Gesetzlich registriert unter Reg.-Nr. 7455 in Bole Bulbula, Addis Abeba.",
+      visionTitle: "Unsere Vision",
+      visionDesc: "Eine Gesellschaft, in der jedes Kind geschützt ist und keine Familie auf das Betteln angewiesen ist.",
+      missionTitle: "Unsere Mission",
+      missionDesc: "Schutz für Kinder, Stärkung von Frauen und nachhaltige Wege in die Würde.",
+      impactTitle: "Unser Erreichter Impact",
+      impactDesc: "In Kooperation mit lokalen Behörden betreut SCCO eine erste Gruppe von:",
+      impactMothers: "150 Mütter",
+      impactChildren: "318 Kinder",
+      impactEducation: "38 Kinder beim Schulbesuch",
+      impactNote: "Unsere Reichweite wächst kontinuierlich durch neue Partnerschaften.",
+      futureTitle: "Unsere Zukunft",
+      futureDesc: "Ausweitung in ganz Addis Abeba, Äthiopien und Afrika zur Beendigung des Bettelns.",
+      workWithUsTitle: "Arbeiten Sie mit uns",
+      workWithUsDesc: "Partnerschaften mit Regierungen, NGOs, Spendern und Freiwilligen sind herzlich willkommen.",
+      workWithUsCall: "Schütze ein Kind. Stärke eine Mutter. Verändere eine Familie.",
+      coreValuesTitle: "Werte: Vertrauen • Glaube • Liebe",
       certificates: {
         badge: "Offizielle Urkunden und Zulassungen",
         title: "Offizielle Urkunden und rechtliche Zulassungen",
@@ -795,20 +838,7 @@ export const translations: Record<Language, Text> = {
         training: "Team-Schulung",
         number: "Nr.",
         close: "Schließen"
-      },
-      visionTitle: "Unsere Vision",
-      visionDesc: "Eine Gesellschaft, in der jedes Kind geschützt ist und keine Familie auf das Betteln angewiesen ist.",
-      missionTitle: "Unsere Mission",
-      missionDesc: "Schutz für Kinder, Stärkung von Frauen und nachhaltige Wege in die Würde.",
-      impactTitle: "Unser Erreichter Impact",
-      impactDesc: "In Kooperation mit lokalen Behörden betreut SCCO eine erste Gruppe von:",
-      impactNote: "Unsere Reichweite wächst kontinuierlich durch neue Partnerschaften.",
-      futureTitle: "Unsere Zukunft",
-      futureDesc: "Ausweitung in ganz Addis Abeba, Äthiopien und Afrika zur Beendigung des Bettelns.",
-      workWithUsTitle: "Arbeiten Sie mit uns",
-      workWithUsDesc: "Partnerschaften mit Regierungen, NGOs, Spendern und Freiwilligen sind herzlich willkommen.",
-      workWithUsCall: "Schütze ein Kind. Stärke eine Mutter. Verändere eine Familie.",
-      coreValuesTitle: "Werte: Vertrauen • Glaube • Liebe"
+      }
     },
     donations: {
       headerTitle: "Spenden & Zukunft Schenken",
@@ -819,7 +849,14 @@ export const translations: Record<Language, Text> = {
       sponsorTitle: "Patenschaft Mutter & Kind",
       sponsorDesc: "Begleitet ein Kind in der Schule und eine Mutter in die Selbstständigkeit.",
       volunteerTitle: "Freiwilligendienst",
-      volunteerDesc: "Bringen Sie Ihre Fähigkeiten und Ihr Netzwerk ein."
+      volunteerDesc: "Bringen Sie Ihre Fähigkeiten und Ihr Netzwerk ein.",
+      frequency: {
+        oneTime: "Einmalige Spende",
+        monthly: "Monatlicher Beitrag"
+      },
+      customAmount: "Freier Betrag",
+      dedicationOptional: "Widmung (optional)",
+      close: "Schließen"
     },
     gallery: {
       title: "Unsere Fotogalerie",
@@ -834,6 +871,7 @@ export const translations: Record<Language, Text> = {
       empty: "Noch keine Fotos in dieser Kategorie.",
       community: "Gemeinschaft",
       attached: "Angehängt",
+      illustration: "Symbolbild",
       description: "Foto der Gemeinschaftsarbeit von Salem Canaan in Addis Abeba, Äthiopien.",
       location: "Addis Abeba, Äthiopien",
       date: "September 2026",
@@ -847,14 +885,25 @@ export const translations: Record<Language, Text> = {
       addressTitle: "Standort & Büro",
       addressVal: "Addis Abeba, Äthiopien – Bole Bulbula, Woreda 12",
       phoneTitle: "Telefonnummern",
+      phoneVal: "+251932200964",
+      phoneVal2: "+251953157324",
       whatsappTitle: "Direktes WhatsApp",
+      whatsappVal: "+251932200964",
       telegramTitle: "Telegram-Kanal",
+      telegramVal: "@canaan09",
       hoursTitle: "Öffnungszeiten",
       hoursVal: "Mo – Sa: 8:30 – 17:30 Uhr (Ostafrikanische Zeit)",
       emailTitle: "Offizielle E-Mail",
+      emailVal: "salemcanaan1003@gmail.com",
+      websiteTitle: "Offizielle Webseite",
+      websiteVal: "https://salemcanaan.org/",
+      followUsTitle: "Folgen Sie uns",
       closingNote: "„Von der Straße zur Stärke!“ Schütze ein Kind. Stärke eine Mutter. Verändere eine Familie.",
       form: {
         name: "Name",
+        email: "E-Mail",
+        phone: "Telefon",
+        subject: "Betreff",
         purpose: "Anliegen",
         purposeGeneral: "Allgemeine Anfrage",
         purposeVolunteer: "Freiwilligenarbeit",
@@ -870,23 +919,14 @@ export const translations: Record<Language, Text> = {
     ui: {
       accountName: "Kontoname",
       accountNumber: "Kontonummer",
-      swift: "SWIFT-Code (von außerhalb Äthiopiens)",
-      telebirr: "Telebirr-Telefonnummer",
       bankTitle: "Banküberweisung und Telebirr",
-      bankName: "Commercial Bank of Ethiopia (CBE)",
       copy: "Kopieren",
       copied: "Kopiert",
       after: "Schreiben Sie uns nach der Überweisung, damit wir den Eingang bestätigen und Ihnen danken können.",
-      tell: "Auf WhatsApp schreiben",
-      tellMessage: "Hallo, ich habe eine Spende an die Salem Canaan Charity Organization gesendet.",
       safety: "Wir fragen nie nach Ihrer Kartennummer oder Passwörtern.",
       sendWhatsapp: "Per WhatsApp senden",
       sendEmail: "Per E-Mail senden",
       hint: "Ihre Nachricht öffnet sich versandbereit in WhatsApp oder Ihrem E-Mail-Programm.",
-      missing: "Schreiben Sie zuerst Ihre Nachricht.",
-      registration: "Registriernummer",
-      menu: "Menü",
-      language: "Sprache",
       skip: "Zum Inhalt springen"
     }
   },
@@ -906,25 +946,30 @@ export const translations: Record<Language, Text> = {
       donateNow: "अभी दान करें"
     },
     hero: {
+      heading: "सलेम कनान चैरिटी ऑर्गनाइजेशन (SCCO)",
       subheading: "सलेम कनान चैरिटी ऑर्गनाइजेशन (SCCO) एक इथियोपियाई धर्मार्थ संस्था है जो अदीस अबाबा में कमजोर बच्चों की सुरक्षा, माताओं के सशक्तिकरण और गरीबी उन्मूलन के लिए समर्पित है।",
+      mottoBanner: "“सड़क से आत्मनिर्भरता और सामर्थ्य की ओर!”",
+      taglineBanner: "माताओं का सशक्तिकरण। बच्चों की सुरक्षा। सम्मानजनक भविष्य का निर्माण।",
+      donateButton: "अभी सुरक्षित दान करें",
       discoverPrograms: "हमारे 5 प्रमुख कार्यक्रम",
       photoGallery: "प्रभाव की तस्वीरें देखें",
-      mothers: "चिन्हित माताएं",
-      children: "सुरक्षित बच्चे",
-      education: "स्कूली बच्चे"
+      statMothers: "150 चिन्हित माताएं",
+      statChildren: "318 सुरक्षित बच्चे",
+      statEducation: "38 स्कूली बच्चे",
+      statTransparency: "पंजीकरण 7455 • 100% प्रत्यक्ष प्रभाव"
     },
     welcome: {
       title: "सलेम कनान चैरिटी ऑर्गनाइजेशन (SCCO) में आपका स्वागत है",
       intro: "SCCO इथियोपिया में पंजीकरण संख्या 7455 के तहत पंजीकृत है और बोले बुलबुला, वोरेडा 12, अदीस अबाबा में सक्रिय रूप से कार्यरत है।",
-      coreValuesHeading: "हमारे मूल सिद्धांत: विश्वास • आस्था • प्रेम"
-    },
-    values: {
-      trustTitle: "विश्वास",
-      trustDesc: "समुदाय और दानदाताओं के साथ पारदर्शी और स्थायी संबंध।",
-      faithTitle: "आस्था",
-      faithDesc: "आशा को स्थायी आत्मनिर्भरता और स्वाभिमान में बदलना।",
-      loveTitle: "प्रेम",
-      loveDesc: "प्रत्येक व्यक्ति के साथ गहरी करुणा और मानवीय गरिमा के साथ व्यवहार।"
+      coreValuesHeading: "हमारे मूल सिद्धांत: विश्वास • आस्था • प्रेम",
+      values: {
+        trustTitle: "विश्वास",
+        trustDesc: "समुदाय और दानदाताओं के साथ पारदर्शी और स्थायी संबंध।",
+        faithTitle: "आस्था",
+        faithDesc: "आशा को स्थायी आत्मनिर्भरता और स्वाभिमान में बदलना।",
+        loveTitle: "प्रेम",
+        loveDesc: "प्रत्येक व्यक्ति के साथ गहरी करुणा और मानवीय गरिमा के साथ व्यवहार।"
+      }
     },
     activities: {
       heading: "हमारे कार्यक्रम",
@@ -937,32 +982,38 @@ export const translations: Record<Language, Text> = {
       philosophyTitle: "राहत से सशक्तिकरण की ओर",
       philosophyDesc: "हमारा मानना है कि स्थायी बदलाव केवल अस्थायी सहायता से नहीं बल्कि वास्तविक अवसर प्रदान करने से आता है।",
       items: {
-        childcare: {
-          title: "बाल देखभाल और सुरक्षा",
-          desc: "माताओं के काम पर जाने के दौरान बच्चों को सुरक्षित व पौष्टिक देखभाल।"
-        },
-        education: {
-          title: "शिक्षा सहायता",
-          desc: "बच्चों को स्कूल जाने, पढ़ाई जारी रखने और भविष्य संवारने में सहायता।"
-        },
-        economicEmpowerment: {
-          title: "महिला आर्थिक सशक्तिकरण",
-          desc: "व्यावसायिक प्रशिक्षण और स्वरोजगार के अवसरों से महिलाओं को जोड़ना।"
-        },
-        womenProtection: {
-          title: "महिला सुरक्षा",
-          desc: "कमजोर महिलाओं की सुरक्षा और हिंसा की रोकथाम।"
-        },
-        youthCommunity: {
-          title: "युवा एवं समुदाय कल्याण",
-          desc: "युवाओं, बुजुर्गों और दिव्यांगों के लिए स्वावलंबन के मार्ग।"
-        }
+        childcareTitle: "बाल देखभाल और सुरक्षा",
+        childcareDesc: "माताओं के काम पर जाने के दौरान बच्चों को सुरक्षित व पौष्टिक देखभाल।",
+        educationTitle: "शिक्षा सहायता",
+        educationDesc: "बच्चों को स्कूल जाने, पढ़ाई जारी रखने और भविष्य संवारने में सहायता।",
+        economicEmpowermentTitle: "महिला आर्थिक सशक्तिकरण",
+        economicEmpowermentDesc: "व्यावसायिक प्रशिक्षण और स्वरोजगार के अवसरों से महिलाओं को जोड़ना।",
+        womenProtectionTitle: "महिला सुरक्षा",
+        womenProtectionDesc: "कमजोर महिलाओं की सुरक्षा और हिंसा की रोकथाम।",
+        youthCommunityTitle: "युवा एवं समुदाय कल्याण",
+        youthCommunityDesc: "युवाओं, बुजुर्गों और दिव्यांगों के लिए स्वावलंबन के मार्ग।"
       }
     },
     about: {
       headerTitle: "सलेम कनान चैरिटी ऑर्गनाइजेशन (SCCO) के बारे में",
       intro: "सलेम कनान चैरिटी ऑर्गनाइजेशन (SCCO) बच्चों की सुरक्षा और महिलाओं के सशक्तिकरण के लिए समर्पित एक संस्था है।",
       regNotice: "पंजीकरण संख्या 7455 के तहत बोले बुलबुला, वोरेडा 12, अदीस अबाबा में संचालित।",
+      visionTitle: "हमारा दृष्टिकोण",
+      visionDesc: "एक ऐसा समाज जहाँ हर बच्चा सुरक्षित हो और किसी परिवार को भिक्षावृत्ति पर निर्भर न रहना पड़े।",
+      missionTitle: "हमारा मिशन",
+      missionDesc: "बच्चों की रक्षा करना, महिलाओं को सक्षम बनाना और परिवारों को स्वावलंबी बनाना।",
+      impactTitle: "हमारा प्रभाव",
+      impactDesc: "स्थानीय अधिकारियों के सहयोग से SCCO ने प्राथमिक समूह को चिन्हित किया है:",
+      impactMothers: "150 माताएं",
+      impactChildren: "318 बच्चे",
+      impactEducation: "38 बच्चे स्कूली शिक्षा में",
+      impactNote: "साझेदारी बढ़ने के साथ हमारा प्रभाव भी निरंतर बढ़ता रहेगा।",
+      futureTitle: "हमारा भविष्य",
+      futureDesc: "अदीस अबाबा, इथियोपिया और अफ्रीका भर में कार्यक्रमों का विस्तार कर भिक्षावृत्ति को समाप्त करना।",
+      workWithUsTitle: "हमारे साथ जुड़ें",
+      workWithUsDesc: "सरकारों, गैर-सरकारी संगठनों, दानदाताओं और स्वयंसेवकों का स्वागत है।",
+      workWithUsCall: "एक बच्चे की रक्षा करें। एक माँ को सक्षम बनाएं। एक परिवार का भविष्य संवारें।",
+      coreValuesTitle: "मूल्य: विश्वास • आस्था • प्रेम",
       certificates: {
         badge: "आधिकारिक प्रमाणपत्र और मान्यताएँ",
         title: "आधिकारिक प्रमाणपत्र और कानूनी मान्यताएँ",
@@ -972,20 +1023,7 @@ export const translations: Record<Language, Text> = {
         training: "टीम प्रशिक्षण",
         number: "सं.",
         close: "बंद करें"
-      },
-      visionTitle: "हमारा दृष्टिकोण",
-      visionDesc: "एक ऐसा समाज जहाँ हर बच्चा सुरक्षित हो और किसी परिवार को भिक्षावृत्ति पर निर्भर न रहना पड़े।",
-      missionTitle: "हमारा मिशन",
-      missionDesc: "बच्चों की रक्षा करना, महिलाओं को सक्षम बनाना और परिवारों को स्वावलंबी बनाना।",
-      impactTitle: "हमारा प्रभाव",
-      impactDesc: "स्थानीय अधिकारियों के सहयोग से SCCO ने प्राथमिक समूह को चिन्हित किया है:",
-      impactNote: "साझेदारी बढ़ने के साथ हमारा प्रभाव भी निरंतर बढ़ता रहेगा।",
-      futureTitle: "हमारा भविष्य",
-      futureDesc: "अदीस अबाबा, इथियोपिया और अफ्रीका भर में कार्यक्रमों का विस्तार कर भिक्षावृत्ति को समाप्त करना।",
-      workWithUsTitle: "हमारे साथ जुड़ें",
-      workWithUsDesc: "सरकारों, गैर-सरकारी संगठनों, दानदाताओं और स्वयंसेवकों का स्वागत है।",
-      workWithUsCall: "एक बच्चे की रक्षा करें। एक माँ को सक्षम बनाएं। एक परिवार का भविष्य संवारें।",
-      coreValuesTitle: "मूल्य: विश्वास • आस्था • प्रेम"
+      }
     },
     donations: {
       headerTitle: "सहयोग करें और जीवन बदलें",
@@ -996,7 +1034,14 @@ export const translations: Record<Language, Text> = {
       sponsorTitle: "माँ और बच्चे को प्रायोजित करें",
       sponsorDesc: "बच्चे की निरंतर शिक्षा और माँ के कौशल प्रशिक्षण को सुनिश्चित करें।",
       volunteerTitle: "स्वयंसेवा और जागरूकता",
-      volunteerDesc: "अपना समय और कौशल साझा कर हमारे मिशन को आगे बढ़ाएं।"
+      volunteerDesc: "अपना समय और कौशल साझा कर हमारे मिशन को आगे बढ़ाएं।",
+      frequency: {
+        oneTime: "एकमुश्त दान",
+        monthly: "मासिक सहयोग"
+      },
+      customAmount: "इच्छित राशि",
+      dedicationOptional: "समर्पण (वैकल्पिक)",
+      close: "बंद करें"
     },
     gallery: {
       title: "हमारी फोटो गैलरी",
@@ -1011,6 +1056,7 @@ export const translations: Record<Language, Text> = {
       empty: "इस श्रेणी में अभी कोई फोटो नहीं है।",
       community: "समुदाय",
       attached: "संलग्न",
+      illustration: "प्रतीकात्मक",
       description: "अदीस अबाबा, इथियोपिया में सलेम कनान की सामुदायिक गतिविधियों की तस्वीर।",
       location: "अदीस अबाबा, इथियोपिया",
       date: "सितंबर 2026",
@@ -1024,14 +1070,25 @@ export const translations: Record<Language, Text> = {
       addressTitle: "स्थान एवं कार्यालय",
       addressVal: "अदीस अबाबा, इथियोपिया – बोले बुलबुला, वोरेडा 12",
       phoneTitle: "फ़ोन नंबर",
+      phoneVal: "+251932200964",
+      phoneVal2: "+251953157324",
       whatsappTitle: "सीधा व्हाट्सएप",
+      whatsappVal: "+251932200964",
       telegramTitle: "टेलीग्राम चैनल",
+      telegramVal: "@canaan09",
       hoursTitle: "कार्य समय",
       hoursVal: "सोम – शनि: 8:30 AM – 5:30 PM (पूर्वी अफ्रीका समय)",
       emailTitle: "आधिकारिक ईमेल",
+      emailVal: "salemcanaan1003@gmail.com",
+      websiteTitle: "आधिकारिक वेबसाइट",
+      websiteVal: "https://salemcanaan.org/",
+      followUsTitle: "सोशल मीडिया पर फॉलो करें",
       closingNote: "“सड़क से सामर्थ्य की ओर!” एक बच्चे की रक्षा करें। एक माँ को सक्षम बनाएं। एक परिवार का भविष्य संवारें।",
       form: {
         name: "पूरा नाम",
+        email: "ईमेल",
+        phone: "फ़ोन",
+        subject: "विषय",
         purpose: "उद्देश्य",
         purposeGeneral: "सामान्य पूछताछ",
         purposeVolunteer: "स्वयंसेवा",
@@ -1047,23 +1104,14 @@ export const translations: Record<Language, Text> = {
     ui: {
       accountName: "खाते का नाम",
       accountNumber: "खाता संख्या",
-      swift: "SWIFT कोड (इथियोपिया के बाहर से)",
-      telebirr: "Telebirr फ़ोन नंबर",
       bankTitle: "बैंक ट्रांसफ़र और Telebirr",
-      bankName: "कमर्शियल बैंक ऑफ़ इथियोपिया (CBE)",
       copy: "कॉपी करें",
       copied: "कॉपी हो गया",
       after: "ट्रांसफ़र के बाद हमें संदेश भेजें ताकि हम इसकी पुष्टि कर सकें और आपको धन्यवाद दे सकें।",
-      tell: "WhatsApp पर संदेश भेजें",
-      tellMessage: "नमस्ते, मैंने सलेम कनान चैरिटी ऑर्गनाइजेशन को दान भेजा है।",
       safety: "हम कभी भी आपका कार्ड नंबर या पासवर्ड नहीं माँगते।",
       sendWhatsapp: "WhatsApp से भेजें",
       sendEmail: "ईमेल से भेजें",
       hint: "आपका संदेश WhatsApp या ईमेल ऐप में भेजने के लिए तैयार खुलेगा।",
-      missing: "पहले अपना संदेश लिखें।",
-      registration: "पंजीकरण संख्या",
-      menu: "मेनू",
-      language: "भाषा",
       skip: "मुख्य सामग्री पर जाएँ"
     }
   },

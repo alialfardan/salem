@@ -1,13 +1,5 @@
 export const LANGUAGES = ['en', 'am', 'ar', 'es', 'de', 'hi'] as const;
 export type Language = (typeof LANGUAGES)[number];
-export const LANGUAGE_NAMES: Record<Language, string> = {
-  en: 'English',
-  am: 'አማርኛ',
-  ar: 'العربية',
-  es: 'Español',
-  de: 'Deutsch',
-  hi: 'हिन्दी',
-};
 
 export const PAGES = ['home', 'about', 'activities', 'donations', 'gallery', 'contact'] as const;
 export type Page = (typeof PAGES)[number];
@@ -26,20 +18,12 @@ export const BANK = {
   telebirr: '+251932200964',
 };
 
-export const STATS = { mothers: 150, children: 318, education: 38, registration: 7455 };
-
 export type Program =
   | 'childcare'
   | 'education'
   | 'economicEmpowerment'
   | 'womenProtection'
   | 'youthCommunity';
-
-/**
- * Real photos only. Put files in public/photos/ and name them here, e.g.
- * childcare: 'photos/childcare.jpg'. A program without a photo shows its icon.
- */
-export const PROGRAM_PHOTOS: Partial<Record<Program, string>> = {};
 
 /**
  * Gallery photos by number, in display order: public/photos/<number>.webp
