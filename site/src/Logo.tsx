@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 
 interface LogoProps {
-  variant?: 'full' | 'horizontal' | 'icon-only';
+  variant?: 'horizontal' | 'icon-only';
   size?: 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'hero';
   className?: string;
   onClick?: () => void;
@@ -49,58 +49,28 @@ export const Logo: FC<LogoProps> = ({
     );
   }
 
-  if (variant === 'horizontal') {
-    return (
-      <div
-        id="salem-canaan-logo-horizontal"
-        onClick={onClick}
-        className={`group flex items-center gap-3.5 sm:gap-4 cursor-pointer select-none transition-transform duration-300 hover:scale-[1.02] ${className}`}
-      >
-        {emblem}
-        <div className="flex flex-col text-left justify-center">
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="font-heading text-xl sm:text-2xl font-extrabold tracking-wide text-white group-hover:text-amber-300 transition-colors drop-shadow-[0_2px_8px_rgba(168,85,247,0.4)]">
-              SALEM CANAAN
-            </span>
-            <span className="text-xs sm:text-sm font-extrabold px-1.5 py-0.5 rounded bg-pink-500/20 text-pink-300 border border-pink-500/30 font-mono tracking-normal">
-              SCCO
-            </span>
-          </div>
-          <span className="text-[10px] sm:text-xs tracking-[0.2em] font-bold text-amber-300 uppercase mt-0.5">
-            “From Street To Strength!”
-          </span>
-          <span className="text-[9px] sm:text-[10px] tracking-[0.16em] font-semibold text-slate-300 uppercase">
-            TRUST • FAITH • LOVE
-          </span>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div
-      id="salem-canaan-logo-full"
+      id="salem-canaan-logo-horizontal"
       onClick={onClick}
-      className={`flex flex-col items-center text-center cursor-pointer select-none ${className}`}
+      className={`group flex items-center gap-3.5 sm:gap-4 cursor-pointer select-none transition-transform duration-300 hover:scale-[1.02] ${className}`}
     >
       {emblem}
-      <div className="mt-4 flex flex-col items-center max-w-lg">
-        <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-wide text-white drop-shadow-[0_4px_16px_rgba(168,85,247,0.5)] leading-tight">
-          SALEM CANAAN CHARITY ORGANIZATION
-        </h2>
-        <span className="text-sm sm:text-base font-bold text-pink-400 font-mono mt-1">
-          (SCCO) • REG. NO. 7455
-        </span>
-        <div className="mt-2 text-sm sm:text-base font-extrabold text-amber-300 tracking-wider italic">
+      <div className="flex flex-col text-left justify-center">
+        <div className="flex items-center gap-2 flex-wrap">
+          <span className="font-heading text-xl sm:text-2xl font-extrabold tracking-wide text-white group-hover:text-amber-300 transition-colors drop-shadow-[0_2px_8px_rgba(168,85,247,0.4)]">
+            SALEM CANAAN
+          </span>
+          <span className="text-xs sm:text-sm font-extrabold px-1.5 py-0.5 rounded bg-pink-500/20 text-pink-300 border border-pink-500/30 font-mono tracking-normal">
+            SCCO
+          </span>
+        </div>
+        <span className="text-[10px] sm:text-xs tracking-[0.2em] font-bold text-amber-300 uppercase mt-0.5">
           “From Street To Strength!”
-        </div>
-        <div className="mt-2 flex items-center gap-2.5 text-xs tracking-[0.25em] font-bold text-slate-300 uppercase">
-          <span>TRUST</span>
-          <span className="text-pink-400 font-bold">•</span>
-          <span>FAITH</span>
-          <span className="text-pink-400 font-bold">•</span>
-          <span>LOVE</span>
-        </div>
+        </span>
+        <span className="text-[9px] sm:text-[10px] tracking-[0.16em] font-semibold text-slate-300 uppercase">
+          TRUST • FAITH • LOVE
+        </span>
       </div>
     </div>
   );

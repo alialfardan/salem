@@ -1,16 +1,8 @@
-import type { FC } from 'react';
+import type { FC, ReactNode } from 'react';
 import type { Language, Page } from './config.ts';
+import { LANGUAGES } from './Navbar.tsx';
 import { translations } from './translations.ts';
-import { Logo } from './Logo.tsx';
-import {
-  Heart,
-  MapPin,
-  Phone,
-  Mail,
-  Globe,
-  MessageSquare,
-  Send,
-} from 'lucide-react';
+import { Globe, Heart, Mail, MapPin, MessageSquare, Phone, Send } from 'lucide-react';
 
 interface FooterProps {
   currentLang: Language;
@@ -19,217 +11,129 @@ interface FooterProps {
   onLanguageChange: (lang: Language) => void;
 }
 
-export const Footer: FC<FooterProps> = ({
-  currentLang,
-  onPageChange,
-  onOpenDonateModal,
-  onLanguageChange,
-}) => {
+const FooterHeading = ({ children }: { children: ReactNode }) => (
+  <h2 className="font-heading text-base font-bold text-white mb-5">{children}</h2>
+);
+
+const LINK = 'text-slate-300 hover:text-amber-300 transition-colors cursor-pointer';
+
+export const Footer: FC<FooterProps> = ({ currentLang, onPageChange, onOpenDonateModal, onLanguageChange }) => {
   const t = translations[currentLang];
+  const pages: [Page, string][] = [
+    ['home', t.nav.home],
+    ['about', t.nav.aboutUs],
+    ['activities', t.nav.activities],
+    ['donations', t.nav.donations],
+    ['gallery', t.nav.gallery],
+    ['contact', t.nav.contactUs],
+  ];
 
   return (
-    <footer id="main-application-footer" className="bg-[#090312] border-t border-purple-900/40 text-slate-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
-          {/* Brand Col */}
-          <div className="lg:col-span-4 space-y-4">
-            <div
-              onClick={() => onPageChange('home')}
-              className="cursor-pointer inline-block"
+    <footer id="main-application-footer" className="bg-[#090312] border-t border-purple-900/40 text-sm text-slate-300">
+      {/* The space at the bottom keeps the floating donate button off the last line. */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-28">
+        <div className="pb-10 border-b border-purple-900/50 flex flex-col md:flex-row md:items-center justify-between gap-8">
+          <div>
+            <p className="font-heading text-2xl sm:text-3xl font-extrabold text-amber-300">{t.motto}</p>
+            <p className="mt-3 text-base text-slate-200 leading-relaxed">{t.tagline}</p>
+          </div>
+          <div className="shrink-0">
+            <button
+              type="button"
+              onClick={onOpenDonateModal}
+              className="w-full md:w-auto min-h-12 px-8 py-3.5 rounded-full bg-gradient-to-r from-fuchsia-600 to-rose-600 hover:from-fuchsia-500 hover:to-rose-500 text-white font-bold text-base flex items-center justify-center gap-2.5 cursor-pointer"
             >
-              <Logo variant="full" size="lg" />
-            </div>
-
-            <div className="inline-block px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-xs font-bold">
-              {t.motto}
-            </div>
-
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
-              {t.tagline}
-            </p>
-
-            <p className="text-xs text-slate-400">
-              {t.regNumber}.
-            </p>
-
-            <div className="flex items-center gap-2 pt-2">
-              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-purple-950/80 border border-purple-800 text-pink-300">
-                TRUST
-              </span>
-              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-purple-950/80 border border-purple-800 text-amber-300">
-                FAITH
-              </span>
-              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-purple-950/80 border border-purple-800 text-rose-300">
-                LOVE
-              </span>
-            </div>
+              <Heart className="w-5 h-5 fill-white" aria-hidden />
+              {t.nav.donateNow}
+            </button>
+            <p className="mt-3 text-xs text-slate-400 text-center">{t.ui.bankTitle}</p>
           </div>
+        </div>
 
-          {/* Quick Links */}
-          <div className="lg:col-span-3 space-y-3">
-            <h4 className="font-heading text-sm font-bold text-white uppercase tracking-wider">
-              {t.footer.quickLinks}
-            </h4>
-            <ul className="space-y-2 text-xs sm:text-sm">
-              <li>
-                <button
-                  onClick={() => onPageChange('home')}
-                  className="text-slate-400 hover:text-amber-300 transition-colors cursor-pointer"
-                >
-                  {t.nav.home}
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onPageChange('about')}
-                  className="text-slate-400 hover:text-amber-300 transition-colors cursor-pointer"
-                >
-                  {t.nav.aboutUs}
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onPageChange('activities')}
-                  className="text-slate-400 hover:text-amber-300 transition-colors cursor-pointer"
-                >
-                  {t.nav.activities}
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onPageChange('donations')}
-                  className="text-slate-400 hover:text-amber-300 transition-colors cursor-pointer"
-                >
-                  {t.nav.donations}
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onPageChange('gallery')}
-                  className="text-slate-400 hover:text-amber-300 transition-colors cursor-pointer"
-                >
-                  {t.nav.gallery}
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onPageChange('contact')}
-                  className="text-slate-400 hover:text-amber-300 transition-colors cursor-pointer"
-                >
-                  {t.nav.contactUs}
-                </button>
-              </li>
+        <div className="py-12 grid sm:grid-cols-2 lg:grid-cols-[1fr_1.2fr_1fr] gap-x-12 gap-y-12">
+          <nav aria-label={t.footer.quickLinks}>
+            <FooterHeading>{t.footer.quickLinks}</FooterHeading>
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-3.5">
+              {pages.map(([page, label]) => (
+                <li key={page}>
+                  <button type="button" onClick={() => onPageChange(page)} className={`${LINK} text-start`}>
+                    {label}
+                  </button>
+                </li>
+              ))}
             </ul>
-          </div>
+          </nav>
 
-          {/* Contact Details from Prompt */}
-          <div className="lg:col-span-3 space-y-3 text-xs sm:text-sm">
-            <h4 className="font-heading text-sm font-bold text-white uppercase tracking-wider">
-              {t.contact.headerTitle}
-            </h4>
-            <ul className="space-y-3 text-slate-300">
-              <li className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-pink-400 shrink-0 mt-0.5" />
-                <span>{t.contact.addressVal}</span>
+          <div>
+            <FooterHeading>{t.nav.contactUs}</FooterHeading>
+            <ul className="space-y-4">
+              <li className="flex items-start gap-3">
+                <MapPin className="w-4 h-4 mt-0.5 text-pink-400 shrink-0" aria-hidden />
+                {t.contact.addressVal}
               </li>
-              <li className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-amber-400 shrink-0" />
-                <div className="flex flex-col">
-                  <a
-                    href={`tel:${t.contact.phoneVal}`}
-                    className="hover:text-white font-mono"
-                  >
-                    {t.contact.phoneVal}
-                  </a>
-                  <a
-                    href={`tel:${t.contact.phoneVal2}`}
-                    className="hover:text-white font-mono"
-                  >
-                    {t.contact.phoneVal2}
-                  </a>
-                </div>
+              <li className="flex items-start gap-3">
+                <Phone className="w-4 h-4 mt-0.5 text-pink-400 shrink-0" aria-hidden />
+                <span className="flex flex-wrap gap-x-5 gap-y-2">
+                  {[t.contact.phoneVal, t.contact.phoneVal2].map((phone) => (
+                    <a key={phone} href={`tel:${phone}`} dir="ltr" className={LINK}>{phone}</a>
+                  ))}
+                </span>
               </li>
-              <li className="flex items-center gap-2.5">
-                <MessageSquare className="w-4 h-4 text-emerald-400 shrink-0" />
+              <li className="flex items-start gap-3">
+                <Mail className="w-4 h-4 mt-0.5 text-pink-400 shrink-0" aria-hidden />
+                <a href={`mailto:${t.contact.emailVal}`} className={LINK}>{t.contact.emailVal}</a>
+              </li>
+              <li className="pt-1 flex flex-wrap gap-3">
                 <a
                   href={`https://wa.me/${t.contact.whatsappVal.replace(/\D/g, '')}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-emerald-300 text-emerald-400 font-mono"
+                  className="min-h-11 px-4 rounded-full border border-emerald-500/50 hover:bg-emerald-500/15 text-emerald-300 font-semibold inline-flex items-center gap-2 transition-colors"
                 >
-                  WhatsApp: {t.contact.whatsappVal}
+                  <MessageSquare className="w-4 h-4" aria-hidden />
+                  WhatsApp
                 </a>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Send className="w-4 h-4 text-sky-400 shrink-0" />
                 <a
                   href={`https://t.me/${t.contact.telegramVal.replace('@', '')}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-sky-300 text-sky-400 font-mono"
+                  className="min-h-11 px-4 rounded-full border border-sky-500/50 hover:bg-sky-500/15 text-sky-300 font-semibold inline-flex items-center gap-2 transition-colors"
                 >
-                  Telegram: {t.contact.telegramVal}
-                </a>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-purple-400 shrink-0" />
-                <a
-                  href={`mailto:${t.contact.emailVal}`}
-                  className="hover:text-white"
-                >
-                  {t.contact.emailVal}
+                  <Send className="w-4 h-4" aria-hidden />
+                  Telegram
                 </a>
               </li>
             </ul>
           </div>
 
-          {/* Electronic Donation Quick CTA */}
-          <div className="lg:col-span-2 space-y-4">
-            <h4 className="font-heading text-sm font-bold text-white uppercase tracking-wider">
-              {t.donations.headerTitle}
-            </h4>
-            <p className="text-xs text-slate-400">
-              “From Street To Strength!” Protect a Child. Empower a Mother.
-            </p>
-            <button
-              onClick={onOpenDonateModal}
-              className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-fuchsia-600 to-rose-600 text-white font-bold text-xs shadow-lg hover:brightness-110 flex items-center justify-center gap-2 cursor-pointer transition-all"
-            >
-              <Heart className="w-4 h-4 fill-white" />
-              <span>{t.nav.donateNow}</span>
-            </button>
-            <div className="text-[10px] text-slate-400 text-center">
-              Commercial Bank of Ethiopia • Telebirr
-            </div>
+          <div>
+            <FooterHeading>
+              <span className="flex items-center gap-2">
+                <Globe className="w-4 h-4 text-pink-400" aria-hidden />
+                {t.ui.language}
+              </span>
+            </FooterHeading>
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-3.5">
+              {LANGUAGES.map(({ code: lang, nativeName }) => (
+                <li key={lang}>
+                  <button
+                    type="button"
+                    lang={lang}
+                    aria-current={currentLang === lang || undefined}
+                    onClick={() => onLanguageChange(lang)}
+                    className={currentLang === lang ? 'text-amber-300 font-bold cursor-pointer' : LINK}
+                  >
+                    {nativeName}
+                  </button>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="mt-12 pt-8 border-t border-purple-900/40 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-300">
-          <div>
-            © {new Date().getFullYear()} {t.footer.rights}
-          </div>
-
-          {/* Multilingual Quick Switcher */}
-          <div className="flex items-center gap-2">
-            <Globe className="w-3.5 h-3.5 text-slate-400" />
-            <span className="text-slate-400 text-[11px]">Language:</span>
-            <div className="flex items-center gap-1.5 text-xs">
-              {(['en', 'am', 'ar', 'es', 'de', 'hi'] as Language[]).map((lang) => (
-                <button
-                  key={lang}
-                  onClick={() => onLanguageChange(lang)}
-                  className={`px-2 py-0.5 rounded cursor-pointer transition-colors ${
-                    currentLang === lang
-                      ? 'bg-purple-900 text-amber-300 font-bold'
-                      : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  {lang.toUpperCase()}
-                </button>
-              ))}
-            </div>
-          </div>
+        <div className="pt-7 border-t border-purple-900/50 flex flex-col md:flex-row justify-between gap-3 text-xs text-slate-400">
+          <p>© {new Date().getFullYear()} {t.footer.rights}</p>
+          <p>{t.regNumber}</p>
         </div>
       </div>
     </footer>

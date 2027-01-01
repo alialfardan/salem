@@ -19,7 +19,7 @@ interface NavbarProps {
   onOpenDonateModal: () => void;
 }
 
-const LANGUAGES: { code: Language; name: string; nativeName: string; flag: string; dir: 'ltr' | 'rtl' }[] = [
+export const LANGUAGES: { code: Language; name: string; nativeName: string; flag: string; dir: 'ltr' | 'rtl' }[] = [
   { code: 'en', name: 'English', nativeName: 'English', flag: '🇺🇸', dir: 'ltr' },
   { code: 'am', name: 'Amharic', nativeName: 'አማርኛ', flag: '🇪🇹', dir: 'ltr' },
   { code: 'ar', name: 'Arabic', nativeName: 'العربية', flag: '🇸🇦', dir: 'rtl' },
