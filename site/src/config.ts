@@ -57,3 +57,6 @@ export const CERTIFICATES: { id: number; title: string; issuer: string; date: st
   { id: 2, title: 'Taxpayer Registration Certificate', issuer: 'Ministry of Revenues', date: '2024-11-06', official: true },
   { id: 1, title: 'Signed Project Agreement', issuer: 'Addis Ababa City Administration Bureau of Finance', date: '2025-06-02', official: true },
 ];
+
+/** Gallery photos shown in the slider at the top of the home page, in order. */
+export const HERO_PHOTOS = [48, 7, 49, 12, 38, 31];

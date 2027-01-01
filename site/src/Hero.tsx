@@ -1,7 +1,9 @@
-import type { FC } from 'react';
-import type { Language, Page } from './config.ts';
+import { type FC, useState } from 'react';
+import { HERO_PHOTOS, type Language, type Page } from './config.ts';
 import { translations } from './translations.ts';
-import { stockPhoto } from './originalContent.ts';
+import ShinyText from './reactbits/ShinyText.tsx';
+import StarBorder from './reactbits/StarBorder.tsx';
+import { PhotoSlider } from './PhotoSlider.tsx';
 import { Logo } from './Logo.tsx';
 import {
   Heart,
@@ -25,6 +27,7 @@ export const Hero: FC<HeroProps> = ({
   onOpenDonateModal,
 }) => {
   const t = translations[currentLang];
+  const [slide, setSlide] = useState(0);
   const isRtl = currentLang === 'ar';
 
   return (
@@ -35,10 +38,10 @@ export const Hero: FC<HeroProps> = ({
       {/* Background Photography & Atmospheric Overlays */}
       <div className="absolute inset-0 z-0">
         <img
-          src={stockPhoto('1542601906990-b4d3fb778b09', 2000)}
+          key={HERO_PHOTOS[slide]}
+          src={`photos/small/${HERO_PHOTOS[slide]}.webp`}
           alt=""
-          referrerPolicy="no-referrer"
-          className="w-full h-full object-cover object-center opacity-25 scale-105 filter brightness-75 contrast-125 transition-transform duration-1000"
+          className="w-full h-full object-cover object-center opacity-40 scale-105 filter brightness-75 contrast-125"
         />
         {/* Gradient overlays matching the luxury plum palette */}
         <div className="absolute inset-0 bg-gradient-to-b from-[#0e0717]/90 via-[#150927]/85 to-[#0e0717]" />
@@ -74,7 +77,7 @@ export const Hero: FC<HeroProps> = ({
         {/* Official Slogan Banner: "From Street To Strength!" */}
         <div className="mt-4 inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-amber-500/20 via-pink-500/25 to-purple-500/20 border border-amber-400/40 text-amber-300 tracking-wider text-sm sm:text-lg font-extrabold shadow-lg">
           <Sparkles className="w-4 h-4 text-amber-400 shrink-0" />
-          <span>{t.hero.mottoBanner}</span>
+          <ShinyText text={t.hero.mottoBanner} color="#fcd34d" shineColor="#ffffff" speed={2.5} trigger="view" />
           <Sparkles className="w-4 h-4 text-amber-400 shrink-0" />
         </div>
 
@@ -102,14 +105,24 @@ export const Hero: FC<HeroProps> = ({
 
         {/* Primary Call-to-Action Buttons */}
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <button
+          <StarBorder
             id="hero-donate-primary-btn"
             onClick={onOpenDonateModal}
-            className="w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-fuchsia-600 via-pink-600 to-rose-600 hover:from-fuchsia-500 hover:to-rose-500 text-white font-bold text-base shadow-xl shadow-pink-950/60 hover:shadow-pink-700/60 hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-3 cursor-pointer group"
+            color="#fde68a"
+            backgroundColor="linear-gradient(to right, #c026d3, #db2777, #e11d48)"
+            borderColor="rgba(253, 230, 138, 0.35)"
+            textColor="#ffffff"
+            radius={999}
+            thickness={2}
+            duration={7}
+            style={{ padding: '1rem 2rem' }}
+            className="w-full sm:w-auto font-bold text-base shadow-xl shadow-pink-950/60"
           >
-            <Heart className="w-5 h-5 fill-white group-hover:scale-110 transition-transform" />
-            <span>{t.hero.donateButton}</span>
-          </button>
+            <span className="flex items-center justify-center gap-3">
+              <Heart className="w-5 h-5 fill-white" aria-hidden />
+              {t.hero.donateButton}
+            </span>
+          </StarBorder>
 
           <button
             id="hero-explore-programs-btn"
@@ -129,6 +142,8 @@ export const Hero: FC<HeroProps> = ({
             <span>{t.hero.photoGallery}</span>
           </button>
         </div>
+
+        <PhotoSlider t={t} index={slide} onChange={setSlide} />
 
         {/* Live Verified Field Impact Badges */}
         <div className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto">
