@@ -42,22 +42,15 @@ export type Program =
 export const PROGRAM_PHOTOS: Partial<Record<Program, string>> = {};
 
 /**
- * Gallery photos, grouped under the headings in translations.ts (gallery.groups).
- * Photos of children need their guardians' consent before they go in here:
- * this repository is public. An empty list hides the gallery page and its links.
+ * Gallery photos by number, in display order: public/photos/<number>.webp
+ * and a smaller copy in public/photos/small/. This repository is public, so
+ * confirm guardians' consent before adding photos of children.
+ * An empty list hides the gallery page and its links.
  */
-export const PHOTO_GROUPS = ['team', 'events'] as const;
-export const PHOTOS: { src: string; group: (typeof PHOTO_GROUPS)[number]; width: number; height: number }[] = [
-  { src: 'photos/team-1.webp', group: 'team', width: 1100, height: 733 },
-  { src: 'photos/team-2.webp', group: 'team', width: 1100, height: 825 },
-  { src: 'photos/team-3.webp', group: 'team', width: 827, height: 1100 },
-  { src: 'photos/team-4.webp', group: 'team', width: 827, height: 1100 },
-  { src: 'photos/team-5.webp', group: 'team', width: 1079, height: 800 },
-  { src: 'photos/team-6.webp', group: 'team', width: 827, height: 1100 },
-  { src: 'photos/team-7.webp', group: 'team', width: 1100, height: 825 },
-  { src: 'photos/events-1.webp', group: 'events', width: 720, height: 879 },
-  { src: 'photos/events-2.webp', group: 'events', width: 876, height: 584 },
-  { src: 'photos/events-3.webp', group: 'events', width: 1013, height: 832 },
-  { src: 'photos/events-4.webp', group: 'events', width: 1080, height: 719 },
-  { src: 'photos/events-5.webp', group: 'events', width: 944, height: 1100 },
+export const PHOTOS: number[] = [
+  35, 42, 48, 41, 39, 47, 45, 14, 43, 40, 17, 12, 44, 38, 15, 28,
+  46, 16, 13, 21, 31, 6, 36, 49, 11, 22, 3, 20, 8, 33, 4, 2,
+  23, 19, 10, 37, 9, 30, 7, 5, 25, 27, 24, 26, 34, 32, 18, 29,
 ];
+
+export const PHOTO_FILTERS = ['all', 'food_aid', 'maternal', 'education', 'community'] as const;

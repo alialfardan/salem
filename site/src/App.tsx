@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import type { Language, Page } from './config.ts';
+import { Gallery } from './Gallery.tsx';
 import { Home } from './Home.tsx';
 import { Footer, Navbar } from './Layout.tsx';
 import { pageFromHash, pickLanguage } from './links.ts';
-import { About, Activities, Contact, Donations, Gallery } from './Pages.tsx';
+import { About, Activities, Contact, Donations } from './Pages.tsx';
 import { translations } from './translations.ts';
 
 const STORAGE_KEY = 'scco-language';

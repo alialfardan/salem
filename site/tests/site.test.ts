@@ -64,5 +64,10 @@ test('Arabic, Amharic and Hindi contain no leftover English sentences', () => {
 
 test('the gallery is open and every photo in it has its file', () => {
   assert.equal(pageFromHash('#gallery'), 'gallery');
-  for (const { src } of PHOTOS) assert.ok(existsSync(new URL(`../public/${src}`, import.meta.url)), src);
+  assert.equal(new Set(PHOTOS).size, PHOTOS.length);
+  for (const id of PHOTOS) {
+    for (const file of [`${id}.webp`, `small/${id}.webp`]) {
+      assert.ok(existsSync(new URL(`../public/photos/${file}`, import.meta.url)), file);
+    }
+  }
 });

@@ -100,11 +100,23 @@ const en = {
   },
   gallery: {
     title: "Our Photo Gallery",
-    subtitle: "Photos of our team, our meetings and our events.",
-    groups: {
-      team: "Our team",
-      events: "Meetings and events"
-    }
+    subtitle: "Glimpses of real-life field work, maternal training, childcare, and transformation in Bole Bulbula, Addis Ababa.",
+    filters: {
+      all: "All Impact Photos",
+      food_aid: "Childcare & Food",
+      maternal: "Women Empowerment",
+      education: "Education Support",
+      community: "Community Impact"
+    },
+    empty: "No photos in this category yet.",
+    community: "Community",
+    attached: "Attached",
+    description: "Field photo documenting Salem Canaan community activities in Addis Ababa, Ethiopia.",
+    location: "Sub City, Addis Ababa, Ethiopia",
+    date: "September 2026",
+    previous: "Previous photo",
+    next: "Next photo",
+    close: "Close"
   },
   contact: {
     headerTitle: "Contact Salem Canaan Charity Organization",
@@ -260,11 +272,23 @@ export const translations: Record<Language, Text> = {
     },
     gallery: {
       title: "معرض الصور والأثر الميداني",
-      subtitle: "صور فريقنا ولقاءاتنا وفعالياتنا.",
-      groups: {
-        team: "فريقنا",
-        events: "لقاءات وفعاليات"
-      }
+      subtitle: "لمحات حية من التدريب المهني، ورعاية الأطفال، وتوزيع الدعم في بولي بلبلا، أديس أبابا.",
+      filters: {
+        all: "كافة الصور",
+        food_aid: "رعاية الأطفال والغذاء",
+        maternal: "تمكين المرأة",
+        education: "دعم التعليم",
+        community: "الأثر الميداني"
+      },
+      empty: "لا توجد صور في هذا التصنيف حالياً.",
+      community: "المجتمع",
+      attached: "مرفقة",
+      description: "صورة ميدانية توثّق أنشطة سالم كنعان المجتمعية في أديس أبابا، إثيوبيا.",
+      location: "أديس أبابا، إثيوبيا",
+      date: "سبتمبر 2026",
+      previous: "الصورة السابقة",
+      next: "الصورة التالية",
+      close: "إغلاق"
     },
     contact: {
       headerTitle: "اتصل بمنظمة سالم كنعان الخيرية (SCCO)",
@@ -415,11 +439,23 @@ export const translations: Record<Language, Text> = {
     },
     gallery: {
       title: "የሜዳ ላይ ስራዎች የፎቶ ማህደር",
-      subtitle: "የቡድናችን፣ የስብሰባዎቻችን እና የዝግጅቶቻችን ፎቶዎች።",
-      groups: {
-        team: "ቡድናችን",
-        events: "ስብሰባዎች እና ዝግጅቶች"
-      }
+      subtitle: "በቦሌ ቡልቡላ አዲስ አበባ የሚከናወኑትን የስልጠና፣ የህፃናት እንክብካቤ እና ድጋፍ ስራዎች በፎቶ ይመልከቱ።",
+      filters: {
+        all: "ሁሉም ፎቶዎች",
+        food_aid: "የህፃናት እንክብካቤ",
+        maternal: "የሴቶች ማብቃት",
+        education: "የትምህርት ድጋፍ",
+        community: "የማህበረሰብ አገልግሎት"
+      },
+      empty: "በዚህ ምድብ የተመዘገበ ፎቶ የለም።",
+      community: "ማህበረሰብ",
+      attached: "የተያያዘ",
+      description: "በአዲስ አበባ፣ ኢትዮጵያ የሳሌም ከነዓን የማህበረሰብ እንቅስቃሴዎችን የሚያሳይ ፎቶ።",
+      location: "ክፍለ ከተማ፣ አዲስ አበባ፣ ኢትዮጵያ",
+      date: "ሴፕቴምበር 2026",
+      previous: "ያለፈው ፎቶ",
+      next: "ቀጣይ ፎቶ",
+      close: "ዝጋ"
     },
     contact: {
       headerTitle: "የሳሌም ከነዓን የበጎ አድራጎት ድርጅትን ያግኙ",
@@ -570,11 +606,23 @@ export const translations: Record<Language, Text> = {
     },
     gallery: {
       title: "Nuestra Galería de Fotos",
-      subtitle: "Fotos de nuestro equipo, reuniones y eventos.",
-      groups: {
-        team: "Nuestro equipo",
-        events: "Reuniones y eventos"
-      }
+      subtitle: "Miradas de esperanza, trabajo de campo y transformación en Bole Bulbula, Adís Abeba.",
+      filters: {
+        all: "Todas las Fotos",
+        food_aid: "Cuidado y Alimentos",
+        maternal: "Empoderamiento Femenino",
+        education: "Educación",
+        community: "Impacto Comunitario"
+      },
+      empty: "Aún no hay fotos en esta categoría.",
+      community: "Comunidad",
+      attached: "Adjunta",
+      description: "Foto de campo de las actividades comunitarias de Salem Canaan en Adís Abeba, Etiopía.",
+      location: "Adís Abeba, Etiopía",
+      date: "Septiembre de 2026",
+      previous: "Foto anterior",
+      next: "Foto siguiente",
+      close: "Cerrar"
     },
     contact: {
       headerTitle: "Contacto con Salem Canaan Charity Organization (SCCO)",
@@ -725,11 +773,23 @@ export const translations: Record<Language, Text> = {
     },
     gallery: {
       title: "Unsere Fotogalerie",
-      subtitle: "Fotos von unserem Team, unseren Treffen und Veranstaltungen.",
-      groups: {
-        team: "Unser Team",
-        events: "Treffen und Veranstaltungen"
-      }
+      subtitle: "Einblicke in die Arbeit vor Ort in Bole Bulbula, Addis Abeba.",
+      filters: {
+        all: "Alle Fotos",
+        food_aid: "Kinder & Betreuung",
+        maternal: "Frauenförderung",
+        education: "Bildung",
+        community: "Gemeinschaft"
+      },
+      empty: "Noch keine Fotos in dieser Kategorie.",
+      community: "Gemeinschaft",
+      attached: "Angehängt",
+      description: "Foto der Gemeinschaftsarbeit von Salem Canaan in Addis Abeba, Äthiopien.",
+      location: "Addis Abeba, Äthiopien",
+      date: "September 2026",
+      previous: "Vorheriges Foto",
+      next: "Nächstes Foto",
+      close: "Schließen"
     },
     contact: {
       headerTitle: "Kontakt zu SCCO",
@@ -880,11 +940,23 @@ export const translations: Record<Language, Text> = {
     },
     gallery: {
       title: "हमारी फोटो गैलरी",
-      subtitle: "हमारी टीम, बैठकों और कार्यक्रमों की तस्वीरें।",
-      groups: {
-        team: "हमारी टीम",
-        events: "बैठकें और कार्यक्रम"
-      }
+      subtitle: "बोले बुलबुला, अदीस अबाबा में जमीनी कार्यों और सशक्तिकरण की तस्वीरें।",
+      filters: {
+        all: "सभी तस्वीरें",
+        food_aid: "बाल पोषण",
+        maternal: "महिला सशक्तिकरण",
+        education: "शिक्षा",
+        community: "सामुदायिक प्रभाव"
+      },
+      empty: "इस श्रेणी में अभी कोई फोटो नहीं है।",
+      community: "समुदाय",
+      attached: "संलग्न",
+      description: "अदीस अबाबा, इथियोपिया में सलेम कनान की सामुदायिक गतिविधियों की तस्वीर।",
+      location: "अदीस अबाबा, इथियोपिया",
+      date: "सितंबर 2026",
+      previous: "पिछली तस्वीर",
+      next: "अगली तस्वीर",
+      close: "बंद करें"
     },
     contact: {
       headerTitle: "SCCO से संपर्क करें",
