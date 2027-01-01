@@ -1,5 +1,6 @@
 import { type FC, useState } from 'react';
 import { HERO_PHOTOS, type Language, type Page } from './config.ts';
+import { useSay } from './phrases.ts';
 import { translations } from './translations.ts';
 import ShinyText from './reactbits/ShinyText.tsx';
 import StarBorder from './reactbits/StarBorder.tsx';
@@ -29,6 +30,7 @@ export const Hero: FC<HeroProps> = ({
   onOpenDonateModal,
 }) => {
   const t = translations[currentLang];
+  const say = useSay();
   const [slide, setSlide] = useState(0);
   const isRtl = currentLang === 'ar';
 
@@ -72,7 +74,7 @@ export const Hero: FC<HeroProps> = ({
         {/* Small trust eyebrow badge */}
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-950/80 border border-purple-700/50 text-amber-300 text-xs sm:text-sm font-semibold tracking-wider mb-4 shadow-inner">
           <Sparkles className="w-4 h-4 text-amber-400" />
-          <span>BOLE BULBULA, WOREDA 12 • ADDIS ABABA, ETHIOPIA • REG. NO. 7455</span>
+          <span>{say('BOLE BULBULA, WOREDA 12 • ADDIS ABABA, ETHIOPIA • REG. NO. 7455')}</span>
         </div>
 
         {/* Main Official Header Title */}
@@ -97,11 +99,11 @@ export const Hero: FC<HeroProps> = ({
 
         {/* Motto Pill: TRUST • FAITH • LOVE */}
         <div className="mt-3 inline-flex items-center justify-center gap-3 px-5 py-1.5 rounded-full bg-purple-950/60 border border-purple-700/40 text-slate-300 tracking-[0.25em] text-[10px] sm:text-xs font-semibold">
-          <span>TRUST</span>
+          <span>{say('TRUST')}</span>
           <span className="text-pink-400">•</span>
-          <span>FAITH</span>
+          <span>{say('FAITH')}</span>
           <span className="text-pink-400">•</span>
-          <span>LOVE</span>
+          <span>{say('LOVE')}</span>
         </div>
 
         {/* Hero Section Sub-heading */}
@@ -183,7 +185,7 @@ export const Hero: FC<HeroProps> = ({
           <div className="p-4 rounded-2xl bg-purple-950/40 border border-purple-800/30 backdrop-blur-sm flex flex-col items-center justify-center">
             <ShieldCheck className="w-5 h-5 text-sky-400 mb-1" />
             <span className="text-base sm:text-lg font-bold text-white font-heading">
-              Reg. 7455
+              {say('Reg. 7455')}
             </span>
             <span className="text-xs text-slate-300 mt-0.5">{t.hero.statTransparency}</span>
           </div>

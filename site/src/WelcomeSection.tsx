@@ -1,6 +1,7 @@
 import type { FC } from 'react';
 import type { Language } from './config.ts';
 import { ValueCard } from './ValueCard.tsx';
+import { useSay } from './phrases.ts';
 import { translations } from './translations.ts';
 import { Shield, Sparkles, HeartHandshake, MapPin } from 'lucide-react';
 
@@ -16,6 +17,7 @@ interface WelcomeSectionProps {
 
 export const WelcomeSection: FC<WelcomeSectionProps> = ({ currentLang }) => {
   const t = translations[currentLang];
+  const say = useSay();
 
   return (
     <section id="welcome-section" className="py-20 bg-[#120722] relative overflow-hidden border-t border-purple-900/30">
@@ -23,7 +25,7 @@ export const WelcomeSection: FC<WelcomeSectionProps> = ({ currentLang }) => {
         <div className="text-center max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-900/50 border border-purple-700/40 text-pink-300 text-xs font-semibold tracking-wider uppercase mb-4">
             <MapPin className="w-3.5 h-3.5 text-amber-400" />
-            <span>Addis Ababa Grassroots Mission</span>
+            <span>{say('Addis Ababa Grassroots Mission')}</span>
           </div>
 
           <h2 className="font-heading text-3xl sm:text-4xl font-bold text-white tracking-wide">
@@ -53,7 +55,8 @@ export const WelcomeSection: FC<WelcomeSectionProps> = ({ currentLang }) => {
                 desc={t.welcome.values[`${key}Desc`]}
                 hint={t.activities.learnMore}
                 {...value}
-              />
+                tag={say(value.tag)}
+               />
             ))}
           </div>
         </div>

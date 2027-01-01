@@ -2,6 +2,7 @@ import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { Building, Check, Copy, Heart, Send, ShieldCheck, Smartphone, X } from 'lucide-react';
 import { whatsappLink } from './links.ts';
 import { BANK_DETAILS, CURRENCY_SYMBOLS } from './originalContent.ts';
+import { useSay } from './phrases.ts';
 import type { Text } from './translations.ts';
 
 type Currency = keyof typeof CURRENCY_SYMBOLS;
@@ -28,6 +29,7 @@ const presetsFor = (currency: Currency) => {
  * bank and Telebirr details and sends the donor's choices by WhatsApp.
  */
 export function DonationModal({ t, program, onClose }: { t: Text; program: string; onClose: () => void }) {
+  const say = useSay();
   const ref = useRef<HTMLDialogElement>(null);
   const [frequency, setFrequency] = useState<'oneTime' | 'monthly'>('oneTime');
   const [currency, setCurrency] = useState<Currency>('USD');
@@ -49,7 +51,7 @@ export function DonationModal({ t, program, onClose }: { t: Text; program: strin
 
   const symbol = CURRENCY_SYMBOLS[currency];
   const finalAmount = custom ? Number(custom) || 0 : amount;
-  const options = PROGRAM_OPTIONS.some(([value]) => value === program) ? PROGRAM_OPTIONS : [[program, program], ...PROGRAM_OPTIONS];
+  const options = PROGRAM_OPTIONS.some(([value]) => value === program) ? PROGRAM_OPTIONS : [[program, program.split(': ').map(say).join(': ')], ...PROGRAM_OPTIONS];
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -120,7 +122,7 @@ export function DonationModal({ t, program, onClose }: { t: Text; program: strin
         </div>
 
         <fieldset>
-          <legend className="text-xs font-semibold text-slate-300 mb-2">Select Currency / العملة</legend>
+          <legend className="text-xs font-semibold text-slate-300 mb-2">{say('Select Currency')}</legend>
           <div className="grid grid-cols-5 gap-2">
             {CURRENCIES.map((value) => (
               <button
@@ -142,7 +144,7 @@ export function DonationModal({ t, program, onClose }: { t: Text; program: strin
         </fieldset>
 
         <fieldset>
-          <legend className="text-xs font-semibold text-slate-300 mb-2">Choose Donation Amount ({currency})</legend>
+          <legend className="text-xs font-semibold text-slate-300 mb-2">{say('Choose Donation Amount')} ({currency})</legend>
           <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
             {presetsFor(currency).map((value) => (
               <button
@@ -176,14 +178,14 @@ export function DonationModal({ t, program, onClose }: { t: Text; program: strin
         </fieldset>
 
         <label className="block text-xs font-semibold text-slate-300">
-          Allocate Donation To
+          {say('Allocate Donation To')}
           <select value={target} onChange={(e) => setTarget(e.target.value)} className={`mt-1.5 ${field}`}>
-            {options.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+            {options.map(([value, label]) => <option key={value} value={value}>{say(label)}</option>)}
           </select>
         </label>
 
         <fieldset>
-          <legend className="text-xs font-semibold text-slate-300 mb-2">Payment Method / طريقة الدفع</legend>
+          <legend className="text-xs font-semibold text-slate-300 mb-2">{say('Payment Method')}</legend>
           <div className="grid grid-cols-2 gap-2">
             {([['bank', Building, 'text-amber-400', 'Bank Transfer'], ['telebirr', Smartphone, 'text-emerald-400', 'Telebirr / CBE']] as const).map(
               ([value, Icon, color, label]) => (
@@ -195,7 +197,7 @@ export function DonationModal({ t, program, onClose }: { t: Text; program: strin
                   className={`p-3 rounded-xl border text-xs font-medium flex flex-col items-center gap-1.5 cursor-pointer ${choice(method === value)}`}
                 >
                   <Icon className={`w-5 h-5 ${color}`} aria-hidden />
-                  {label}
+                  {say(label)}
                 </button>
               )
             )}
@@ -204,7 +206,7 @@ export function DonationModal({ t, program, onClose }: { t: Text; program: strin
 
         {method === 'bank' ? (
           <div className="p-4 rounded-2xl bg-purple-950/60 border border-purple-800/40 text-xs text-slate-300 space-y-2.5">
-            <div className="text-amber-300 font-bold text-sm">{BANK_DETAILS.bankName}</div>
+            <div className="text-amber-300 font-bold text-sm">{say(BANK_DETAILS.bankName)}</div>
             <div>{t.ui.accountName}: <strong className="text-white">{BANK_DETAILS.accountName}</strong></div>
             <div className="flex items-center justify-between gap-2 p-2 rounded-xl bg-purple-900/60 border border-purple-700/50">
               <div>
@@ -217,7 +219,7 @@ export function DonationModal({ t, program, onClose }: { t: Text; program: strin
               </button>
             </div>
             <div>SWIFT / BIC: <strong className="text-slate-200 font-mono">{BANK_DETAILS.swiftCode}</strong></div>
-            <div>Branch: <strong className="text-slate-200">{BANK_DETAILS.branch}</strong></div>
+            <div>{say('Branch')}: <strong className="text-slate-200">{say(BANK_DETAILS.branch)}</strong></div>
           </div>
         ) : (
           <div className="p-4 rounded-2xl bg-emerald-950/30 border border-emerald-800/40 text-xs text-slate-300 space-y-2">

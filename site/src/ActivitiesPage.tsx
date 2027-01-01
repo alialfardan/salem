@@ -1,6 +1,7 @@
 import type { FC, ReactNode } from 'react';
 import type { Language, Page, Program } from './config.ts';
 import { Mesob } from './Mesob.tsx';
+import { useSay } from './phrases.ts';
 import { translations } from './translations.ts';
 import { ILLUSTRATION_NOTE, PROGRAM_IMAGE_POSITION, PROGRAM_IMAGES } from './originalContent.ts';
 import {
@@ -27,6 +28,7 @@ export const ActivitiesPage: FC<ActivitiesPageProps> = ({
   onOpenDonateModal,
 }) => {
   const t = translations[currentLang];
+  const say = useSay();
 
   const programs: Array<{
     id: string;
@@ -46,8 +48,8 @@ export const ActivitiesPage: FC<ActivitiesPageProps> = ({
       title: t.activities.items.childcareTitle,
       desc: t.activities.items.childcareDesc,
       icon: <Baby className="w-8 h-8 text-pink-400" />,
-      tag: 'Safe & Nurturing Care',
-      location: 'Bole Bulbula Daycare Hub, Addis Ababa',
+      tag: say('Safe & Nurturing Care'),
+      location: say('Bole Bulbula Daycare Hub, Addis Ababa'),
       image: PROGRAM_IMAGES.childcare,
     },
     {
@@ -57,8 +59,8 @@ export const ActivitiesPage: FC<ActivitiesPageProps> = ({
       title: t.activities.items.educationTitle,
       desc: t.activities.items.educationDesc,
       icon: <GraduationCap className="w-8 h-8 text-emerald-400" />,
-      tag: 'School Access & Retention',
-      location: 'Community Centers & Partner Public Schools',
+      tag: say('School Access & Retention'),
+      location: say('Community Centers & Partner Public Schools'),
       image: PROGRAM_IMAGES.education,
     },
     {
@@ -68,8 +70,8 @@ export const ActivitiesPage: FC<ActivitiesPageProps> = ({
       title: t.activities.items.economicEmpowermentTitle,
       desc: t.activities.items.economicEmpowermentDesc,
       icon: <Briefcase className="w-8 h-8 text-amber-400" />,
-      tag: 'Vocational & Financial Independence',
-      location: 'SCCO Women Livelihood Center',
+      tag: say('Vocational & Financial Independence'),
+      location: say('SCCO Women Livelihood Center'),
       image: PROGRAM_IMAGES.economicEmpowerment,
     },
     {
@@ -79,8 +81,8 @@ export const ActivitiesPage: FC<ActivitiesPageProps> = ({
       title: t.activities.items.womenProtectionTitle,
       desc: t.activities.items.womenProtectionDesc,
       icon: <Shield className="w-8 h-8 text-purple-400" />,
-      tag: 'Dignity & Violence Prevention',
-      location: 'Bole Bulbula Woreda 12',
+      tag: say('Dignity & Violence Prevention'),
+      location: say('Bole Bulbula Woreda 12'),
       image: PROGRAM_IMAGES.womenProtection,
     },
     {
@@ -90,8 +92,8 @@ export const ActivitiesPage: FC<ActivitiesPageProps> = ({
       title: t.activities.items.youthCommunityTitle,
       desc: t.activities.items.youthCommunityDesc,
       icon: <Users className="w-8 h-8 text-sky-400" />,
-      tag: 'Community Independence & Support',
-      location: 'Addis Ababa Field Operations',
+      tag: say('Community Independence & Support'),
+      location: say('Addis Ababa Field Operations'),
       image: PROGRAM_IMAGES.youthCommunity,
     },
   ];
@@ -104,7 +106,7 @@ export const ActivitiesPage: FC<ActivitiesPageProps> = ({
         <div className="text-center max-w-4xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-950/80 border border-purple-700/50 text-amber-300 text-xs font-semibold tracking-widest uppercase mb-4">
             <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-            <span>Official Program Portfolio • Reg. No. 7455</span>
+            <span>{say('Official Program Portfolio • Reg. No. 7455')}</span>
           </div>
 
           <h1 className="font-heading text-3xl sm:text-5xl font-extrabold text-white tracking-wide">
@@ -230,7 +232,7 @@ export const ActivitiesPage: FC<ActivitiesPageProps> = ({
             );
           })}
         </div>
-        <p className="mt-8 text-center text-xs text-slate-400">{ILLUSTRATION_NOTE}</p>
+        <p className="mt-8 text-center text-xs text-slate-400">{say(ILLUSTRATION_NOTE)}</p>
       </div>
     </div>
   );

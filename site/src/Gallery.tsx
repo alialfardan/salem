@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Calendar, Camera, ChevronLeft, ChevronRight, Filter, MapPin, Maximize2, X } from 'lucide-react';
 import { PHOTO_FILTERS, PHOTOS } from './config.ts';
 import { GALLERY_ILLUSTRATIONS, stockPhoto } from './originalContent.ts';
+import { useSay } from './phrases.ts';
 import type { Text } from './translations.ts';
 import { type PageProps, PageShell } from './ui.tsx';
 
@@ -26,6 +27,7 @@ const categoryLabel = (t: Text, { category }: Photo) =>
   category === 'community' ? t.gallery.community : t.gallery.filters[category];
 
 function Lightbox({ t, photo, photos, onChange }: { t: Text; photo: Photo; photos: Photo[]; onChange: (photo: Photo | null) => void }) {
+  const say = useSay();
   const ref = useRef<HTMLDialogElement>(null);
   const g = t.gallery;
   const step = (by: number) => onChange(photos[(photos.indexOf(photo) + by + photos.length) % photos.length]);
@@ -43,7 +45,7 @@ function Lightbox({ t, photo, photos, onChange }: { t: Text; photo: Photo; photo
   return (
     <dialog
       ref={ref}
-      aria-label={`${g.title}: ${photo.title}`}
+      aria-label={`${g.title}: ${say(photo.title)}`}
       onClose={() => onChange(null)}
       onClick={(e) => e.target === e.currentTarget && ref.current?.close()}
       onKeyDown={(e) => {
@@ -55,7 +57,7 @@ function Lightbox({ t, photo, photos, onChange }: { t: Text; photo: Photo; photo
       <div className="relative bg-black">
         <img
           src={photo.src}
-          alt={photo.description ?? `${g.description} (${photo.title})`}
+          alt={photo.description ? say(photo.description) : `${g.description} (${say(photo.title)})`}
           onContextMenu={(e) => e.preventDefault()}
           className="h-[60vh] w-full object-contain select-none"
         />
@@ -79,14 +81,15 @@ function Lightbox({ t, photo, photos, onChange }: { t: Text; photo: Photo; photo
             <span className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5 text-amber-400" aria-hidden />{g.date}</span>
           </span>}
         </div>
-        <h2 className="text-xl sm:text-2xl font-bold text-white mb-2">{photo.title}</h2>
-        <p className="text-slate-200 text-sm leading-relaxed">{photo.description ?? g.description}</p>
+        <h2 className="text-xl sm:text-2xl font-bold text-white mb-2">{say(photo.title)}</h2>
+        <p className="text-slate-200 text-sm leading-relaxed">{photo.description ? say(photo.description) : g.description}</p>
       </div>
     </dialog>
   );
 }
 
 export function Gallery({ t }: PageProps) {
+  const say = useSay();
   const g = t.gallery;
   const [filter, setFilter] = useState<(typeof PHOTO_FILTERS)[number]>('all');
   const [open, setOpen] = useState<Photo | null>(null);
@@ -151,8 +154,8 @@ export function Gallery({ t }: PageProps) {
               </span>
             </span>
             <span className="block p-4 space-y-1.5">
-              <span className="block text-base font-bold text-white group-hover:text-amber-300 transition-colors">{photo.title}</span>
-              <span className="text-xs text-slate-300 line-clamp-2">{photo.description ?? g.description}</span>
+              <span className="block text-base font-bold text-white group-hover:text-amber-300 transition-colors">{say(photo.title)}</span>
+              <span className="text-xs text-slate-300 line-clamp-2">{photo.description ? say(photo.description) : g.description}</span>
               {!photo.description && (
               <span className="pt-2 flex items-center justify-between gap-2 text-[11px] text-slate-400">
                 <span className="flex items-center gap-1 min-w-0">
