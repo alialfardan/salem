@@ -3,6 +3,7 @@ import {
   Baby, Building, Clock, Compass, Eye, GraduationCap, HandCoins, HandHeart, Heart, Mail, MapPin,
   MessageSquare, Phone, Send, Share2, Shield, Sparkles, Target, TrendingUp, Users, type LucideIcon,
 } from 'lucide-react';
+import { Certificates } from './Certificates.tsx';
 import { BANK, CONTACT, STATS } from './config.ts';
 import { Values } from './Home.tsx';
 import { mailLink, whatsappLink } from './links.ts';
@@ -45,18 +46,7 @@ export function About({ t }: PageProps) {
         </div>
       </section>
 
-      <section className="mb-8 p-6 sm:p-8 rounded-3xl bg-[#150929] border border-purple-800/40 grid md:grid-cols-2 gap-8 items-center">
-        <a href="registration-certificate.webp" target="_blank" rel="noopener" className="block rounded-2xl overflow-hidden border border-purple-700/50 hover:border-amber-400 transition-colors">
-          <img src="registration-certificate.webp" alt={t.about.certificate.title} width={1071} height={746} loading="lazy" className="w-full h-auto" />
-        </a>
-        <div>
-          <h2 className="text-2xl sm:text-3xl font-bold text-white">{t.about.certificate.title}</h2>
-          <p className="text-slate-300 mt-3 leading-relaxed">{t.about.certificate.issued}</p>
-          <a href="registration-certificate.webp" target="_blank" rel="noopener" className="inline-block mt-5 py-1 font-bold text-amber-300 underline decoration-purple-500 underline-offset-4 hover:text-white">
-            {t.about.certificate.view}
-          </a>
-        </div>
-      </section>
+      <Certificates t={t} />
 
       <div className="grid md:grid-cols-2 gap-8">
         <Panel icon={Target} color={PINK} title={t.about.missionTitle}>{t.about.missionDesc}</Panel>

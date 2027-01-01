@@ -73,10 +73,15 @@ const en = {
     headerTitle: "About Salem Canaan Charity Organization (SCCO)",
     intro: "Salem Canaan Charity Organization (SCCO) is an indigenous, board-led Ethiopian charitable organization dedicated to protecting vulnerable children, empowering women, and supporting individuals and families affected by poverty and social vulnerability.",
     regNotice: "SCCO is legally registered in Ethiopia under Registration No. 7455. Our current work focuses on vulnerable mothers and children in Bole Bulbula, Woreda 12, Addis Ababa, in collaboration with the local Women and Children Affairs Office.",
-    certificate: {
-      title: "Registration certificate",
-      issued: "Issued by the Authority for Civil Society Organizations on October 2, 2024, under number 7455.",
-      view: "View the full certificate"
+    certificates: {
+      badge: "Official Certificates & Accreditations",
+      title: "Official Certificates & Legal Accreditations",
+      subtitle: "Official legal registration and governmental certifications authorizing Salem Canaan Charity Organization under Reg. No. 7455 from the Authority for Civil Society Organizations (ACSO).",
+      view: "View Full Certificate",
+      official: "Official document",
+      training: "Team training",
+      number: "Reg.",
+      close: "Close"
     },
     visionTitle: "Our Vision",
     visionDesc: "A society where every child is protected, every mother has the opportunity to become self-reliant, and no family is forced to depend on begging for survival.",
@@ -250,10 +255,15 @@ export const translations: Record<Language, Text> = {
       headerTitle: "عن منظمة سالم كنعان الخيرية (SCCO)",
       intro: "منظمة سالم كنعان الخيرية (SCCO) هي منظمة خيرية إثيوبية أهلية، يقودها مجلس إدارة، مكرسة لحماية الأطفال المعرضين للخطر، وتمكين المرأة، ودعم الأفراد والأسر المتأثرة بالفقر والهشاشة الاجتماعية.",
       regNotice: "مسجلة قانونياً في إثيوبيا تحت رقم التسجيل 7455. يركز عملنا الحالي على الأمهات والأطفال الأكثر ضعفاً في بولي بلبلا، ووريدا 12، أديس أبابا، بالتعاون الوثيق مع مكتب شؤون المرأة والطفل المحلي.",
-      certificate: {
-        title: "شهادة التسجيل",
-        issued: "صادرة عن هيئة منظمات المجتمع المدني في إثيوبيا بتاريخ 2 أكتوبر 2024، برقم 7455.",
-        view: "عرض الشهادة كاملة"
+      certificates: {
+        badge: "الشهادات والاعتمادات الرسمية",
+        title: "الشهادات والتراخيص القانونية",
+        subtitle: "وثائق التسجيل والاعتماد الحكومي لمنظمة سالم كنعان الخيرية بموجب ترخيص رقم 7455 الصادر عن هيئة منظمات المجتمع المدني الإثيوبية.",
+        view: "معاينة الشهادة بدقة كاملة",
+        official: "وثيقة رسمية",
+        training: "تدريب الفريق",
+        number: "رقم",
+        close: "إغلاق"
       },
       visionTitle: "رؤيتنا",
       visionDesc: "مجتمع يتمتع فيه كل طفل بالحماية، وتتاح فيه لكل أم فرصة الاعتماد على الذات، ولا تضطر فيه أي أسرة للاعتماد على التسول من أجل البقاء.",
@@ -422,10 +432,15 @@ export const translations: Record<Language, Text> = {
       headerTitle: "ስለ ሳሌም ከነዓን የበጎ አድራጎት ድርጅት (SCCO)",
       intro: "የሳሌም ከነዓን የበጎ አድራጎት ድርጅት (SCCO) ተጋላጭ የሆኑ ህፃናትን ለመጠበቅ፣ ሴቶችን ለማብቃት እና በድህነት የተጎዱ ግለሰቦችንና ቤተሰቦችን ለመደገፍ የተቋቋመ በቦርድ የሚመራ የኢትዮጵያ የበጎ አድራጎት ድርጅት ነው።",
       regNotice: "SCCO በኢትዮጵያ በህጋዊ መንገድ በምዝገባ ቁጥር 7455 የተመዘገበ ነው። ስራችን በአሁኑ ወቅት በአዲስ አበባ ቦሌ ቡልቡላ ወረዳ 12 ከአካባቢው ሴቶችና ህፃናት መምሪያ ጋር በመተባበር ይከናወናል።",
-      certificate: {
-        title: "የምዝገባ የምስክር ወረቀት",
-        issued: "በሲቪል ማኅበረሰብ ድርጅቶች ባለሥልጣን መስከረም 22 ቀን 2017 ዓ.ም. በቁጥር 7455 የተሰጠ።",
-        view: "ሙሉውን የምስክር ወረቀት ይመልከቱ"
+      certificates: {
+        badge: "ኦፊሴላዊ ምስክር ወረቀቶች እና ፍቃዶች",
+        title: "ህጋዊ የምስክር ወረቀቶች እና የብቃት ማረጋገጫዎች",
+        subtitle: "የሳሌም ከነዓን የበጎ አድራጎት ድርጅት ህጋዊ የኢትዮጵያ ሲቪል ማህበረሰብ ድርጅቶች ባለስልጣን ምዝገባ ቁጥር 7455 ሰነዶች።",
+        view: "ሙሉ ምስል ይመልከቱ",
+        official: "ኦፊሴላዊ ሰነድ",
+        training: "የቡድን ስልጠና",
+        number: "ቁጥር",
+        close: "ዝጋ"
       },
       visionTitle: "ራዕያችን",
       visionDesc: "እያንዳንዱ ህፃን የተጠበቀበት፣ እያንዳንዷ እናት ራሷን የምትችልበት እና ማንም ቤተሰብ በልመና ላይ እንዳይመሰረት የተደረገበት ማህበረሰብ ማየት።",
@@ -594,10 +609,15 @@ export const translations: Record<Language, Text> = {
       headerTitle: "Sobre Salem Canaan Charity Organization (SCCO)",
       intro: "Salem Canaan Charity Organization (SCCO) es una organización benéfica etíope autóctona que protege a niños y empodera a mujeres vulnerables en Adís Abeba.",
       regNotice: "Registrada en Etiopía bajo el Registro N.º 7455. Trabajamos en Bole Bulbula, Woreda 12, Adís Abeba.",
-      certificate: {
-        title: "Certificado de registro",
-        issued: "Emitido por la Autoridad de Organizaciones de la Sociedad Civil de Etiopía el 2 de octubre de 2024, con el número 7455.",
-        view: "Ver el certificado completo"
+      certificates: {
+        badge: "Certificados y acreditaciones oficiales",
+        title: "Certificados oficiales y acreditaciones legales",
+        subtitle: "Registro legal y certificaciones gubernamentales de Salem Canaan Charity Organization con el número 7455 de la Autoridad de Organizaciones de la Sociedad Civil de Etiopía.",
+        view: "Ver el certificado completo",
+        official: "Documento oficial",
+        training: "Formación del equipo",
+        number: "N.º",
+        close: "Cerrar"
       },
       visionTitle: "Nuestra Visión",
       visionDesc: "Una sociedad donde cada niño esté protegido, cada madre sea autosuficiente y ninguna familia dependa de la mendicidad.",
@@ -766,10 +786,15 @@ export const translations: Record<Language, Text> = {
       headerTitle: "Über Salem Canaan Charity Organization (SCCO)",
       intro: "Salem Canaan Charity Organization (SCCO) ist eine äthiopische gemeinnützige Hilfsorganisation, die schutzbedürftige Kinder schützt und Frauen stärkt.",
       regNotice: "Gesetzlich registriert unter Reg.-Nr. 7455 in Bole Bulbula, Addis Abeba.",
-      certificate: {
-        title: "Registrierungsurkunde",
-        issued: "Ausgestellt von der äthiopischen Behörde für zivilgesellschaftliche Organisationen am 2. Oktober 2024 unter der Nummer 7455.",
-        view: "Vollständige Urkunde ansehen"
+      certificates: {
+        badge: "Offizielle Urkunden und Zulassungen",
+        title: "Offizielle Urkunden und rechtliche Zulassungen",
+        subtitle: "Registrierung und behördliche Nachweise der Salem Canaan Charity Organization unter der Nummer 7455 der äthiopischen Behörde für zivilgesellschaftliche Organisationen.",
+        view: "Vollständige Urkunde ansehen",
+        official: "Offizielles Dokument",
+        training: "Team-Schulung",
+        number: "Nr.",
+        close: "Schließen"
       },
       visionTitle: "Unsere Vision",
       visionDesc: "Eine Gesellschaft, in der jedes Kind geschützt ist und keine Familie auf das Betteln angewiesen ist.",
@@ -938,10 +963,15 @@ export const translations: Record<Language, Text> = {
       headerTitle: "सलेम कनान चैरिटी ऑर्गनाइजेशन (SCCO) के बारे में",
       intro: "सलेम कनान चैरिटी ऑर्गनाइजेशन (SCCO) बच्चों की सुरक्षा और महिलाओं के सशक्तिकरण के लिए समर्पित एक संस्था है।",
       regNotice: "पंजीकरण संख्या 7455 के तहत बोले बुलबुला, वोरेडा 12, अदीस अबाबा में संचालित।",
-      certificate: {
-        title: "पंजीकरण प्रमाणपत्र",
-        issued: "इथियोपिया के नागरिक समाज संगठन प्राधिकरण द्वारा 2 अक्टूबर 2024 को संख्या 7455 के तहत जारी।",
-        view: "पूरा प्रमाणपत्र देखें"
+      certificates: {
+        badge: "आधिकारिक प्रमाणपत्र और मान्यताएँ",
+        title: "आधिकारिक प्रमाणपत्र और कानूनी मान्यताएँ",
+        subtitle: "इथियोपिया के नागरिक समाज संगठन प्राधिकरण के तहत संख्या 7455 पर सलेम कनान चैरिटी संगठन के कानूनी पंजीकरण और सरकारी दस्तावेज़।",
+        view: "पूरा प्रमाणपत्र देखें",
+        official: "आधिकारिक दस्तावेज़",
+        training: "टीम प्रशिक्षण",
+        number: "सं.",
+        close: "बंद करें"
       },
       visionTitle: "हमारा दृष्टिकोण",
       visionDesc: "एक ऐसा समाज जहाँ हर बच्चा सुरक्षित हो और किसी परिवार को भिक्षावृत्ति पर निर्भर न रहना पड़े।",
