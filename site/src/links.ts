@@ -1,4 +1,4 @@
-import { CONTACT, Language, LANGUAGES } from './content.ts';
+import { CONTACT, LANGUAGES, type Language, PAGES, type Page, PHOTOS } from './config.ts';
 
 export function pickLanguage(
   search: string,
@@ -11,6 +11,11 @@ export function pickLanguage(
     if (match) return match;
   }
   return 'en';
+}
+
+export function pageFromHash(hash: string, hasPhotos = PHOTOS.length > 0): Page {
+  const page = PAGES.find((id) => `#${id}` === hash);
+  return !page || (page === 'gallery' && !hasPhotos) ? 'home' : page;
 }
 
 export const whatsappLink = (text: string) =>

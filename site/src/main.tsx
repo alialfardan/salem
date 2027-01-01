@@ -1,4 +1,3 @@
-import '@fontsource-variable/readex-pro';
 import '@fontsource-variable/noto-sans-ethiopic';
 import './index.css';
 import { StrictMode } from 'react';

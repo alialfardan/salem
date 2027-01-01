@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { content, LANGUAGES } from '../src/content.ts';
-import { mailLink, pickLanguage, whatsappLink } from '../src/links.ts';
+import { LANGUAGES } from '../src/config.ts';
+import { translations as content } from '../src/translations.ts';
+import { mailLink, pageFromHash, pickLanguage, whatsappLink } from '../src/links.ts';
 
 test('a language in the address wins over saved and browser languages', () => {
   assert.equal(pickLanguage('?lang=am', 'ar', ['en-US']), 'am');
@@ -12,8 +13,18 @@ test('the saved language wins over the browser language', () => {
 });
 
 test('the first supported browser language is used, then English', () => {
-  assert.equal(pickLanguage('?lang=xx', 'es', ['fr-FR', 'ar-AE', 'en']), 'ar');
+  assert.equal(pickLanguage('?lang=xx', 'zz', ['fr-FR', 'ar-AE', 'en']), 'ar');
   assert.equal(pickLanguage('', null, ['fr-FR']), 'en');
+});
+
+test('the address picks the page, and unknown or empty pages open the home page', () => {
+  assert.equal(pageFromHash('#donations'), 'donations');
+  assert.equal(pageFromHash('#about'), 'about');
+  assert.equal(pageFromHash(''), 'home');
+  assert.equal(pageFromHash('#admin'), 'home');
+  // No photos yet, so there is no gallery to open.
+  assert.equal(pageFromHash('#gallery', false), 'home');
+  assert.equal(pageFromHash('#gallery', true), 'gallery');
 });
 
 test('message links keep line breaks, symbols and Arabic text', () => {
@@ -39,8 +50,8 @@ test('every language fills in the same text', () => {
   }
 });
 
-test('Arabic and Amharic contain no leftover English sentences', () => {
-  for (const lang of ['ar', 'am'] as const) {
+test('Arabic, Amharic and Hindi contain no leftover English sentences', () => {
+  for (const lang of ['ar', 'am', 'hi'] as const) {
     for (const [key, value] of strings(content[lang])) {
       assert.doesNotMatch(value, /[A-Za-z]{3,}\s+[A-Za-z]{3,}/, `${lang}${key}`);
     }
