@@ -209,6 +209,7 @@ const en = {
     sendWhatsapp: "Send on WhatsApp",
     sendEmail: "Send by email",
     hint: "Your message opens in WhatsApp or your email app, ready to send.",
+    language: "Language",
     skip: "Skip to content",
     pause: "Pause",
     play: "Play"
@@ -428,6 +429,7 @@ export const translations: Record<Language, Text> = {
       sendWhatsapp: "በዋትስአፕ ላክ",
       sendEmail: "በኢሜይል ላክ",
       hint: "መልእክትዎ ለመላክ ተዘጋጅቶ በዋትስአፕ ወይም በኢሜይል መተግበሪያዎ ይከፈታል።",
+      language: "ቋንቋ",
       skip: "ወደ ይዘቱ ይሂዱ",
       pause: "አቁም",
       play: "አጫውት"
@@ -642,6 +644,7 @@ export const translations: Record<Language, Text> = {
       sendWhatsapp: "أرسل عبر واتساب",
       sendEmail: "أرسل بالبريد",
       hint: "تُفتح رسالتك في واتساب أو تطبيق البريد جاهزة للإرسال.",
+      language: "اللغة",
       skip: "انتقل إلى المحتوى",
       pause: "إيقاف",
       play: "تشغيل"
@@ -856,6 +859,7 @@ export const translations: Record<Language, Text> = {
       sendWhatsapp: "Enviar por WhatsApp",
       sendEmail: "Enviar por correo",
       hint: "Tu mensaje se abre en WhatsApp o en tu correo, listo para enviar.",
+      language: "Idioma",
       skip: "Ir al contenido",
       pause: "Pausar",
       play: "Reproducir"
@@ -1070,6 +1074,7 @@ export const translations: Record<Language, Text> = {
       sendWhatsapp: "Per WhatsApp senden",
       sendEmail: "Per E-Mail senden",
       hint: "Ihre Nachricht öffnet sich versandbereit in WhatsApp oder Ihrem E-Mail-Programm.",
+      language: "Sprache",
       skip: "Zum Inhalt springen",
       pause: "Anhalten",
       play: "Abspielen"
@@ -1284,6 +1289,7 @@ export const translations: Record<Language, Text> = {
       sendWhatsapp: "WhatsApp से भेजें",
       sendEmail: "ईमेल से भेजें",
       hint: "आपका संदेश WhatsApp या ईमेल ऐप में भेजने के लिए तैयार खुलेगा।",
+      language: "भाषा",
       skip: "मुख्य सामग्री पर जाएँ",
       pause: "रोकें",
       play: "चलाएँ"
