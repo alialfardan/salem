@@ -1,6 +1,7 @@
 import { type FC, useState } from 'react';
 import type { Language, Page } from './config.ts';
 import { SponsorCard } from './SponsorCard.tsx';
+import { Mesob } from './Mesob.tsx';
 import { translations } from './translations.ts';
 import { BANK_DETAILS, ILLUSTRATION_NOTE, SPONSOR_PROFILES } from './originalContent.ts';
 import {
@@ -66,7 +67,8 @@ export const DonationsPage: FC<DonationsPageProps> = ({
   ];
 
   return (
-    <div id="donations-and-support-page" className="py-12 sm:py-20 bg-[#0e0717]">
+    <div id="donations-and-support-page" className="relative isolate overflow-clip py-12 sm:py-20 bg-[#0e0717]">
+      <Mesob />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-4xl mx-auto mb-16">

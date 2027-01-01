@@ -2,6 +2,7 @@ import { type FC, type FormEvent, useState } from 'react';
 import type { Language } from './config.ts';
 import { mailLink, whatsappLink } from './links.ts';
 import { SOCIAL } from './originalContent.ts';
+import { Mesob } from './Mesob.tsx';
 import { translations } from './translations.ts';
 import {
   MapPin,
@@ -46,7 +47,8 @@ export const ContactPage: FC<ContactPageProps> = ({
   };
 
   return (
-    <div id="contact-us-page" className="py-12 sm:py-20 bg-[#0e0717]">
+    <div id="contact-us-page" className="relative isolate overflow-clip py-12 sm:py-20 bg-[#0e0717]">
+      <Mesob />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-4xl mx-auto mb-16">

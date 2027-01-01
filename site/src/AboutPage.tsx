@@ -1,5 +1,6 @@
 import type { FC } from 'react';
 import type { Language, Page } from './config.ts';
+import { Mesob } from './Mesob.tsx';
 import { translations } from './translations.ts';
 import { Logo } from './Logo.tsx';
 import { Certificates } from './Certificates.tsx';
@@ -34,7 +35,8 @@ export const AboutPage: FC<AboutPageProps> = ({
   const t = translations[currentLang];
 
   return (
-    <div id="about-us-page" className="py-12 sm:py-20 bg-[#0e0717]">
+    <div id="about-us-page" className="relative isolate overflow-clip py-12 sm:py-20 bg-[#0e0717]">
+      <Mesob place="emblem" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Page Header */}
         <div className="text-center max-w-4xl mx-auto mb-16">
