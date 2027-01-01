@@ -100,7 +100,11 @@ const en = {
   },
   gallery: {
     title: "Our Photo Gallery",
-    subtitle: "Glimpses of real-life field work, maternal training, childcare, and transformation in Bole Bulbula, Addis Ababa."
+    subtitle: "Photos of our team, our meetings and our events.",
+    groups: {
+      team: "Our team",
+      events: "Meetings and events"
+    }
   },
   contact: {
     headerTitle: "Contact Salem Canaan Charity Organization",
@@ -256,7 +260,11 @@ export const translations: Record<Language, Text> = {
     },
     gallery: {
       title: "معرض الصور والأثر الميداني",
-      subtitle: "لمحات حية من التدريب المهني، ورعاية الأطفال، وتوزيع الدعم في بولي بلبلا، أديس أبابا."
+      subtitle: "صور فريقنا ولقاءاتنا وفعالياتنا.",
+      groups: {
+        team: "فريقنا",
+        events: "لقاءات وفعاليات"
+      }
     },
     contact: {
       headerTitle: "اتصل بمنظمة سالم كنعان الخيرية (SCCO)",
@@ -407,7 +415,11 @@ export const translations: Record<Language, Text> = {
     },
     gallery: {
       title: "የሜዳ ላይ ስራዎች የፎቶ ማህደር",
-      subtitle: "በቦሌ ቡልቡላ አዲስ አበባ የሚከናወኑትን የስልጠና፣ የህፃናት እንክብካቤ እና ድጋፍ ስራዎች በፎቶ ይመልከቱ።"
+      subtitle: "የቡድናችን፣ የስብሰባዎቻችን እና የዝግጅቶቻችን ፎቶዎች።",
+      groups: {
+        team: "ቡድናችን",
+        events: "ስብሰባዎች እና ዝግጅቶች"
+      }
     },
     contact: {
       headerTitle: "የሳሌም ከነዓን የበጎ አድራጎት ድርጅትን ያግኙ",
@@ -558,7 +570,11 @@ export const translations: Record<Language, Text> = {
     },
     gallery: {
       title: "Nuestra Galería de Fotos",
-      subtitle: "Miradas de esperanza, trabajo de campo y transformación en Bole Bulbula, Adís Abeba."
+      subtitle: "Fotos de nuestro equipo, reuniones y eventos.",
+      groups: {
+        team: "Nuestro equipo",
+        events: "Reuniones y eventos"
+      }
     },
     contact: {
       headerTitle: "Contacto con Salem Canaan Charity Organization (SCCO)",
@@ -709,7 +725,11 @@ export const translations: Record<Language, Text> = {
     },
     gallery: {
       title: "Unsere Fotogalerie",
-      subtitle: "Einblicke in die Arbeit vor Ort in Bole Bulbula, Addis Abeba."
+      subtitle: "Fotos von unserem Team, unseren Treffen und Veranstaltungen.",
+      groups: {
+        team: "Unser Team",
+        events: "Treffen und Veranstaltungen"
+      }
     },
     contact: {
       headerTitle: "Kontakt zu SCCO",
@@ -860,7 +880,11 @@ export const translations: Record<Language, Text> = {
     },
     gallery: {
       title: "हमारी फोटो गैलरी",
-      subtitle: "बोले बुलबुला, अदीस अबाबा में जमीनी कार्यों और सशक्तिकरण की तस्वीरें।"
+      subtitle: "हमारी टीम, बैठकों और कार्यक्रमों की तस्वीरें।",
+      groups: {
+        team: "हमारी टीम",
+        events: "बैठकें और कार्यक्रम"
+      }
     },
     contact: {
       headerTitle: "SCCO से संपर्क करें",

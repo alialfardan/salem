@@ -74,7 +74,7 @@ export function Navbar({ t, lang, page, onLanguage }: LayoutProps) {
               key={id}
               href={`#${id}`}
               aria-current={page === id ? 'page' : undefined}
-              className={`px-3 py-2.5 rounded-lg text-sm font-medium border whitespace-nowrap transition-colors ${
+              className={`px-2.5 py-2.5 rounded-lg text-sm leading-tight text-center font-medium border transition-colors ${
                 page === id
                   ? 'text-amber-300 bg-purple-950/70 border-purple-700/40'
                   : 'text-slate-300 border-transparent hover:text-white hover:bg-purple-900/30'

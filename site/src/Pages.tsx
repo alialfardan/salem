@@ -3,7 +3,7 @@ import {
   Baby, Building, Camera, Clock, Compass, Eye, GraduationCap, HandCoins, HandHeart, Heart, Mail, MapPin,
   MessageSquare, Phone, Send, Share2, Shield, Sparkles, Target, TrendingUp, Users, type LucideIcon,
 } from 'lucide-react';
-import { BANK, CONTACT, PHOTOS, STATS } from './config.ts';
+import { BANK, CONTACT, PHOTO_GROUPS, PHOTOS, STATS } from './config.ts';
 import { Values } from './Home.tsx';
 import { mailLink, whatsappLink } from './links.ts';
 import { Arrow, CopyRow, DonateLink, PageHeader, type PageProps, PageShell, ProgramCover, PROGRAMS, SoftLink } from './ui.tsx';
@@ -186,14 +186,24 @@ export function Gallery({ t }: PageProps) {
   return (
     <PageShell>
       <PageHeader icon={Camera} badge={t.motto} title={t.gallery.title} intro={t.gallery.subtitle} />
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {PHOTOS.map(({ src, alt }) => (
-          <figure key={src} className="rounded-2xl overflow-hidden bg-[#150929] border border-purple-800/40">
-            <img src={src} alt={alt} loading="lazy" className="w-full h-72 object-cover" />
-            <figcaption className="p-4 font-semibold text-white">{alt}</figcaption>
-          </figure>
-        ))}
-      </div>
+      {PHOTO_GROUPS.map((group) => (
+        <section key={group} className="mb-14">
+          <h2 className="text-2xl sm:text-3xl font-bold text-white mb-6">{t.gallery.groups[group]}</h2>
+          <div className="columns-1 sm:columns-2 lg:columns-3 gap-6">
+            {PHOTOS.filter((photo) => photo.group === group).map(({ src, width, height }, index) => (
+              <img
+                key={src}
+                src={src}
+                width={width}
+                height={height}
+                alt={`${t.gallery.groups[group]} ${index + 1}`}
+                loading="lazy"
+                className="w-full h-auto mb-6 rounded-2xl border border-purple-800/40 break-inside-avoid"
+              />
+            ))}
+          </div>
+        </section>
+      ))}
     </PageShell>
   );
 }
