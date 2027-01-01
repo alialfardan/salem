@@ -1,4 +1,5 @@
 import type { FC } from 'react';
+import { useSay } from './phrases.ts';
 
 interface LogoProps {
   variant?: 'horizontal' | 'icon-only';
@@ -13,6 +14,7 @@ export const Logo: FC<LogoProps> = ({
   className = '',
   onClick,
 }) => {
+  const say = useSay();
   const iconSizes = {
     sm: 'w-7 h-8',
     md: 'w-9 h-10 sm:w-10 sm:h-12',
@@ -28,7 +30,7 @@ export const Logo: FC<LogoProps> = ({
     >
       <img
         src="./emblem.svg"
-        alt="Salem Canaan Charity Organization Emblem"
+        alt={say('Salem Canaan Charity Organization Emblem')}
         className="w-full h-full object-contain select-none transition-transform duration-300 group-hover:scale-105 filter drop-shadow-[0_4px_12px_rgba(0,0,0,0.4)]"
         loading="eager"
         decoding="async"

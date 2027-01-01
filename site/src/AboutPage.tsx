@@ -1,6 +1,7 @@
 import type { FC } from 'react';
 import type { Language, Page } from './config.ts';
 import { Mesob } from './Mesob.tsx';
+import { useSay } from './phrases.ts';
 import { translations } from './translations.ts';
 import { Logo } from './Logo.tsx';
 import { Certificates } from './Certificates.tsx';
@@ -33,6 +34,7 @@ export const AboutPage: FC<AboutPageProps> = ({
   onOpenDonateModal,
 }) => {
   const t = translations[currentLang];
+  const say = useSay();
 
   return (
     <div id="about-us-page" className="relative isolate overflow-clip py-12 sm:py-20 bg-[#0e0717]">
@@ -48,7 +50,7 @@ export const AboutPage: FC<AboutPageProps> = ({
 
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-950/80 border border-purple-700/50 text-amber-300 text-xs font-semibold tracking-widest uppercase mb-4">
             <MapPin className="w-3.5 h-3.5 text-amber-400" />
-            <span>Bole Bulbula, Woreda 12 • Addis Ababa, Ethiopia</span>
+            <span>{say('Bole Bulbula, Woreda 12 • Addis Ababa, Ethiopia')}</span>
           </div>
 
           <h1 className="font-heading text-3xl sm:text-5xl font-extrabold text-white tracking-wide">
@@ -74,7 +76,7 @@ export const AboutPage: FC<AboutPageProps> = ({
             </div>
             <div>
               <span className="text-xs uppercase tracking-widest text-amber-400 font-bold">
-                Official Government Registration
+                {say('Official Government Registration')}
               </span>
               <h3 className="font-heading text-xl sm:text-2xl font-bold text-white mt-0.5">
                 {t.regNumber}
@@ -134,7 +136,7 @@ export const AboutPage: FC<AboutPageProps> = ({
                 <span>{t.activities.currentFocusTitle}</span>
               </div>
               <h3 className="font-heading text-2xl sm:text-3xl font-bold text-white mb-4">
-                Targeted Community Support in Bole Bulbula
+                {say('Targeted Community Support in Bole Bulbula')}
               </h3>
               <p className="text-slate-300 text-base leading-relaxed mb-6">
                 {t.activities.currentFocusDesc}
@@ -144,19 +146,19 @@ export const AboutPage: FC<AboutPageProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-6 border-t border-purple-900/60 text-xs sm:text-sm text-slate-200">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0" />
-                <span>Mothers raising children alone</span>
+                <span>{say('Mothers raising children alone')}</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0" />
-                <span>Mothers dependent on begging</span>
+                <span>{say('Mothers dependent on begging')}</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0" />
-                <span>Childcare & schooling integration</span>
+                <span>{say('Childcare & schooling integration')}</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0" />
-                <span>Vocational & livelihood support</span>
+                <span>{say('Vocational & livelihood support')}</span>
               </div>
             </div>
           </div>
@@ -176,7 +178,7 @@ export const AboutPage: FC<AboutPageProps> = ({
             </div>
 
             <div className="mt-6 pt-6 border-t border-purple-800/40 text-xs text-slate-300">
-              Sustainable pathways created through education, market-linked skills, and continuous support.
+              {say('Sustainable pathways created through education, market-linked skills, and continuous support.')}
             </div>
           </div>
         </div>
@@ -185,7 +187,7 @@ export const AboutPage: FC<AboutPageProps> = ({
         <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-[#190831] via-[#15072a] to-[#110521] border border-purple-700/50 shadow-2xl mb-16">
           <div className="text-center max-w-3xl mx-auto mb-10">
             <span className="text-xs uppercase tracking-[0.3em] font-semibold text-amber-400">
-              Field Verification & Results
+              {say('Field Verification & Results')}
             </span>
             <h3 className="font-heading text-3xl font-bold text-white mt-2">
               {t.about.impactTitle}
@@ -203,7 +205,7 @@ export const AboutPage: FC<AboutPageProps> = ({
               <span className="text-4xl font-extrabold text-white font-heading">150</span>
               <span className="text-lg font-bold text-amber-300 mt-2">{t.about.impactMothers}</span>
               <p className="text-xs text-slate-400 mt-2">
-                Mothers identified in collaboration with local authorities for livelihood pathways.
+                {say('Mothers identified in collaboration with local authorities for livelihood pathways.')}
               </p>
             </div>
 
@@ -214,7 +216,7 @@ export const AboutPage: FC<AboutPageProps> = ({
               <span className="text-4xl font-extrabold text-white font-heading">318</span>
               <span className="text-lg font-bold text-pink-300 mt-2">{t.about.impactChildren}</span>
               <p className="text-xs text-slate-400 mt-2">
-                Children protected from street hardships with nurturing daycare and safe environments.
+                {say('Children protected from street hardships with nurturing daycare and safe environments.')}
               </p>
             </div>
 
@@ -225,7 +227,7 @@ export const AboutPage: FC<AboutPageProps> = ({
               <span className="text-4xl font-extrabold text-white font-heading">38</span>
               <span className="text-lg font-bold text-emerald-300 mt-2">{t.about.impactEducation}</span>
               <p className="text-xs text-slate-400 mt-2">
-                Vulnerable children actively supported to enter, attend, and remain in formal schooling.
+                {say('Vulnerable children actively supported to enter, attend, and remain in formal schooling.')}
               </p>
             </div>
           </div>
@@ -251,7 +253,7 @@ export const AboutPage: FC<AboutPageProps> = ({
             </div>
             <div className="mt-6 pt-6 border-t border-purple-900/60 flex items-center gap-3 text-sky-300 text-xs font-semibold">
               <Globe2 className="w-4 h-4" />
-              <span>Addis Ababa • Nationwide Ethiopia • Across Africa</span>
+              <span>{say('Addis Ababa • Nationwide Ethiopia • Across Africa')}</span>
             </div>
           </div>
 
@@ -293,7 +295,7 @@ export const AboutPage: FC<AboutPageProps> = ({
         <div className="p-8 sm:p-12 rounded-3xl bg-[#140926] border border-purple-800/40 shadow-2xl">
           <div className="text-center max-w-3xl mx-auto mb-12">
             <span className="text-xs uppercase tracking-[0.3em] font-semibold text-pink-400">
-              Guiding Principles
+              {say('Guiding Principles')}
             </span>
             <h3 className="font-heading text-3xl font-bold text-white mt-2">
               {t.about.coreValuesTitle}

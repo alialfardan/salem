@@ -1,5 +1,6 @@
 import type { FC } from 'react';
 import type { Language, Page } from './config.ts';
+import { useSay } from './phrases.ts';
 import { translations } from './translations.ts';
 import { type ProgramItem, ProgramAccordion } from './ProgramAccordion.tsx';
 import { ILLUSTRATION_NOTE, PROGRAM_IMAGES } from './originalContent.ts';
@@ -26,6 +27,7 @@ export const ActivitiesSection: FC<ActivitiesSectionProps> = ({
   onOpenDonateModal,
 }) => {
   const t = translations[currentLang];
+  const say = useSay();
   const isRtl = currentLang === 'ar';
 
   const programs: ProgramItem[] = [
@@ -36,7 +38,7 @@ export const ActivitiesSection: FC<ActivitiesSectionProps> = ({
       title: t.activities.items.childcareTitle,
       desc: t.activities.items.childcareDesc,
       icon: <Baby className="w-6 h-6 text-pink-400" />,
-      tag: 'Nurturing & Safety',
+      tag: say('Nurturing & Safety'),
       image: PROGRAM_IMAGES.childcare,
     },
     {
@@ -46,7 +48,7 @@ export const ActivitiesSection: FC<ActivitiesSectionProps> = ({
       title: t.activities.items.educationTitle,
       desc: t.activities.items.educationDesc,
       icon: <GraduationCap className="w-6 h-6 text-emerald-400" />,
-      tag: 'School Access & Retention',
+      tag: say('School Access & Retention'),
       image: PROGRAM_IMAGES.education,
     },
     {
@@ -56,7 +58,7 @@ export const ActivitiesSection: FC<ActivitiesSectionProps> = ({
       title: t.activities.items.economicEmpowermentTitle,
       desc: t.activities.items.economicEmpowermentDesc,
       icon: <Briefcase className="w-6 h-6 text-amber-400" />,
-      tag: 'Vocational & Livelihood',
+      tag: say('Vocational & Livelihood'),
       image: PROGRAM_IMAGES.economicEmpowerment,
     },
     {
@@ -66,7 +68,7 @@ export const ActivitiesSection: FC<ActivitiesSectionProps> = ({
       title: t.activities.items.womenProtectionTitle,
       desc: t.activities.items.womenProtectionDesc,
       icon: <Shield className="w-6 h-6 text-purple-400" />,
-      tag: 'Dignity & Prevention',
+      tag: say('Dignity & Prevention'),
       image: PROGRAM_IMAGES.womenProtection,
     },
     {
@@ -76,7 +78,7 @@ export const ActivitiesSection: FC<ActivitiesSectionProps> = ({
       title: t.activities.items.youthCommunityTitle,
       desc: t.activities.items.youthCommunityDesc,
       icon: <Users className="w-6 h-6 text-sky-400" />,
-      tag: 'Independence & Inclusion',
+      tag: say('Independence & Inclusion'),
       image: PROGRAM_IMAGES.youthCommunity,
     },
   ];
@@ -89,7 +91,7 @@ export const ActivitiesSection: FC<ActivitiesSectionProps> = ({
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-950/80 border border-purple-700/50 text-pink-300 text-xs uppercase tracking-widest font-semibold mb-3">
               <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-              <span>5 Pillars of Impact • Addis Ababa</span>
+              <span>{say('5 Pillars of Impact • Addis Ababa')}</span>
             </div>
             <h2 className="font-heading text-3xl sm:text-4xl font-bold text-white tracking-wide">
               {t.activities.heading}
@@ -140,7 +142,7 @@ export const ActivitiesSection: FC<ActivitiesSectionProps> = ({
           programs={programs}
           onDonate={(key) => onOpenDonateModal(translations.en.activities.items[`${key}Title`])}
         />
-        <p className="mt-8 text-center text-xs text-slate-400">{ILLUSTRATION_NOTE}</p>
+        <p className="mt-8 text-center text-xs text-slate-400">{say(ILLUSTRATION_NOTE)}</p>
       </div>
     </section>
   );

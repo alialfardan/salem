@@ -3,6 +3,7 @@ import type { Language } from './config.ts';
 import { mailLink, whatsappLink } from './links.ts';
 import { SOCIAL } from './originalContent.ts';
 import { Mesob } from './Mesob.tsx';
+import { useSay } from './phrases.ts';
 import { translations } from './translations.ts';
 import {
   MapPin,
@@ -22,6 +23,7 @@ export const ContactPage: FC<ContactPageProps> = ({
   currentLang,
 }) => {
   const t = translations[currentLang];
+  const say = useSay();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -54,7 +56,7 @@ export const ContactPage: FC<ContactPageProps> = ({
         <div className="text-center max-w-4xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-950/80 border border-purple-700/50 text-amber-300 text-xs font-semibold tracking-widest uppercase mb-4">
             <MessageSquare className="w-3.5 h-3.5 text-amber-400" />
-            <span>Connect with our Addis Ababa Team</span>
+            <span>{say('Connect with our Addis Ababa Team')}</span>
           </div>
 
           <h1 className="font-heading text-3xl sm:text-5xl font-extrabold text-white tracking-wide">
@@ -89,7 +91,7 @@ export const ContactPage: FC<ContactPageProps> = ({
                   {t.contact.addressVal}
                 </p>
                 <span className="text-xs text-amber-300 block mt-0.5">
-                  Reg. No. 7455 • In collaboration with local Women and Children Affairs Office
+                  {say('Reg. No. 7455 • In collaboration with local Women and Children Affairs Office')}
                 </span>
               </div>
             </div>
@@ -118,7 +120,7 @@ export const ContactPage: FC<ContactPageProps> = ({
                   </a>
                 </div>
                 <span className="text-xs text-slate-400 block mt-1">
-                  Voice calls & direct assistance
+                  {say('Voice calls & direct assistance')}
                 </span>
               </div>
             </div>
@@ -142,7 +144,7 @@ export const ContactPage: FC<ContactPageProps> = ({
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
                 <span className="text-xs text-slate-400 block mt-0.5">
-                  Click to chat directly with our outreach team
+                  {say('Click to chat directly with our outreach team')}
                 </span>
               </div>
             </div>
@@ -166,7 +168,7 @@ export const ContactPage: FC<ContactPageProps> = ({
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
                 <span className="text-xs text-slate-400 block mt-0.5">
-                  Join for updates, announcements, and direct inquiries
+                  {say('Join for updates, announcements, and direct inquiries')}
                 </span>
               </div>
             </div>
@@ -187,7 +189,7 @@ export const ContactPage: FC<ContactPageProps> = ({
                   {t.contact.emailVal}
                 </a>
                 <span className="text-xs text-slate-400 block mt-0.5">
-                  Direct humanitarian support & institutional partnerships
+                  {say('Direct humanitarian support & institutional partnerships')}
                 </span>
               </div>
             </div>
@@ -243,10 +245,10 @@ export const ContactPage: FC<ContactPageProps> = ({
           <div className="lg:col-span-7">
             <div className="p-8 sm:p-10 rounded-3xl bg-[#15092b] border border-purple-700/50 shadow-2xl">
               <h3 className="font-heading text-2xl font-bold text-white mb-2">
-                Send Us a Message
+                {say('Send Us a Message')}
               </h3>
               <p className="text-xs sm:text-sm text-slate-300 mb-6">
-                Fill out the form below to reach our team in Bole Bulbula, Addis Ababa.
+                {say('Fill out the form below to reach our team in Bole Bulbula, Addis Ababa.')}
               </p>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
@@ -258,7 +260,7 @@ export const ContactPage: FC<ContactPageProps> = ({
                       <input
                         type="text"
                         required
-                        placeholder="e.g. Rachel Adams"
+                        placeholder={say('e.g. Rachel Adams')}
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         className="w-full px-4 py-2.5 rounded-xl bg-purple-950/60 border border-purple-800/60 text-white text-xs sm:text-sm focus:outline-none focus:border-amber-400"
@@ -318,7 +320,7 @@ export const ContactPage: FC<ContactPageProps> = ({
                     <input
                       type="text"
                       required
-                      placeholder="e.g. Partnership Proposal / Volunteer"
+                      placeholder={say('e.g. Partnership Proposal / Volunteer')}
                       value={subject}
                       onChange={(e) => setSubject(e.target.value)}
                       className="w-full px-4 py-2.5 rounded-xl bg-purple-950/60 border border-purple-800/60 text-white text-xs sm:text-sm focus:outline-none focus:border-amber-400"
@@ -332,7 +334,7 @@ export const ContactPage: FC<ContactPageProps> = ({
                     <textarea
                       required
                       rows={5}
-                      placeholder="How can we collaborate or assist you?"
+                      placeholder={say('How can we collaborate or assist you?')}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       className="w-full px-4 py-2.5 rounded-xl bg-purple-950/60 border border-purple-800/60 text-white text-xs sm:text-sm focus:outline-none focus:border-amber-400"

@@ -1,8 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { CERTIFICATES, HERO_PHOTOS, LANGUAGES, PHOTOS } from '../src/config.ts';
 import { translations as content } from '../src/translations.ts';
+import { BANK_DETAILS, GALLERY_ILLUSTRATIONS, ILLUSTRATION_NOTE, SPONSOR_PROFILES } from '../src/originalContent.ts';
+import { PHRASES } from '../src/phrases.ts';
 import { mailLink, pageFromHash, pickLanguage, whatsappLink } from '../src/links.ts';
 
 test('a language in the address wins over saved and browser languages', () => {
@@ -81,4 +83,21 @@ test('every certificate has its files, and only the registration carries the num
     }
   }
   assert.deepEqual(CERTIFICATES.filter((c) => c.number).map((c) => [c.title, c.number]), [['Certificate of Registration', '7455']]);
+});
+
+test('every English phrase used on the pages has all five translations', () => {
+  const folder = new URL('../src/', import.meta.url);
+  const used = readdirSync(folder)
+    .filter((file) => file.endsWith('.tsx'))
+    .flatMap((file) => [...readFileSync(new URL(file, folder), 'utf8').matchAll(/say\('([^']+)'\)/g)].map((m) => m[1]));
+  const data = [
+    ILLUSTRATION_NOTE,
+    BANK_DETAILS.bankName,
+    BANK_DETAILS.branch,
+    ...GALLERY_ILLUSTRATIONS.flatMap((p) => [p.title, p.description]),
+    ...SPONSOR_PROFILES.flatMap((p) => [p.name, p.role, p.story, p.action, ...p.needs]),
+  ];
+  assert.ok(used.length > 60);
+  for (const text of [...used, ...data]) assert.ok(PHRASES[text], `no translation for "${text}"`);
+  for (const [text, row] of Object.entries(PHRASES)) assert.ok(row.length === 5 && row.every((s) => s.trim()), text);
 });

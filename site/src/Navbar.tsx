@@ -2,6 +2,7 @@ import { type FC, useState } from 'react';
 import { Logo } from './Logo.tsx';
 import type { Language, Page } from './config.ts';
 import { Tibeb } from './Tibeb.tsx';
+import { useSay } from './phrases.ts';
 import { translations } from './translations.ts';
 import {
   Globe,
@@ -39,6 +40,7 @@ export const Navbar: FC<NavbarProps> = ({
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isLangDropdownOpen, setIsLangDropdownOpen] = useState(false);
   const t = translations[currentLang];
+  const say = useSay();
   const isRtl = currentLang === 'ar';
 
   const navItems: { id: Page; label: string }[] = [
@@ -71,7 +73,7 @@ export const Navbar: FC<NavbarProps> = ({
               <span>{t.charitySub}</span>
             </span>
             <span className="hidden md:inline text-purple-400">•</span>
-            <span className="hidden md:inline text-slate-400">Addis Ababa, Ethiopia</span>
+            <span className="hidden md:inline text-slate-400">{say('Addis Ababa, Ethiopia')}</span>
           </div>
         </div>
       </div>
@@ -118,7 +120,7 @@ export const Navbar: FC<NavbarProps> = ({
                 id="language-selector-btn"
                 onClick={() => setIsLangDropdownOpen(!isLangDropdownOpen)}
                 className="flex items-center gap-2 px-3 py-2 rounded-xl bg-purple-950/60 hover:bg-purple-900/60 border border-purple-800/40 text-slate-200 text-sm font-medium transition-colors"
-                aria-label="Select Language"
+                aria-label={say('Select Language')}
               >
                 <Globe className="w-4 h-4 text-amber-400" />
                 <span className="text-base leading-none">{currentLangObj.flag}</span>
@@ -138,7 +140,7 @@ export const Navbar: FC<NavbarProps> = ({
                     } mt-2 w-48 rounded-xl bg-[#170a2c] border border-purple-700/50 shadow-2xl p-1.5 z-50 backdrop-blur-2xl`}
                   >
                     <div className="text-[10px] uppercase font-bold tracking-wider text-purple-400 px-3 py-1.5">
-                      Languages / اللغات
+                      {say('Select Language')}
                     </div>
                     {LANGUAGES.map((lang) => (
                       <button
@@ -185,7 +187,7 @@ export const Navbar: FC<NavbarProps> = ({
               id="mobile-lang-quick-toggle"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className="p-2 rounded-lg bg-purple-950/80 border border-purple-800/40 text-slate-200 text-sm"
-              aria-label="Language Toggle"
+              aria-label={say('Select Language')}
             >
               <span className="text-lg">{currentLangObj.flag}</span>
             </button>
@@ -195,7 +197,7 @@ export const Navbar: FC<NavbarProps> = ({
               id="mobile-menu-toggle-btn"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className="p-2.5 rounded-xl bg-purple-950/70 border border-purple-800/40 text-slate-200 hover:text-white"
-              aria-label="Toggle Navigation Menu"
+              aria-label={say('Toggle Navigation Menu')}
             >
               {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -233,7 +235,7 @@ export const Navbar: FC<NavbarProps> = ({
           {/* Languages Row in Mobile Menu */}
           <div className="pt-2 border-t border-purple-900/40">
             <div className="text-xs text-purple-300 font-semibold mb-2 px-1">
-              Select Language / اختر اللغة
+              {say('Select Language')}
             </div>
             <div className="grid grid-cols-3 gap-1.5">
               {LANGUAGES.map((lang) => (
