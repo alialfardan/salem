@@ -3,6 +3,8 @@ import { HERO_PHOTOS, type Language, type Page } from './config.ts';
 import { translations } from './translations.ts';
 import ShinyText from './reactbits/ShinyText.tsx';
 import StarBorder from './reactbits/StarBorder.tsx';
+import mesob from './patterns/mesob.svg';
+import { Tibeb } from './Tibeb.tsx';
 import { PhotoSlider } from './PhotoSlider.tsx';
 import { Logo } from './Logo.tsx';
 import {
@@ -47,6 +49,13 @@ export const Hero: FC<HeroProps> = ({
         <div className="absolute inset-0 bg-gradient-to-b from-[#0e0717]/90 via-[#150927]/85 to-[#0e0717]" />
         <div className="absolute inset-0 bg-radial-at-t from-purple-900/30 via-transparent to-transparent" />
       </div>
+
+      {/* A mesob, the woven Ethiopian basket, seen from above around the emblem */}
+      <img
+        src={mesob}
+        alt=""
+        className="absolute top-32 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[760px] sm:w-[1000px] max-w-none opacity-60 pointer-events-none [mask-image:radial-gradient(circle,#000_23%,rgba(0,0,0,0.28)_31%,transparent_66%)]"
+      />
 
       {/* Subtle decorative celestial light rings */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-purple-600/10 rounded-full blur-3xl pointer-events-none" />
@@ -180,6 +189,7 @@ export const Hero: FC<HeroProps> = ({
           </div>
         </div>
       </div>
+      <Tibeb className="absolute bottom-0 z-10" />
     </section>
   );
 };

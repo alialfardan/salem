@@ -1,6 +1,7 @@
 import type { FC, ReactNode } from 'react';
 import type { Language, Page } from './config.ts';
 import { LANGUAGES } from './Navbar.tsx';
+import { Tibeb } from './Tibeb.tsx';
 import { translations } from './translations.ts';
 import { Globe, Heart, Mail, MapPin, MessageSquare, Phone, Send } from 'lucide-react';
 
@@ -29,7 +30,8 @@ export const Footer: FC<FooterProps> = ({ currentLang, onPageChange, onOpenDonat
   ];
 
   return (
-    <footer id="main-application-footer" className="bg-[#090312] border-t border-purple-900/40 text-sm text-slate-300">
+    <footer id="main-application-footer" className="bg-[#090312] text-sm text-slate-300">
+      <Tibeb />
       {/* The space at the bottom keeps the floating donate button off the last line. */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-28">
         <div className="pb-10 border-b border-purple-900/50 flex flex-col md:flex-row md:items-center justify-between gap-8">
