@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Heart } from 'lucide-react';
 import { AboutPage } from './AboutPage.tsx';
 import { ActivitiesPage } from './ActivitiesPage.tsx';
@@ -6,6 +6,7 @@ import { ActivitiesSection } from './ActivitiesSection.tsx';
 import type { Language, Page } from './config.ts';
 import { ContactPage } from './ContactPage.tsx';
 import { DonationModal } from './DonationModal.tsx';
+import { DonationsPage } from './DonationsPage.tsx';
 import { Footer } from './Footer.tsx';
 import { Gallery } from './Gallery.tsx';
 import { Hero } from './Hero.tsx';
@@ -15,8 +16,6 @@ import { translations } from './translations.ts';
 import { WelcomeSection } from './WelcomeSection.tsx';
 
 const STORAGE_KEY = 'scco-language';
-// Loaded when opened, because its flip cards need an animation library.
-const DonationsPage = lazy(() => import('./DonationsPage.tsx').then((m) => ({ default: m.DonationsPage })));
 const GENERAL = 'Where Needed Most';
 
 function savedLanguage(): string | null {
@@ -97,11 +96,7 @@ export default function App() {
         )}
         {page === 'about' && <AboutPage {...common} onOpenDonateModal={donate} />}
         {page === 'activities' && <ActivitiesPage {...common} onOpenDonateModal={donate} />}
-        {page === 'donations' && (
-          <Suspense fallback={<div className="min-h-screen" />}>
-            <DonationsPage {...common} onOpenDonateModal={(program = GENERAL) => setDonatingTo(program)} />
-          </Suspense>
-        )}
+        {page === 'donations' && <DonationsPage {...common} onOpenDonateModal={(program = GENERAL) => setDonatingTo(program)} />}
         {page === 'gallery' && <Gallery t={t} lang={lang} />}
         {page === 'contact' && <ContactPage currentLang={lang} />}
       </main>
