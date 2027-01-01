@@ -1,0 +1,106 @@
+{
+  "hero": {
+    "subheading": {
+      "en": "Salem Canaan Charity Organization (SCCO) is an indigenous, board-led Ethiopian charitable organization dedicated to protecting vulnerable children, empowering women, and supporting individuals and families affected by poverty and social vulnerability.",
+      "am": "የሳሌም ከነዓን የበጎ አድራጎት ድርጅት (SCCO) ተጋላጭ የሆኑ ህፃናትን ለመጠበቅ፣ ሴቶችን ለማብቃት እና በድህነት የተጎዱ ግለሰቦችንና ቤተሰቦችን ለመደገፍ ቆርጦ የተነሳ በቦርድ የሚመራ የኢትዮጵያ የበጎ አድራጎት ድርጅት ነው።"
+    }
+  },
+  "welcome": {
+    "intro": {
+      "en": "SCCO is legally registered in Ethiopia under Registration No. 7455. Our current work focuses on vulnerable mothers and children in Bole Bulbula, Woreda 12, Addis Ababa, in collaboration with the local Women and Children Affairs Office.",
+      "am": "SCCO በኢትዮጵያ በህጋዊ መንገድ በምዝገባ ቁጥር 7455 የተመዘገበ ሲሆን፣ አሁን ላይ በአዲስ አበባ ቦሌ ቡልቡላ ወረዳ 12 ከአካባቢው ሴቶችና ህፃናት ጉዳይ ጽህፈት ቤት ጋር በመተባበር ተጋላጭ በሆኑ እናቶችና ህፃናት ላይ በትኩረት እየሰራ ይገኛል።"
+    }
+  },
+  "activities": {
+    "subheading": {
+      "en": "Creating sustainable pathways from poverty and street begging toward self-reliance and dignity.",
+      "am": "ከድህነትና ከጎዳና ልመና ወደ ራስን መቻልና ክብር የሚያሸጋግሩ ዘላቂ መንገዶችን መፍጠር።"
+    },
+    "currentFocusDesc": {
+      "en": "SCCO currently prioritizes mothers raising children alone and mothers who depend on begging, together with their children. We work to address the challenges that keep families trapped in poverty by combining childcare, education, skills development, employment opportunities, and livelihood support.",
+      "am": "ድርጅታችን በአሁኑ ወቅት ብቻቸውን ልጆቻቸውን የሚያሳድጉ እናቶችን እና በልመና የሚተዳደሩ እናቶችን ከልጆቻቸው ጋር ቅድሚያ ሰጥቶ ይደግፋል። የህፃናት እንክብካቤን፣ ትምህርትን፣ የክህሎት ስልጠናን፣ የስራ እድሎችን እና የገቢ ማስገኛ ድጋፎችን በማጣመር ቤተሰቦችን ከድህነት ለማውጣት እንሰራለን።"
+    },
+    "philosophyDesc": {
+      "en": "We believe sustainable change comes from creating opportunities—not only providing temporary assistance.",
+      "am": "ዘላቂ ለውጥ የሚመጣው ጊዜያዊ እርዳታ በመስጠት ብቻ ሳይሆን እውነተኛ እድሎችን በመፍጠር እንደሆነ እናምናለን።"
+    },
+    "childcareDesc": {
+      "en": "Providing safe and nurturing care for vulnerable young children while their mothers pursue work and livelihood opportunities.",
+      "am": "እናቶች የስራ እና የገቢ ማስገኛ እድሎችን በሚከታተሉበት ወቅት ለህፃናት ልጆቻቸው ደህንነቱ የተጠበቀ እንክብካቤ መስጠት።"
+    },
+    "educationDesc": {
+      "en": "Supporting vulnerable school-age children to access, return to, and remain in education.",
+      "am": "የትምህርት እድሜ ላይ የደረሱ ተጋላጭ ህፃናት ትምህርታቸውን እንዲጀምሩ፣ እንዲቀጥሉ እና እንዳያቋርጡ መደገፍ።"
+    },
+    "economicEmpowermentDesc": {
+      "en": "Providing vocational and life-skills training and connecting women with employment and income-generating opportunities.",
+      "am": "የሙያ እና የህይወት ክህሎት ስልጠናዎችን በመስጠት ሴቶችን ከስራ እና ገቢ ማስገኛ እድሎች ጋር ማገናኘት።"
+    },
+    "womenProtectionDesc": {
+      "en": "Supporting vulnerable women and contributing to the prevention of violence against women.",
+      "am": "ተጋላጭ የሆኑ ሴቶችን መደገፍ እና በሴቶች ላይ የሚደርሱ ጥቃቶችን ለመከላከል የበኩሉን ድርሻ መወጣት።"
+    },
+    "youthCommunityDesc": {
+      "en": "Supporting vulnerable youth, older people, and persons with disabilities through pathways toward greater independence and dignity.",
+      "am": "ተጋላጭ ወጣቶችን፣ አረጋውያንን እና አካል ጉዳተኞችን ራሳቸውን ችለው በክብር እንዲኖሩ መደገፍ።"
+    }
+  },
+  "about": {
+    "intro": {
+      "en": "Salem Canaan Charity Organization (SCCO) is an indigenous, board-led Ethiopian charitable organization dedicated to protecting vulnerable children, empowering women, and supporting individuals and families affected by poverty and social vulnerability.",
+      "am": "የሳሌም ከነዓን የበጎ አድራጎት ድርጅት (SCCO) ተጋላጭ የሆኑ ህፃናትን ለመጠበቅ፣ ሴቶችን ለማብቃት እና በድህነት የተጎዱ ግለሰቦችንና ቤተሰቦችን ለመደገፍ የተቋቋመ በቦርድ የሚመራ የኢትዮጵያ የበጎ አድራጎት ድርጅት ነው።"
+    },
+    "visionDesc": {
+      "en": "A society where every child is protected, every mother has the opportunity to become self-reliant, and no family is forced to depend on begging for survival.",
+      "am": "እያንዳንዱ ህፃን የተጠበቀበት፣ እያንዳንዷ እናት ራሷን የምትችልበት እና ማንም ቤተሰብ በልመና ላይ እንዳይመሰረት የተደረገበት ማህበረሰብ ማየት።"
+    },
+    "missionDesc": {
+      "en": "To protect vulnerable children, empower women, strengthen families, and create sustainable pathways from poverty and street begging toward self-reliance and dignity.",
+      "am": "ተጋላጭ ህፃናትን መጠበቅ፣ ሴቶችን ማብቃት፣ ቤተሰቦችን ማጠናከር እና ከድህነትና ከጎዳና ልመና ወደ ራስን መቻልና ክብር የሚያሸጋግሩ ዘላቂ መንገዶችን መፍጠር።"
+    },
+    "impactNote": {
+      "en": "Our impact will continue to grow as we expand our programs and partnerships.",
+      "am": "ስራችን እና አጋርነታችን እየሰፋ በሄደ ቁጥር የተደጋፊዎች ቁጥር እያደገ ይቀጥላል።"
+    },
+    "futureDesc": {
+      "en": "SCCO aims to expand its programs across Addis Ababa and, over time, throughout Ethiopia and Africa. Our long-term goal is to help vulnerable mothers build sustainable livelihoods, protect children from the hardships of street life, and contribute to reducing and ultimately ending the cycle of poverty and street begging.",
+      "am": "ድርጅቱ ፕሮግራሞቹን በመላው አዲስ አበባ፣ በሂደትም በመላው ኢትዮጵያ እና አፍሪካ ለማስፋፋት ያለመ ነው። ዋናው አላማችን እናቶች ዘላቂ ኑሮ እንዲገነቡ መርዳት፣ ህፃናትን ከመከራ መጠበቅ እና የልመናን አዙሪት ለአንዴና ለመጨረሻ ጊዜ ማስቆም ነው።"
+    },
+    "workWithUsDesc": {
+      "en": "Sustainable change requires partnership. We welcome collaboration with government institutions, NGOs, international organizations, foundations, businesses, development partners, donors, volunteers, and individuals who share our commitment to protecting children and empowering vulnerable families.",
+      "am": "ዘላቂ ለውጥ አጋርነትን ይጠይቃል። ከመንግስት፣ ከአለም አቀፍ ድርጅቶች፣ ከለጋሾች፣ ከበጎ ፈቃደኞች እና ህፃናትንና እናቶችን ለመርዳት ቁርጠኛ ከሆኑ ግለሰቦች ጋር በጋራ ለመስራት ዝግጁ ነን።"
+    }
+  },
+  "donations": {
+    "intro": {
+      "en": "Your support creates direct, sustainable pathways from street begging to self-reliance. Help us protect children, equip mothers with livelihood skills, and transform families in Bole Bulbula, Addis Ababa.",
+      "am": "ልገሳዎ ህፃናትን ከጎዳና በመታደግ እናቶችን በሙያ አብቅቶ ራሳቸውን እንዲችሉ ያደርጋል።"
+    },
+    "monetaryDesc": {
+      "en": "Contributions fund daycare facilities, educational kits, vocational training materials, and nutritional support for mothers and children.",
+      "am": "ለህፃናት ማቆያ፣ ለትምህርት ቁሳቁሶች እና ለእናቶች የሙያ ስልጠና የሚውል የገንዘብ ድጋፍ ያድርጉ።"
+    },
+    "sponsorDesc": {
+      "en": "Continuous sponsorship provides a child with education and allows their mother to undergo vocational training until financial independence.",
+      "am": "ቋሚ ወርሃዊ ድጋፍ በማድረግ የአንድን ህፃን ትምህርት እና የእናቱን ስልጠና ይደግፉ።"
+    },
+    "volunteerDesc": {
+      "en": "Partner with us as an educator, mentor, community advocate, or development partner to broaden our reach.",
+      "am": "ሙያዎትን እና ጊዜዎትን በማካፈል በስልጠና እና በእርዳታ ስራዎቻችን አብረውን ያገልግሉ።"
+    }
+  },
+  "contact": {
+    "intro": {
+      "en": "We welcome partnerships with individuals, institutions, and organizations worldwide. Reach out to collaborate or visit our field center in Addis Ababa.",
+      "am": "ከድርጅቶች፣ ማህበራት እና ግለሰቦች ጋር በትብብር ለመስራት በደስታ እንቀበላለን። ቢሮአችንን ይጎብኙ ወይም በቀጥታ ይደውሉልን።"
+    },
+    "addressVal": {
+      "en": "Addis Ababa, Ethiopia – Bole Bulbula, Woreda 12",
+      "am": "አዲስ አበባ፣ ኢትዮጵያ – ቦሌ ቡልቡላ፣ ወረዳ 12"
+    },
+    "hoursVal": {
+      "en": "Mon – Sat: 8:30 AM – 5:30 PM (East Africa Time)",
+      "am": "ከሰኞ – ቅዳሜ: ከጠዋቱ 2:30 – ከሰዓት 11:30"
+    }
+  }
+}

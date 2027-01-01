@@ -1,5 +1,5 @@
 import type { FC } from 'react';
-import type { Language, Page } from './config.ts';
+import { type Language, NUMBERS, type Page } from './config.ts';
 import { Mesob } from './Mesob.tsx';
 import { useSay } from './phrases.ts';
 import { translations } from './translations.ts';
@@ -202,8 +202,8 @@ export const AboutPage: FC<AboutPageProps> = ({
               <div className="w-14 h-14 rounded-2xl bg-amber-400/15 text-amber-400 flex items-center justify-center mb-4">
                 <Users className="w-7 h-7" />
               </div>
-              <span className="text-4xl font-extrabold text-white font-heading">150</span>
-              <span className="text-lg font-bold text-amber-300 mt-2">{t.about.impactMothers}</span>
+              <span className="text-4xl font-extrabold text-white font-heading">{NUMBERS.mothers}</span>
+              <span className="text-lg font-bold text-amber-300 mt-2">{NUMBERS.mothers} {t.about.impactMothers}</span>
               <p className="text-xs text-slate-400 mt-2">
                 {say('Mothers identified in collaboration with local authorities for livelihood pathways.')}
               </p>
@@ -213,8 +213,8 @@ export const AboutPage: FC<AboutPageProps> = ({
               <div className="w-14 h-14 rounded-2xl bg-pink-400/15 text-pink-400 flex items-center justify-center mb-4">
                 <Baby className="w-7 h-7" />
               </div>
-              <span className="text-4xl font-extrabold text-white font-heading">318</span>
-              <span className="text-lg font-bold text-pink-300 mt-2">{t.about.impactChildren}</span>
+              <span className="text-4xl font-extrabold text-white font-heading">{NUMBERS.children}</span>
+              <span className="text-lg font-bold text-pink-300 mt-2">{NUMBERS.children} {t.about.impactChildren}</span>
               <p className="text-xs text-slate-400 mt-2">
                 {say('Children protected from street hardships with nurturing daycare and safe environments.')}
               </p>
@@ -224,8 +224,8 @@ export const AboutPage: FC<AboutPageProps> = ({
               <div className="w-14 h-14 rounded-2xl bg-emerald-400/15 text-emerald-400 flex items-center justify-center mb-4">
                 <GraduationCap className="w-7 h-7" />
               </div>
-              <span className="text-4xl font-extrabold text-white font-heading">38</span>
-              <span className="text-lg font-bold text-emerald-300 mt-2">{t.about.impactEducation}</span>
+              <span className="text-4xl font-extrabold text-white font-heading">{NUMBERS.childrenInSchool}</span>
+              <span className="text-lg font-bold text-emerald-300 mt-2">{NUMBERS.childrenInSchool} {t.about.impactEducation}</span>
               <p className="text-xs text-slate-400 mt-2">
                 {say('Vulnerable children actively supported to enter, attend, and remain in formal schooling.')}
               </p>

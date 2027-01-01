@@ -1,6 +1,7 @@
 import type { FC, ReactNode } from 'react';
 import type { Language, Page, Program } from './config.ts';
 import { Mesob } from './Mesob.tsx';
+import { News } from './News.tsx';
 import { useSay } from './phrases.ts';
 import { translations } from './translations.ts';
 import { ILLUSTRATION_NOTE, PROGRAM_IMAGE_POSITION, PROGRAM_IMAGES } from './originalContent.ts';
@@ -123,6 +124,8 @@ export const ActivitiesPage: FC<ActivitiesPageProps> = ({
             {t.activities.subheading}
           </p>
         </div>
+
+        <News />
 
         {/* Focus & Philosophy Banner */}
         <div className="mb-16 p-8 rounded-3xl bg-gradient-to-br from-[#1c0a36] via-[#140827] to-[#100520] border border-purple-700/40 shadow-2xl grid grid-cols-1 md:grid-cols-2 gap-8">

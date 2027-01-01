@@ -1,0 +1,271 @@
+# The editing panel for the team: https://app.pagescms.org
+# It reaches only site/content and site/public/photos. The bank account, Telebirr
+# and WhatsApp numbers are in site/src/config.ts on purpose and cannot be edited there.
+media:
+  input: site/public/photos
+  output: photos
+  extensions: [jpg, jpeg, png, webp]
+  rename: safe
+  maxsize: 15MB
+
+content:
+  - name: news
+    label: Activities / እንቅስቃሴዎች
+    icon: News01
+    type: collection
+    path: site/content/news
+    format: json
+    filename: '{year}-{month}-{day}-{hour}{minute}{second}.json'
+    exclude: [.gitkeep]
+    create: { label: Add an activity / አዲስ ጨምር }
+    view:
+      primary: title
+      fields: [title, date]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Title (English), type: string, required: true }
+      - { name: titleAm, label: Title (Amharic) / ርዕስ, type: string }
+      - { name: date, label: Date / ቀን, type: date, required: true }
+      - { name: text, label: Text (English), type: text, required: true }
+      - { name: textAm, label: Text (Amharic) / ጽሑፍ, type: text }
+      - name: photos
+        label: Photos / ፎቶዎች
+        description: Ask the parents for permission before you add a photo of a child. / የህፃን ፎቶ ከመጨመርዎ በፊት የወላጅ ፈቃድ ይጠይቁ።
+        type: image
+        list: true
+
+  - name: gallery
+    label: Photo gallery / የፎቶ ማህደር
+    icon: Image01
+    type: file
+    path: site/content/gallery.json
+    operations: false
+    fields:
+      - name: photos
+        label: Photos, in the order of the page / ፎቶዎች
+        description: Ask the parents for permission before you add a photo of a child. / የህፃን ፎቶ ከመጨመርዎ በፊት የወላጅ ፈቃድ ይጠይቁ።
+        type: object
+        list: true
+        fields:
+          - { name: image, label: Photo / ፎቶ, type: image, required: true }
+          - { name: title, label: Title (English), type: string }
+          - { name: titleAm, label: Title (Amharic) / ርዕስ, type: string }
+          - name: category
+            label: Group / ምድብ
+            type: select
+            options:
+              values:
+                - { value: community, label: Community / ማህበረሰብ }
+                - { value: food_aid, label: Childcare and food / እንክብካቤ እና ምግብ }
+                - { value: maternal, label: Women / ሴቶች }
+                - { value: education, label: Education / ትምህርት }
+
+  - name: home-photos
+    label: Home page photos / የዋና ገጽ ፎቶዎች
+    icon: Home01
+    type: file
+    path: site/content/home-photos.json
+    operations: false
+    fields:
+      - name: photos
+        label: Moving photos on the home page / ፎቶዎች
+        type: object
+        list: { min: 1, max: 12 }
+        fields:
+          - { name: image, label: Photo / ፎቶ, type: image, required: true }
+
+  - name: numbers
+    label: Numbers / ቁጥሮች
+    type: file
+    path: site/content/numbers.json
+    operations: false
+    fields:
+      - { name: mothers, label: Mothers identified / እናቶች, type: number, required: true }
+      - { name: children, label: Children protected / ህፃናት, type: number, required: true }
+      - { name: childrenInSchool, label: Children in education / በትምህርት ላይ ያሉ ህፃናት, type: number, required: true }
+
+  - name: contact
+    label: Phones and email / ስልክ እና ኢሜይል
+    type: file
+    path: site/content/contact.json
+    operations: false
+    fields:
+      - { name: phone1, label: Phone 1 / ስልክ 1, type: string, required: true, description: Start with +251 }
+      - { name: phone2, label: Phone 2 / ስልክ 2, type: string, required: true, description: Start with +251 }
+      - { name: telegram, label: Telegram name / ቴሌግራም, type: string, required: true }
+      - { name: email, label: Email / ኢሜይል, type: string, required: true }
+
+  - name: texts
+    label: Page texts / ጽሑፎች
+    type: file
+    path: site/content/texts.json
+    operations: false
+    fields:
+      - name: hero
+        label: Home page, top / ዋና ገጽ
+        type: object
+        collapsible: { collapsed: true }
+        fields:
+          - name: subheading
+            label: Introduction
+            type: object
+            fields:
+              - { name: en, label: English, type: text, required: true }
+              - { name: am, label: አማርኛ, type: text, required: true }
+      - name: welcome
+        label: Home page, welcome / እንኳን ደህና መጡ
+        type: object
+        collapsible: { collapsed: true }
+        fields:
+          - name: intro
+            label: Introduction
+            type: object
+            fields:
+              - { name: en, label: English, type: text, required: true }
+              - { name: am, label: አማርኛ, type: text, required: true }
+      - name: activities
+        label: Programs / ፕሮግራሞች
+        type: object
+        collapsible: { collapsed: true }
+        fields:
+          - name: subheading
+            label: Introduction
+            type: object
+            fields:
+              - { name: en, label: English, type: text, required: true }
+              - { name: am, label: አማርኛ, type: text, required: true }
+          - name: currentFocusDesc
+            label: Our current focus
+            type: object
+            fields:
+              - { name: en, label: English, type: text, required: true }
+              - { name: am, label: አማርኛ, type: text, required: true }
+          - name: philosophyDesc
+            label: From assistance to empowerment
+            type: object
+            fields:
+              - { name: en, label: English, type: text, required: true }
+              - { name: am, label: አማርኛ, type: text, required: true }
+          - name: childcareDesc
+            label: 1. Childcare and protection
+            type: object
+            fields:
+              - { name: en, label: English, type: text, required: true }
+              - { name: am, label: አማርኛ, type: text, required: true }
+          - name: educationDesc
+            label: 2. Education support
+            type: object
+            fields:
+              - { name: en, label: English, type: text, required: true }
+              - { name: am, label: አማርኛ, type: text, required: true }
+          - name: economicEmpowermentDesc
+            label: 3. Women’s economic empowerment
+            type: object
+            fields:
+              - { name: en, label: English, type: text, required: true }
+              - { name: am, label: አማርኛ, type: text, required: true }
+          - name: womenProtectionDesc
+            label: 4. Women’s protection
+            type: object
+            fields:
+              - { name: en, label: English, type: text, required: true }
+              - { name: am, label: አማርኛ, type: text, required: true }
+          - name: youthCommunityDesc
+            label: 5. Youth and community support
+            type: object
+            fields:
+              - { name: en, label: English, type: text, required: true }
+              - { name: am, label: አማርኛ, type: text, required: true }
+      - name: about
+        label: About us / ስለ እኛ
+        type: object
+        collapsible: { collapsed: true }
+        fields:
+          - name: intro
+            label: Introduction
+            type: object
+            fields:
+              - { name: en, label: English, type: text, required: true }
+              - { name: am, label: አማርኛ, type: text, required: true }
+          - name: visionDesc
+            label: Our vision
+            type: object
+            fields:
+              - { name: en, label: English, type: text, required: true }
+              - { name: am, label: አማርኛ, type: text, required: true }
+          - name: missionDesc
+            label: Our mission
+            type: object
+            fields:
+              - { name: en, label: English, type: text, required: true }
+              - { name: am, label: አማርኛ, type: text, required: true }
+          - name: impactNote
+            label: Note under the numbers
+            type: object
+            fields:
+              - { name: en, label: English, type: text, required: true }
+              - { name: am, label: አማርኛ, type: text, required: true }
+          - name: futureDesc
+            label: Our future
+            type: object
+            fields:
+              - { name: en, label: English, type: text, required: true }
+              - { name: am, label: አማርኛ, type: text, required: true }
+          - name: workWithUsDesc
+            label: Work with us
+            type: object
+            fields:
+              - { name: en, label: English, type: text, required: true }
+              - { name: am, label: አማርኛ, type: text, required: true }
+      - name: donations
+        label: Donations / ልገሳ
+        type: object
+        collapsible: { collapsed: true }
+        fields:
+          - name: intro
+            label: Introduction
+            type: object
+            fields:
+              - { name: en, label: English, type: text, required: true }
+              - { name: am, label: አማርኛ, type: text, required: true }
+          - name: monetaryDesc
+            label: Direct financial support
+            type: object
+            fields:
+              - { name: en, label: English, type: text, required: true }
+              - { name: am, label: አማርኛ, type: text, required: true }
+          - name: sponsorDesc
+            label: Sponsor a mother and child
+            type: object
+            fields:
+              - { name: en, label: English, type: text, required: true }
+              - { name: am, label: አማርኛ, type: text, required: true }
+          - name: volunteerDesc
+            label: Volunteer
+            type: object
+            fields:
+              - { name: en, label: English, type: text, required: true }
+              - { name: am, label: አማርኛ, type: text, required: true }
+      - name: contact
+        label: Contact / ያግኙን
+        type: object
+        collapsible: { collapsed: true }
+        fields:
+          - name: intro
+            label: Introduction
+            type: object
+            fields:
+              - { name: en, label: English, type: text, required: true }
+              - { name: am, label: አማርኛ, type: text, required: true }
+          - name: addressVal
+            label: Address
+            type: object
+            fields:
+              - { name: en, label: English, type: text, required: true }
+              - { name: am, label: አማርኛ, type: text, required: true }
+          - name: hoursVal
+            label: Working hours
+            type: object
+            fields:
+              - { name: en, label: English, type: text, required: true }
+              - { name: am, label: አማርኛ, type: text, required: true }

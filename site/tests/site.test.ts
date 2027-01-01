@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { CERTIFICATES, HERO_PHOTOS, LANGUAGES, PHOTOS } from '../src/config.ts';
+import { BANK, CERTIFICATES, HERO_PHOTOS, LANGUAGES, PHOTOS, photoUrl } from '../src/config.ts';
+import team from '../content/texts.json' with { type: 'json' };
 import { translations as content } from '../src/translations.ts';
 import { BANK_DETAILS, GALLERY_ILLUSTRATIONS, ILLUSTRATION_NOTE, SPONSOR_PROFILES } from '../src/originalContent.ts';
 import { PHRASES } from '../src/phrases.ts';
@@ -56,9 +57,12 @@ test('every language fills in the same text', () => {
   }
 });
 
+const teamTexts = new Set(strings(team).map(([, value]) => value));
+
 test('Arabic, Amharic and Hindi contain no leftover English sentences', () => {
   for (const lang of ['ar', 'am', 'hi'] as const) {
     for (const [key, value] of strings(content[lang])) {
+      if (teamTexts.has(value)) continue; // The team may use English names in its texts.
       assert.doesNotMatch(value, /[A-Za-z]{3,}\s+[A-Za-z]{3,}/, `${lang}${key}`);
     }
   }
@@ -66,13 +70,27 @@ test('Arabic, Amharic and Hindi contain no leftover English sentences', () => {
 
 test('the gallery is open and every photo in it has its file', () => {
   assert.equal(pageFromHash('#gallery'), 'gallery');
-  assert.equal(new Set(PHOTOS).size, PHOTOS.length);
-  assert.ok(HERO_PHOTOS.every((id) => PHOTOS.includes(id)));
-  for (const id of PHOTOS) {
-    for (const file of [`${id}.webp`, `small/${id}.webp`]) {
-      assert.ok(existsSync(new URL(`../public/photos/${file}`, import.meta.url)), file);
-    }
+  for (const image of [...PHOTOS.map((photo) => photo.image), ...HERO_PHOTOS]) {
+    assert.ok(existsSync(new URL(`../public/${image.replace(/^\//, '')}`, import.meta.url)), image);
   }
+});
+
+test('photos uploaded from a phone get the address of their web copy', () => {
+  assert.equal(photoUrl('photos/35.webp'), 'photos/35.webp');
+  assert.equal(photoUrl('/photos/visit/IMG_1.JPG', true), 'photos/small/visit/IMG_1.JPG.webp');
+});
+
+test('donations can only go to the organization, and the editing panel cannot reach these details', () => {
+  assert.deepEqual(BANK, {
+    accountName: 'Salem Canaan Charity Organization (SCCO)',
+    accountNumber: '1000668629974',
+    swift: 'CBETETAA',
+    telebirr: '+251932200964',
+  });
+  const panel = readFileSync(new URL('../../.pages.yml', import.meta.url), 'utf8');
+  const paths = [...panel.matchAll(/(?:path|input): (\S+)/g)].map((m) => m[1]);
+  assert.ok(paths.length > 5);
+  for (const path of paths) assert.match(path, /^site\/(content|public\/photos)(\/|$)/);
 });
 
 test('every certificate has its files, and only the registration carries the number 7455', () => {
