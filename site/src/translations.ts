@@ -47,6 +47,33 @@ const en = {
     viewAll: "Explore All 5 Programs",
     learnMore: "Learn More",
     supportThis: "Support This Program",
+    points: {
+      childcare: [
+        "Safe, supervised daytime care while mothers are at work or training",
+        "Balanced nutrition, daily warm meals, and health monitoring",
+        "Early childhood cognitive stimulation and social development",
+      ],
+      education: [
+        "School enrollment, fee coverage, backpacks, and uniforms",
+        "Dedicated after-school tutoring and reading retention circles",
+        "Mentorship preventing dropout and street labor vulnerability",
+      ],
+      economicEmpowerment: [
+        "Vocational training: tailoring, textile weaving, and food preparation",
+        "Life skills, financial literacy, and savings cooperatives",
+        "Micro-grants and direct linkages with local employment opportunities",
+      ],
+      womenProtection: [
+        "Psycho-social counselling and emergency relief for vulnerable women",
+        "Legal rights awareness and gender-based violence prevention workshops",
+        "Collaborative referral pathways with Women & Children Affairs Office",
+      ],
+      youthCommunity: [
+        "Empowering at-risk youth with vocational apprenticeships and life skills",
+        "Specialized home-based and mobility assistance for persons with disabilities",
+        "Community care networks and nutritional assistance for vulnerable elders",
+      ],
+    },
     currentFocusTitle: "Our Current Focus",
     currentFocusDesc: "SCCO currently prioritizes mothers raising children alone and mothers who depend on begging, together with their children. We work to address the challenges that keep families trapped in poverty by combining childcare, education, skills development, employment opportunities, and livelihood support.",
     philosophyTitle: "From Assistance to Empowerment",
@@ -239,6 +266,33 @@ export const translations: Record<Language, Text> = {
       viewAll: "ሁሉንም 5 ፕሮግራሞች ይመልከቱ",
       learnMore: "ተጨማሪ ያንብቡ",
       supportThis: "ይህንን ፕሮግራም ይደግፉ",
+      points: {
+        childcare: [
+          "እናቶች በሥራ ወይም በሥልጠና ላይ እያሉ ለልጆቻቸው ደህንነቱ የተጠበቀ የቀን እንክብካቤ",
+          "የተመጣጠነ ምግብ፣ በየቀኑ ትኩስ ምግብ እና የጤና ክትትል",
+          "ለሕፃናት የአእምሮ እና የማኅበራዊ እድገት ድጋፍ",
+        ],
+        education: [
+          "የትምህርት ቤት ምዝገባ፣ ክፍያ፣ የትምህርት ቤት ቦርሳ እና የደንብ ልብስ",
+          "ከትምህርት ሰዓት በኋላ የማጠናከሪያ ትምህርት እና የንባብ ቡድኖች",
+          "ትምህርት ማቋረጥን እና የጎዳና ላይ ሥራን ለመከላከል ምክር እና ክትትል",
+        ],
+        economicEmpowerment: [
+          "የሙያ ሥልጠና፦ ልብስ ስፌት፣ ሽመና እና ምግብ ዝግጅት",
+          "የሕይወት ክህሎት፣ የገንዘብ አያያዝ ትምህርት እና የቁጠባ ማኅበራት",
+          "አነስተኛ የገንዘብ ድጋፍ እና ከአካባቢ የሥራ ዕድሎች ጋር ማገናኘት",
+        ],
+        womenProtection: [
+          "ለተጋላጭ ሴቶች የሥነ ልቦና ምክር እና አስቸኳይ እርዳታ",
+          "ስለ ሕጋዊ መብቶች ግንዛቤ እና ጾታዊ ጥቃትን ለመከላከል የሚሰጡ ሥልጠናዎች",
+          "ከሴቶችና ሕፃናት ጉዳይ ጽሕፈት ቤት ጋር በመተባበር ወደ ተገቢው አገልግሎት መምራት",
+        ],
+        youthCommunity: [
+          "ለአደጋ ተጋላጭ ወጣቶች የሙያ ልምምድ እና የሕይወት ክህሎት",
+          "ለአካል ጉዳተኞች በቤት ውስጥ የሚሰጥ እና የመንቀሳቀስ ድጋፍ",
+          "ለተጋላጭ አረጋውያን የማኅበረሰብ እንክብካቤ እና የምግብ ድጋፍ",
+        ],
+      },
       currentFocusTitle: "የአሁኑ ትኩረታችን",
       currentFocusDesc: "ድርጅታችን በአሁኑ ወቅት ብቻቸውን ልጆቻቸውን የሚያሳድጉ እናቶችን እና በልመና የሚተዳደሩ እናቶችን ከልጆቻቸው ጋር ቅድሚያ ሰጥቶ ይደግፋል። የህፃናት እንክብካቤን፣ ትምህርትን፣ የክህሎት ስልጠናን፣ የስራ እድሎችን እና የገቢ ማስገኛ ድጋፎችን በማጣመር ቤተሰቦችን ከድህነት ለማውጣት እንሰራለን።",
       philosophyTitle: "ከጊዜያዊ እርዳታ ወደ ዘላቂ ማብቃት",
@@ -426,6 +480,33 @@ export const translations: Record<Language, Text> = {
       viewAll: "عرض كافة البرامج الخمسة",
       learnMore: "معرفة المزيد",
       supportThis: "ادعم هذا البرنامج",
+      points: {
+        childcare: [
+          "رعاية نهارية آمنة وتحت إشراف أثناء عمل الأمهات أو تدريبهن",
+          "تغذية متوازنة ووجبات دافئة يومية ومتابعة صحية",
+          "تنمية ذهنية واجتماعية في مرحلة الطفولة المبكرة",
+        ],
+        education: [
+          "التسجيل في المدارس وتغطية الرسوم والحقائب والزي المدرسي",
+          "دروس تقوية بعد المدرسة وحلقات قراءة",
+          "إرشاد يمنع التسرب من الدراسة والعمل في الشوارع",
+        ],
+        economicEmpowerment: [
+          "تدريب مهني: الخياطة والنسيج وإعداد الطعام",
+          "مهارات الحياة والثقافة المالية وجمعيات الادخار",
+          "منح صغيرة وربط مباشر بفرص العمل المحلية",
+        ],
+        womenProtection: [
+          "دعم نفسي واجتماعي وإغاثة عاجلة للنساء الأكثر ضعفًا",
+          "ورش للتوعية بالحقوق القانونية والوقاية من العنف ضد المرأة",
+          "إحالة إلى الخدمات المناسبة بالتعاون مع مكتب شؤون المرأة والطفل",
+        ],
+        youthCommunity: [
+          "تدريب مهني ومهارات حياتية للشباب المعرضين للخطر",
+          "مساعدة منزلية ومساعدة على الحركة للأشخاص ذوي الإعاقة",
+          "شبكات رعاية مجتمعية ودعم غذائي لكبار السن",
+        ],
+      },
       currentFocusTitle: "تركيزنا الحالي",
       currentFocusDesc: "تعطي المنظمة الأولوية حالياً للأمهات اللاتي يربين أطفالهن بمفردهن والأمهات اللاتي يعتمدن على التسول مع أطفالهن. نعمل على معالجة التحديات التي تبقي الأسر محاصرة في الفقر من خلال الدمج بين رعاية الأطفال، والتعليم، وتنمية المهارات، وفرص العمل، ودعم سبل العيش.",
       philosophyTitle: "من المساعدة إلى التمكين",
@@ -613,6 +694,33 @@ export const translations: Record<Language, Text> = {
       viewAll: "Ver los 5 Programas",
       learnMore: "Saber Más",
       supportThis: "Apoyar este Programa",
+      points: {
+        childcare: [
+          "Cuidado diurno seguro y supervisado mientras las madres trabajan o se forman",
+          "Nutrición equilibrada, comidas calientes diarias y seguimiento de la salud",
+          "Estimulación temprana y desarrollo social",
+        ],
+        education: [
+          "Matrícula, cuotas, mochilas y uniformes escolares",
+          "Refuerzo después de clase y círculos de lectura",
+          "Mentoría para prevenir el abandono escolar y el trabajo en la calle",
+        ],
+        economicEmpowerment: [
+          "Formación profesional: costura, tejido y preparación de alimentos",
+          "Habilidades para la vida, educación financiera y cooperativas de ahorro",
+          "Microayudas y conexión directa con empleos locales",
+        ],
+        womenProtection: [
+          "Apoyo psicosocial y ayuda de emergencia para mujeres vulnerables",
+          "Talleres sobre derechos legales y prevención de la violencia de género",
+          "Derivación a servicios junto con la Oficina de Asuntos de la Mujer y la Infancia",
+        ],
+        youthCommunity: [
+          "Aprendizaje de oficios y habilidades para la vida para jóvenes en riesgo",
+          "Asistencia a domicilio y de movilidad para personas con discapacidad",
+          "Redes de cuidado comunitario y apoyo nutricional para mayores",
+        ],
+      },
       currentFocusTitle: "Nuestro Enfoque Actual",
       currentFocusDesc: "Priorizamos a madres que crían solas a sus hijos y a madres que dependen de la mendicidad, combinando cuidado infantil, educación, formación profesional y apoyo a medios de vida.",
       philosophyTitle: "De la Asistencia al Empoderamiento",
@@ -800,6 +908,33 @@ export const translations: Record<Language, Text> = {
       viewAll: "Alle 5 Programme ansehen",
       learnMore: "Mehr Erfahren",
       supportThis: "Programm Fördern",
+      points: {
+        childcare: [
+          "Sichere, betreute Tagespflege, während die Mütter arbeiten oder lernen",
+          "Ausgewogene Ernährung, tägliche warme Mahlzeiten und Gesundheitskontrolle",
+          "Frühkindliche Förderung und soziale Entwicklung",
+        ],
+        education: [
+          "Schulanmeldung, Gebühren, Rucksäcke und Schuluniformen",
+          "Nachhilfe nach der Schule und Lesekreise",
+          "Begleitung gegen Schulabbruch und Arbeit auf der Straße",
+        ],
+        economicEmpowerment: [
+          "Berufliche Ausbildung: Nähen, Weben und Lebensmittelzubereitung",
+          "Lebenskompetenzen, Finanzwissen und Spargemeinschaften",
+          "Kleinstzuschüsse und direkte Vermittlung in lokale Arbeit",
+        ],
+        womenProtection: [
+          "Psychosoziale Beratung und Nothilfe für schutzbedürftige Frauen",
+          "Workshops zu Rechten und zur Prävention geschlechtsspezifischer Gewalt",
+          "Weitervermittlung gemeinsam mit dem Amt für Frauen und Kinder",
+        ],
+        youthCommunity: [
+          "Berufspraxis und Lebenskompetenzen für gefährdete Jugendliche",
+          "Häusliche Hilfe und Mobilitätshilfe für Menschen mit Behinderungen",
+          "Nachbarschaftliche Pflege und Ernährungshilfe für ältere Menschen",
+        ],
+      },
       currentFocusTitle: "Unser aktueller Fokus",
       currentFocusDesc: "Wir unterstützen alleinerziehende Mütter und bettelnde Mütter mit ihren Kindern durch Kinderbetreuung, Bildung, berufliche Qualifizierung und Existenzsicherung.",
       philosophyTitle: "Von der Nothilfe zur Ermächtigung",
@@ -987,6 +1122,33 @@ export const translations: Record<Language, Text> = {
       viewAll: "सभी 5 कार्यक्रम देखें",
       learnMore: "अधिक जानें",
       supportThis: "इस कार्यक्रम का समर्थन करें",
+      points: {
+        childcare: [
+          "माताओं के काम या प्रशिक्षण के दौरान बच्चों की सुरक्षित, निगरानी में देखभाल",
+          "संतुलित पोषण, रोज़ गर्म भोजन और स्वास्थ्य की निगरानी",
+          "प्रारंभिक बचपन में मानसिक और सामाजिक विकास",
+        ],
+        education: [
+          "स्कूल में दाखिला, फीस, बस्ते और यूनिफॉर्म",
+          "स्कूल के बाद ट्यूशन और पठन समूह",
+          "पढ़ाई छूटने और सड़क पर काम से बचाने के लिए मार्गदर्शन",
+        ],
+        economicEmpowerment: [
+          "व्यावसायिक प्रशिक्षण: सिलाई, बुनाई और भोजन तैयार करना",
+          "जीवन कौशल, वित्तीय साक्षरता और बचत समूह",
+          "छोटे अनुदान और स्थानीय रोज़गार से सीधा जुड़ाव",
+        ],
+        womenProtection: [
+          "कमज़ोर महिलाओं के लिए मनोसामाजिक परामर्श और आपात राहत",
+          "कानूनी अधिकारों की जागरूकता और लैंगिक हिंसा की रोकथाम पर कार्यशालाएँ",
+          "महिला एवं बाल मामलों के कार्यालय के साथ मिलकर उचित सेवाओं तक पहुँचाना",
+        ],
+        youthCommunity: [
+          "जोखिम में पड़े युवाओं के लिए व्यावसायिक प्रशिक्षुता और जीवन कौशल",
+          "दिव्यांगजनों के लिए घर पर सहायता और आने-जाने में मदद",
+          "कमज़ोर बुज़ुर्गों के लिए सामुदायिक देखभाल और पोषण सहायता",
+        ],
+      },
       currentFocusTitle: "हमारा वर्तमान फोकस",
       currentFocusDesc: "हम एकल माताओं और भिक्षावृत्ति पर निर्भर माताओं व उनके बच्चों को बाल देखभाल, शिक्षा, व्यावसायिक प्रशिक्षण और आजीविका सहायता प्रदान करते हैं।",
       philosophyTitle: "राहत से सशक्तिकरण की ओर",

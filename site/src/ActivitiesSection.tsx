@@ -1,6 +1,7 @@
 import type { FC, ReactNode } from 'react';
 import type { Language, Page, Program } from './config.ts';
 import { translations } from './translations.ts';
+import { ProgramCard } from './ProgramCard.tsx';
 import { ILLUSTRATION_NOTE, PROGRAM_IMAGES } from './originalContent.ts';
 import {
   Baby,
@@ -16,7 +17,7 @@ import {
 interface ActivitiesSectionProps {
   currentLang: Language;
   onPageChange: (page: Page) => void;
-  onOpenDonateModal: () => void;
+  onOpenDonateModal: (program?: string) => void;
 }
 
 export const ActivitiesSection: FC<ActivitiesSectionProps> = ({
@@ -144,69 +145,14 @@ export const ActivitiesSection: FC<ActivitiesSectionProps> = ({
 
         {/* Programs Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {programs.map((act) => (
-            <div
+          {programs.map(({ key, ...act }) => (
+            <ProgramCard
               key={act.id}
-              id={`activity-card-${act.id}`}
-              className="group flex flex-col rounded-2xl bg-[#170a2c] border border-purple-900/40 hover:border-purple-600/60 overflow-hidden shadow-2xl transition-all duration-300 hover:-translate-y-1.5"
-            >
-              {/* Photo & Change Button */}
-              <div className="relative h-56 overflow-hidden">
-                <img
-                  src={act.image}
-                  alt={act.title}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#170a2c] via-transparent to-transparent" />
-                
-                {/* Number Badge & Tag */}
-                <div className="absolute top-4 left-4 flex items-center gap-2">
-                  <span className="px-2.5 py-1 rounded-md text-xs font-mono font-bold bg-amber-400 text-purple-950 shadow">
-                    {act.number}
-                  </span>
-                  <span className="px-3 py-1 rounded-full text-xs font-semibold bg-purple-950/90 text-amber-300 border border-purple-700/50 backdrop-blur-md">
-                    {act.tag}
-                  </span>
-                </div>
-
-              </div>
-
-              {/* Content */}
-              <div className="p-6 flex-1 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center gap-3 mb-3">
-                    <div className="p-2 rounded-xl bg-purple-950/70 border border-purple-800/40 shrink-0">
-                      {act.icon}
-                    </div>
-                    <h3 className="font-heading text-lg font-bold text-white group-hover:text-amber-300 transition-colors">
-                      {act.title}
-                    </h3>
-                  </div>
-
-                  <p className="text-slate-300 text-sm leading-relaxed mb-4">
-                    {act.desc}
-                  </p>
-                </div>
-
-                <div className="pt-4 border-t border-purple-900/40 flex items-center justify-between mt-auto">
-                  <button
-                    onClick={() => onPageChange('activities')}
-                    className="text-xs font-semibold text-pink-400 hover:text-pink-300 transition-colors flex items-center gap-1"
-                  >
-                    <span>{t.activities.learnMore}</span>
-                    <ArrowRight className={`w-3 h-3 ${isRtl ? 'rotate-180' : ''}`} />
-                  </button>
-
-                  <button
-                    onClick={onOpenDonateModal}
-                    className="px-3 py-1.5 rounded-full bg-purple-950/80 hover:bg-purple-900 border border-purple-700/50 text-xs font-medium text-slate-200 hover:text-white transition-colors"
-                  >
-                    {t.activities.supportThis}
-                  </button>
-                </div>
-              </div>
-            </div>
+              {...act}
+              program={key}
+              t={t}
+              onDonate={() => onOpenDonateModal(translations.en.activities.items[`${key}Title`])}
+            />
           ))}
         </div>
         <p className="mt-8 text-center text-xs text-slate-400">{ILLUSTRATION_NOTE}</p>

@@ -1,7 +1,13 @@
-import type { FC } from 'react';
+import type { CSSProperties, FC } from 'react';
 import type { Language } from './config.ts';
+import SpotlightCard from './reactbits/SpotlightCard.tsx';
 import { translations } from './translations.ts';
 import { Shield, Sparkles, HeartHandshake, MapPin } from 'lucide-react';
+
+const VALUE_CARD = {
+  '--spotlight-card-surface': '#1d0d36',
+  '--spotlight-card-border': 'rgba(107, 33, 168, 0.5)',
+} as CSSProperties;
 
 interface WelcomeSectionProps {
   currentLang: Language;
@@ -39,9 +45,13 @@ export const WelcomeSection: FC<WelcomeSectionProps> = ({ currentLang }) => {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
             {/* Value 1: Trust */}
-            <div
+            <SpotlightCard
               id="value-card-trust"
-              className="group relative p-8 rounded-2xl bg-gradient-to-b from-purple-950/60 to-[#180b2c] border border-purple-800/40 hover:border-amber-400/50 transition-all duration-300 shadow-xl hover:-translate-y-1"
+              spotlightColor="#fbbf24"
+              intensity={0.28}
+              borderGlow={1}
+              className="group"
+              style={VALUE_CARD}
             >
               <div className="w-14 h-14 rounded-2xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400 mb-6 group-hover:scale-110 transition-transform">
                 <Shield className="w-7 h-7" />
@@ -55,12 +65,16 @@ export const WelcomeSection: FC<WelcomeSectionProps> = ({ currentLang }) => {
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
                 {t.welcome.values.trustDesc}
               </p>
-            </div>
+            </SpotlightCard>
 
             {/* Value 2: Faith */}
-            <div
+            <SpotlightCard
               id="value-card-faith"
-              className="group relative p-8 rounded-2xl bg-gradient-to-b from-purple-950/60 to-[#180b2c] border border-purple-800/40 hover:border-purple-400/50 transition-all duration-300 shadow-xl hover:-translate-y-1"
+              spotlightColor="#c084fc"
+              intensity={0.28}
+              borderGlow={1}
+              className="group"
+              style={VALUE_CARD}
             >
               <div className="w-14 h-14 rounded-2xl bg-purple-400/10 border border-purple-400/30 flex items-center justify-center text-purple-400 mb-6 group-hover:scale-110 transition-transform">
                 <Sparkles className="w-7 h-7" />
@@ -74,12 +88,16 @@ export const WelcomeSection: FC<WelcomeSectionProps> = ({ currentLang }) => {
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
                 {t.welcome.values.faithDesc}
               </p>
-            </div>
+            </SpotlightCard>
 
             {/* Value 3: Love */}
-            <div
+            <SpotlightCard
               id="value-card-love"
-              className="group relative p-8 rounded-2xl bg-gradient-to-b from-purple-950/60 to-[#180b2c] border border-purple-800/40 hover:border-rose-400/50 transition-all duration-300 shadow-xl hover:-translate-y-1"
+              spotlightColor="#fb7185"
+              intensity={0.28}
+              borderGlow={1}
+              className="group"
+              style={VALUE_CARD}
             >
               <div className="w-14 h-14 rounded-2xl bg-rose-400/10 border border-rose-400/30 flex items-center justify-center text-rose-400 mb-6 group-hover:scale-110 transition-transform">
                 <HeartHandshake className="w-7 h-7" />
@@ -93,7 +111,7 @@ export const WelcomeSection: FC<WelcomeSectionProps> = ({ currentLang }) => {
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
                 {t.welcome.values.loveDesc}
               </p>
-            </div>
+            </SpotlightCard>
           </div>
         </div>
       </div>

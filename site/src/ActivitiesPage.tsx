@@ -37,7 +37,6 @@ export const ActivitiesPage: FC<ActivitiesPageProps> = ({
     tag: string;
     location: string;
     image: string;
-    points: string[];
   }> = [
     {
       id: 'childcare',
@@ -49,11 +48,6 @@ export const ActivitiesPage: FC<ActivitiesPageProps> = ({
       tag: 'Safe & Nurturing Care',
       location: 'Bole Bulbula Daycare Hub, Addis Ababa',
       image: PROGRAM_IMAGES.childcare,
-      points: [
-        'Safe, supervised daytime care while mothers are at work or training',
-        'Balanced nutrition, daily warm meals, and health monitoring',
-        'Early childhood cognitive stimulation and social development',
-      ],
     },
     {
       id: 'education',
@@ -65,11 +59,6 @@ export const ActivitiesPage: FC<ActivitiesPageProps> = ({
       tag: 'School Access & Retention',
       location: 'Community Centers & Partner Public Schools',
       image: PROGRAM_IMAGES.education,
-      points: [
-        'School enrollment, fee coverage, backpacks, and uniforms',
-        'Dedicated after-school tutoring and reading retention circles',
-        'Mentorship preventing dropout and street labor vulnerability',
-      ],
     },
     {
       id: 'economic-empowerment',
@@ -81,11 +70,6 @@ export const ActivitiesPage: FC<ActivitiesPageProps> = ({
       tag: 'Vocational & Financial Independence',
       location: 'SCCO Women Livelihood Center',
       image: PROGRAM_IMAGES.economicEmpowerment,
-      points: [
-        'Vocational training: tailoring, textile weaving, and food preparation',
-        'Life skills, financial literacy, and savings cooperatives',
-        'Micro-grants and direct linkages with local employment opportunities',
-      ],
     },
     {
       id: 'women-protection',
@@ -97,11 +81,6 @@ export const ActivitiesPage: FC<ActivitiesPageProps> = ({
       tag: 'Dignity & Violence Prevention',
       location: 'Bole Bulbula Woreda 12',
       image: PROGRAM_IMAGES.womenProtection,
-      points: [
-        'Psycho-social counselling and emergency relief for vulnerable women',
-        'Legal rights awareness and gender-based violence prevention workshops',
-        'Collaborative referral pathways with Women & Children Affairs Office',
-      ],
     },
     {
       id: 'youth-community',
@@ -113,11 +92,6 @@ export const ActivitiesPage: FC<ActivitiesPageProps> = ({
       tag: 'Community Independence & Support',
       location: 'Addis Ababa Field Operations',
       image: PROGRAM_IMAGES.youthCommunity,
-      points: [
-        'Empowering at-risk youth with vocational apprenticeships and life skills',
-        'Specialized home-based and mobility assistance for persons with disabilities',
-        'Community care networks and nutritional assistance for vulnerable elders',
-      ],
     },
   ];
 
@@ -223,7 +197,7 @@ export const ActivitiesPage: FC<ActivitiesPageProps> = ({
                     </p>
 
                     <div className="space-y-3 mb-8">
-                      {prog.points.map((point, pIdx) => (
+                      {t.activities.points[prog.key].map((point, pIdx) => (
                         <div key={pIdx} className="flex items-start gap-3">
                           <CheckCircle2 className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
                           <span className="text-sm text-slate-300">{point}</span>

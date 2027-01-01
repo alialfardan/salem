@@ -91,7 +91,7 @@ export default function App() {
           <>
             <Hero {...common} onOpenDonateModal={donate} />
             <WelcomeSection currentLang={lang} />
-            <ActivitiesSection {...common} onOpenDonateModal={donate} />
+            <ActivitiesSection {...common} onOpenDonateModal={(program = GENERAL) => setDonatingTo(program)} />
           </>
         )}
         {page === 'about' && <AboutPage {...common} onOpenDonateModal={donate} />}
