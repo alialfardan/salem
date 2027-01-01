@@ -59,7 +59,10 @@ export function Navbar({ t, lang, page, onLanguage }: LayoutProps) {
         <a href="#home" lang="en" dir="ltr" className="flex items-center gap-3 shrink-0">
           <Emblem className="w-11 h-13 sm:w-13 sm:h-15" />
           <span className="flex flex-col">
-            <span className="text-base sm:text-2xl font-extrabold tracking-wide text-white">SALEM CANAAN</span>
+            <span className="flex items-center gap-2">
+              <span className="text-base sm:text-2xl font-extrabold tracking-wide text-white drop-shadow-[0_2px_8px_rgba(168,85,247,0.5)]">SALEM CANAAN</span>
+              <span className="hidden sm:inline text-xs font-extrabold px-1.5 py-0.5 rounded bg-pink-500/20 text-pink-300 border border-pink-500/30">SCCO</span>
+            </span>
             <span className="text-[9px] sm:text-xs tracking-[0.14em] font-bold text-amber-300">“FROM STREET TO STRENGTH!”</span>
             <span className="hidden sm:block text-[10px] tracking-[0.16em] font-semibold text-slate-300">TRUST • FAITH • LOVE</span>
           </span>

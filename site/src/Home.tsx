@@ -37,7 +37,7 @@ function Hero({ t }: { t: Text }) {
       <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <Emblem className="w-24 h-28 md:w-28 md:h-32 mx-auto mb-5" />
         <Badge icon={MapPin}>{t.contact.addressVal}</Badge>
-        <h1 className="mt-4 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight text-balance">
+        <h1 className="mt-4 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-wide text-white leading-tight text-balance drop-shadow-[0_4px_24px_rgba(168,85,247,0.55)]">
           {t.orgName}
         </h1>
         <div className="mt-5"><Motto>{t.motto}</Motto></div>

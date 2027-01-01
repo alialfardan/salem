@@ -19,7 +19,7 @@ export const PROGRAMS: { id: Program; icon: LucideIcon; color: string }[] = [
 ];
 
 export function Emblem({ className }: { className: string }) {
-  return <img src="./logo.svg" alt="" className={`object-contain shrink-0 ${className}`} />;
+  return <img src="./emblem.svg" alt="" className={`object-contain shrink-0 ${className}`} />;
 }
 
 export function DonateLink({ children, className = '' }: { children: ReactNode; className?: string }) {
