@@ -5,7 +5,7 @@ import { Logo } from './Logo';
 
 interface AdminLoginProps {
   currentLang: Language;
-  onLoginSuccess: (adminName?: string) => void;
+  onLoginSuccess: (adminName: string) => void;
   onCancel: () => void;
 }
 
@@ -79,6 +79,18 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({
         : currentLang === 'ar'
         ? 'اسم المستخدم أو كلمة المرور غير صحيحة! التصريح مخصص حصرياً للمسؤول المعتمد ولا يقبل أي بيانات أخرى.'
         : 'Invalid username or password! Access is strictly authorized for the designated administrator only.',
+    errorThrottled:
+      currentLang === 'am'
+        ? 'በጣም ብዙ ያልተሳኩ ሙከራዎች። እባክዎ ከ15 ደቂቃ በኋላ እንደገና ይሞክሩ።'
+        : currentLang === 'ar'
+        ? 'محاولات فاشلة كثيرة. يرجى المحاولة مرة أخرى بعد 15 دقيقة.'
+        : 'Too many failed attempts. Please try again in 15 minutes.',
+    errorUnavailable:
+      currentLang === 'am'
+        ? 'መግባት አሁን አይቻልም። እባክዎ ቆይተው እንደገና ይሞክሩ።'
+        : currentLang === 'ar'
+        ? 'تسجيل الدخول غير متاح حالياً. يرجى المحاولة لاحقاً أو مراجعة إعدادات الخادم.'
+        : 'Sign-in is unavailable right now. Try again later or check the server configuration.',
     securityNotice:
       currentLang === 'am'
         ? 'ይህ ስርዓት የተጠበቀ ነው። የተፈቀደለት አስተዳዳሪ ምስክርነት ብቻ ተቀባይነት አለው።'
@@ -92,44 +104,24 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({
     setError('');
     setIsSubmitting(true);
 
-    const cleanUsername = username.trim().toLowerCase();
-    const enteredPassword = password; // exact case sensitive
-
-    // Strict validation requirement:
-    // Username: alialfardan
-    // Password: Ali34112119
-    const isUserMatch = cleanUsername === 'alialfardan';
-    const isPassMatch = enteredPassword === 'Ali34112119';
-
-    if (isUserMatch && isPassMatch) {
-      try {
-        // Also authenticate with server endpoint
-        await fetch('/api/admin/login', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            username: username.trim(),
-            password: enteredPassword,
-          }),
-        }).catch((err) => console.warn('Server login notification fallback:', err));
-      } catch (err) {
-        console.warn(err);
+    try {
+      const res = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: username.trim(), password }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        onLoginSuccess(data.username);
+        return;
       }
-
-      setTimeout(() => {
-        setIsSubmitting(false);
-        try {
-          localStorage.setItem('salem_canaan_admin_user', 'alialfardan');
-          localStorage.setItem('salem_canaan_admin_name', 'Ali Al Fardan');
-        } catch {}
-        onLoginSuccess('alialfardan');
-      }, 350);
-    } else {
-      setTimeout(() => {
-        setIsSubmitting(false);
-        setError(t.errorInvalid);
-      }, 300);
+      setError(
+        res.status === 401 ? t.errorInvalid : res.status === 429 ? t.errorThrottled : t.errorUnavailable
+      );
+    } catch {
+      setError(t.errorUnavailable);
     }
+    setIsSubmitting(false);
   };
 
   return (

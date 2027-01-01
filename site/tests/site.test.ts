@@ -1,0 +1,62 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { LANGUAGES } from '../src/config.ts';
+import { translations as content } from '../src/translations.ts';
+import { mailLink, pageFromHash, pickLanguage, whatsappLink } from '../src/links.ts';
+
+test('a language in the address wins over saved and browser languages', () => {
+  assert.equal(pickLanguage('?lang=am', 'ar', ['en-US']), 'am');
+});
+
+test('the saved language wins over the browser language', () => {
+  assert.equal(pickLanguage('', 'ar', ['en-US']), 'ar');
+});
+
+test('the site opens in English, or in Amharic for browsers that prefer it', () => {
+  assert.equal(pickLanguage('', null, ['am-ET', 'en']), 'am');
+  assert.equal(pickLanguage('', null, ['en-US', 'am']), 'en');
+  assert.equal(pickLanguage('', null, ['ar-AE', 'en']), 'en');
+  assert.equal(pickLanguage('?lang=xx', 'zz', ['fr-FR', 'am']), 'en');
+  assert.equal(pickLanguage('', null, []), 'en');
+});
+
+test('the address picks the page, and unknown or empty pages open the home page', () => {
+  assert.equal(pageFromHash('#donations'), 'donations');
+  assert.equal(pageFromHash('#about'), 'about');
+  assert.equal(pageFromHash(''), 'home');
+  assert.equal(pageFromHash('#admin'), 'home');
+  // No photos yet, so there is no gallery to open.
+  assert.equal(pageFromHash('#gallery', false), 'home');
+  assert.equal(pageFromHash('#gallery', true), 'gallery');
+});
+
+test('message links keep line breaks, symbols and Arabic text', () => {
+  const text = 'مرحبا & أهلاً\n#1';
+  const wa = new URL(whatsappLink(text));
+  assert.equal(wa.origin + wa.pathname, 'https://wa.me/251932200964');
+  assert.equal(wa.searchParams.get('text'), text);
+  assert.ok(mailLink('A & B', text).endsWith(`?subject=A%20%26%20B&body=${encodeURIComponent(text)}`));
+});
+
+// Collects "path: value" for every string so gaps are named in the failure.
+const strings = (value: unknown, path = ''): [string, string][] =>
+  typeof value === 'string'
+    ? [[path, value]]
+    : Object.entries(value as object).flatMap(([k, v]) => strings(v, `${path}.${k}`));
+
+test('every language fills in the same text', () => {
+  const keys = strings(content.en).map(([k]) => k);
+  for (const lang of LANGUAGES) {
+    const entries = strings(content[lang]);
+    assert.deepEqual(entries.map(([k]) => k), keys, lang);
+    for (const [key, value] of entries) assert.ok(value.trim(), `${lang}${key} is empty`);
+  }
+});
+
+test('Arabic, Amharic and Hindi contain no leftover English sentences', () => {
+  for (const lang of ['ar', 'am', 'hi'] as const) {
+    for (const [key, value] of strings(content[lang])) {
+      assert.doesNotMatch(value, /[A-Za-z]{3,}\s+[A-Za-z]{3,}/, `${lang}${key}`);
+    }
+  }
+});

@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1120" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <!-- Soft Center Violet Ambient Backlight blending seamlessly with #0d0618 -->
+    <radialGradient id="backlight" cx="50%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#8a2bd8" stop-opacity="0.38" />
+      <stop offset="45%" stop-color="#6a1cae" stop-opacity="0.16" />
+      <stop offset="85%" stop-color="#3b0764" stop-opacity="0.04" />
+      <stop offset="100%" stop-color="#0d0618" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Vertical Figure Gradient matching original logo exactly -->
+    <linearGradient id="figureGradient" x1="50%" y1="15%" x2="50%" y2="92%">
+      <stop offset="0%" stop-color="#721cb9" />
+      <stop offset="15%" stop-color="#8225ce" />
+      <stop offset="35%" stop-color="#9a22b0" />
+      <stop offset="55%" stop-color="#b62194" />
+      <stop offset="72%" stop-color="#ce297c" />
+      <stop offset="86%" stop-color="#e43e69" />
+      <stop offset="100%" stop-color="#f04f64" />
+    </linearGradient>
+
+    <!-- Floating Heart Gradient -->
+    <linearGradient id="heartGradient" x1="20%" y1="10%" x2="80%" y2="90%">
+      <stop offset="0%" stop-color="#6c1bb4" />
+      <stop offset="35%" stop-color="#8324d2" />
+      <stop offset="70%" stop-color="#9c22ad" />
+      <stop offset="100%" stop-color="#b22496" />
+    </linearGradient>
+
+    <!-- 3D Specular Highlight Rim (Upper-Left Bevel) -->
+    <linearGradient id="bevelSpecular" x1="25%" y1="15%" x2="75%" y2="85%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.8" />
+      <stop offset="25%" stop-color="#ffffff" stop-opacity="0.3" />
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.0" />
+      <stop offset="80%" stop-color="#000000" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.75" />
+    </linearGradient>
+
+    <!-- Deep 3D Drop Shadow directly onto the website background -->
+    <filter id="emblemShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <!-- Far soft ambient shadow on page -->
+      <feDropShadow dx="3" dy="16" stdDeviation="14" flood-color="#000000" flood-opacity="0.95" />
+      <!-- Mid contact shadow -->
+      <feDropShadow dx="2" dy="6" stdDeviation="5" flood-color="#020005" flood-opacity="0.9" />
+      <!-- Top edge glow -->
+      <feDropShadow dx="-1" dy="-2" stdDeviation="2.5" flood-color="#c084fc" flood-opacity="0.35" />
+    </filter>
+  </defs>
+
+  <!-- Seamless Ambient Violet Glow that fades to 100% transparent at edges -->
+  <circle cx="500" cy="540" r="480" fill="url(#backlight)" />
+
+  <!-- The 3D Sculpted Emblem Group -->
+  <g filter="url(#emblemShadow)">
+    <!-- ==================== 1. TOP FLOATING 3D SCULPTED HEART ==================== -->
+    <path
+      d="M 500 375
+         C 476 352, 342 248, 342 178
+         C 342 118, 390 85, 444 85
+         C 475 85, 494 103, 500 116
+         C 506 103, 525 85, 556 85
+         C 610 85, 658 118, 658 178
+         C 658 248, 524 352, 500 375 Z
+         M 500 326
+         C 516 308, 624 220, 624 178
+         C 624 138, 592 115, 555 115
+         C 530 115, 512 134, 500 152
+         C 488 134, 470 115, 445 115
+         C 408 115, 376 138, 376 178
+         C 376 220, 484 308, 500 326 Z"
+      fill="url(#heartGradient)"
+      fill-rule="evenodd"
+    />
+    <!-- Heart 3D Bevel Highlights -->
+    <path
+      d="M 500 375
+         C 476 352, 342 248, 342 178
+         C 342 118, 390 85, 444 85
+         C 475 85, 494 103, 500 116
+         C 506 103, 525 85, 556 85
+         C 610 85, 658 118, 658 178
+         C 658 248, 524 352, 500 375 Z"
+      fill="none"
+      stroke="url(#bevelSpecular)"
+      stroke-width="5"
+      stroke-linejoin="round"
+      opacity="0.85"
+    />
+    <path
+      d="M 500 326
+         C 516 308, 624 220, 624 178
+         C 624 138, 592 115, 555 115
+         C 530 115, 512 134, 500 152
+         C 488 134, 470 115, 445 115
+         C 408 115, 376 138, 376 178
+         C 376 220, 484 308, 500 326 Z"
+      fill="none"
+      stroke="url(#bevelSpecular)"
+      stroke-width="4"
+      stroke-linejoin="round"
+      opacity="0.7"
+    />
+
+    <!-- ==================== 2. LEFT HEAD (3D Amethyst Disc) ==================== -->
+    <circle cx="355" cy="450" r="70" fill="url(#figureGradient)" />
+    <circle cx="355" cy="450" r="67.5" fill="none" stroke="url(#bevelSpecular)" stroke-width="5" opacity="0.85" />
+
+    <!-- ==================== 3. RIGHT HEAD (3D Amethyst Disc) ==================== -->
+    <circle cx="645" cy="450" r="70" fill="url(#figureGradient)" />
+    <circle cx="645" cy="450" r="67.5" fill="none" stroke="url(#bevelSpecular)" stroke-width="5" opacity="0.85" />
+
+    <!-- ==================== 4. LEFT GUARDIAN FIGURE ==================== -->
+    <path
+      d="M 315 545
+         C 250 485, 185 440, 142 405
+         C 182 492, 240 590, 270 650
+         C 292 710, 302 780, 284 860
+         C 264 940, 225 1000, 185 1030
+         C 242 1030, 362 1000, 442 950
+         C 460 930, 465 890, 465 860
+         C 432 820, 370 780, 362 710
+         C 370 650, 442 630, 482 638
+         C 432 610, 360 600, 315 545 Z"
+      fill="url(#figureGradient)"
+    />
+    <path
+      d="M 315 545
+         C 250 485, 185 440, 142 405
+         C 182 492, 240 590, 270 650
+         C 292 710, 302 780, 284 860
+         C 264 940, 225 1000, 185 1030
+         C 242 1030, 362 1000, 442 950
+         C 460 930, 465 890, 465 860
+         C 432 820, 370 780, 362 710
+         C 370 650, 442 630, 482 638
+         C 432 610, 360 600, 315 545 Z"
+      fill="none"
+      stroke="url(#bevelSpecular)"
+      stroke-width="5"
+      stroke-linejoin="round"
+      opacity="0.85"
+    />
+
+    <!-- ==================== 5. RIGHT GUARDIAN FIGURE (Mirrored across X=500) ==================== -->
+    <path
+      d="M 685 545
+         C 750 485, 815 440, 858 405
+         C 818 492, 760 590, 730 650
+         C 708 710, 698 780, 716 860
+         C 736 940, 775 1000, 815 1030
+         C 758 1030, 638 1000, 558 950
+         C 540 930, 535 890, 535 860
+         C 568 820, 630 780, 638 710
+         C 630 650, 558 630, 518 638
+         C 568 610, 640 600, 685 545 Z"
+      fill="url(#figureGradient)"
+    />
+    <path
+      d="M 685 545
+         C 750 485, 815 440, 858 405
+         C 818 492, 760 590, 730 650
+         C 708 710, 698 780, 716 860
+         C 736 940, 775 1000, 815 1030
+         C 758 1030, 638 1000, 558 950
+         C 540 930, 535 890, 535 860
+         C 568 820, 630 780, 638 710
+         C 630 650, 558 630, 518 638
+         C 568 610, 640 600, 685 545 Z"
+      fill="none"
+      stroke="url(#bevelSpecular)"
+      stroke-width="5"
+      stroke-linejoin="round"
+      opacity="0.85"
+    />
+  </g>
+</svg>
