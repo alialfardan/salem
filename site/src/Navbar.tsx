@@ -1,6 +1,7 @@
 import { type FC, useState } from 'react';
 import { Logo } from './Logo.tsx';
 import type { Language, Page } from './config.ts';
+import { Tibeb } from './Tibeb.tsx';
 import { translations } from './translations.ts';
 import {
   Globe,
@@ -271,6 +272,7 @@ export const Navbar: FC<NavbarProps> = ({
           </div>
         </div>
       )}
+      <Tibeb narrow />
     </header>
   );
 };
